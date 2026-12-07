@@ -119,6 +119,11 @@ body.touring .main{padding-bottom:260px}
 .lstat .lab{grid-column:1/-1;text-align:center;color:var(--muted);font-size:11px;margin-bottom:-4px}
 .lstat .two{display:flex;height:7px;border-radius:9px;overflow:hidden;background:#0b1310}
 .lstat b:last-child{text-align:right}
+.comp-tag{display:table;margin:0 auto 8px;padding:3px 12px;border-radius:999px;background:#24342c;color:#fff;font-size:12px;font-weight:800;letter-spacing:.3px}
+.cup-chip{display:inline-block;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:800;vertical-align:middle}
+.ko{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.ko .tie{background:#0b1310;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px}
+.ko .tie .w{font-weight:800;color:var(--accent)}.ko .tie .me{color:var(--gold)}
+@media (max-width:820px){.ko{grid-template-columns:1fr}}
 @media (max-width:820px){.live-grid{grid-template-columns:1fr}.sb .s{font-size:26px;min-width:80px}.sb .n{font-size:13px}}
 @media (max-width:640px){.chips{margin-left:0}.hero h1{font-size:32px}.score .sc{font-size:30px}}
 </style>
@@ -155,15 +160,47 @@ window.LEAGUES={"superlig":{"ad":"Trendyol Süper Lig 2026-27","isimler":"tr","t
 {"name":"Kocaelispor","short":"KOC","city":"Kocaeli","c1":"#00A651","c2":"#000000","stadium":"Kocaeli Stadyumu","capacity":34829,"coach":"Selçuk İnan","players":[{"n":"Aleksandar Jovanović","p":"KL","a":34,"v":0.3},{"n":"Onurcan Piri","p":"KL","a":32,"v":0.2},{"n":"Serhat Öztaşdelen","p":"KL","a":22,"v":1.5},{"n":"Anfernee Dijksteel","p":"DEF","a":30,"v":0.8},{"n":"Muharrem Cinan","p":"DEF","a":28,"v":0.3},{"n":"Tanguy Zoukrou","p":"DEF","a":23,"v":1.1},{"n":"Emir Ortakaya","p":"DEF","a":22,"v":0.6},{"n":"Matej Maglica","p":"DEF","a":28,"v":1},{"n":"Massadio Haïdara","p":"DEF","a":34,"v":0.4},{"n":"Uğur Kaan Yıldız","p":"DEF","a":24,"v":0.5},{"n":"Onur Öztonga","p":"DEF","a":26,"v":0.3},{"n":"Tobias Gulliksen","p":"OS","a":23,"v":1.9},{"n":"Berkan Kutlu","p":"OS","a":28,"v":1.4},{"n":"Show","p":"OS","a":27,"v":0.6},{"n":"Hulisi Destici","p":"OS","a":18,"v":0.3},{"n":"Haydar Karataş","p":"OS","a":19,"v":0.3},{"n":"Mahamadou Susoho","p":"OS","a":21,"v":1.5},{"n":"Makana Baku","p":"OS","a":28,"v":0.8},{"n":"Tayfur Bingöl","p":"OS","a":33,"v":0.3},{"n":"Bedirhan Yıldız","p":"OS","a":21,"v":0.5},{"n":"Dan Agyei","p":"FV","a":29,"v":0.6},{"n":"Bruno Petković","p":"FV","a":32,"v":0.7},{"n":"Gonçalo Sousa","p":"FV","a":20,"v":1},{"n":"Arda Özyar","p":"FV","a":19,"v":0.3},{"n":"Metehan Altunbaş","p":"FV","a":23,"v":1.8},{"n":"Florian Ayé","p":"FV","a":29,"v":0.8},{"n":"Rigoberto Rivas","p":"FV","a":28,"v":0.6}]},
 {"name":"Erzurumspor FK","short":"ERZ","city":"Erzurum","c1":"#0066B3","c2":"#000000","stadium":"Kazım Karabekir Stadyumu","capacity":20347,"coach":"Serkan Özbalta","players":[{"n":"Şerefhan Sağlık","p":"KL","a":21,"v":0.6},{"n":"Erkan Anapa","p":"KL","a":28,"v":0.3},{"n":"Ertuğrul Taşkıran","p":"KL","a":37,"v":0.3},{"n":"Matija Orbanić","p":"KL","a":26,"v":0.6},{"n":"Amar Gerxhaliu","p":"DEF","a":24,"v":0.6},{"n":"Ömer Arda Kara","p":"DEF","a":19,"v":0.7},{"n":"Taha Rençber","p":"DEF","a":18,"v":0.2},{"n":"Yakup Kırtay","p":"DEF","a":23,"v":1.2},{"n":"Mustafa Yumlu","p":"DEF","a":39,"v":0.3},{"n":"Festy Ebosele","p":"DEF","a":24,"v":1.4},{"n":"Guram Giorbelidze","p":"DEF","a":30,"v":0.3},{"n":"Orhan Ovacıklı","p":"DEF","a":38,"v":0.3},{"n":"Elisha Owusu","p":"OS","a":29,"v":1.8},{"n":"Emirhan Acar","p":"OS","a":21,"v":0.9},{"n":"Cengizhan Bayrak","p":"OS","a":27,"v":0.3},{"n":"Brandon Baiye","p":"OS","a":25,"v":0.9},{"n":"Sefa Akgün","p":"OS","a":26,"v":0.6},{"n":"Lawrence Agyekum","p":"OS","a":23,"v":1.6},{"n":"Mustafa Fettahoğlu","p":"OS","a":25,"v":0.9},{"n":"Nariman Akhundzada","p":"FV","a":22,"v":0.3},{"n":"Martín Rodríguez","p":"FV","a":32,"v":0.3},{"n":"Eren Tozlu","p":"FV","a":35,"v":0.4},{"n":"Miguel Cardoso","p":"FV","a":32,"v":0.7},{"n":"Gyrano Kerk","p":"FV","a":31,"v":1.6},{"n":"Ibrahim Diabate","p":"FV","a":27,"v":1.3}]},
 {"name":"Amed SK","short":"AMD","city":"Diyarbakır","c1":"#E30613","c2":"#009A44","stadium":"Diyarbakır Stadyumu","capacity":30480,"coach":"Besnik Hasi","players":[{"n":"Burak Bozan","p":"KL","a":26,"v":0.7},{"n":"Alban Lafont","p":"KL","a":27,"v":2.2},{"n":"Veysel Sapan","p":"KL","a":30,"v":0.2},{"n":"Miraç Acer","p":"DEF","a":30,"v":0.5},{"n":"David Bates","p":"DEF","a":30,"v":0.9},{"n":"Lumbardh Dellova","p":"DEF","a":27,"v":1.2},{"n":"Umut Meraş","p":"DEF","a":31,"v":0.5},{"n":"Mehmet Yeşil","p":"DEF","a":28,"v":0.6},{"n":"Amadou Cissé","p":"DEF","a":20,"v":1},{"n":"Kahraman Demirtaş","p":"DEF","a":32,"v":0.3},{"n":"Ali Turap Bülbül","p":"DEF","a":21,"v":0.4},{"n":"Berat Perçin","p":"DEF","a":21,"v":0.3},{"n":"Cem Üstündağ","p":"OS","a":25,"v":1.2},{"n":"Ermal Krasniqi","p":"OS","a":28,"v":1.2},{"n":"Furkan Soyalp","p":"OS","a":31,"v":0.6},{"n":"Gökhan Gül","p":"OS","a":28,"v":0.8},{"n":"Rayan Raveloson","p":"OS","a":29,"v":0.8},{"n":"Dia Saba","p":"OS","a":34,"v":0.6},{"n":"Rayan Lutin","p":"OS","a":23,"v":0.8},{"n":"Berk Kızıldemir","p":"OS","a":20,"v":0.5},{"n":"Samuel Ballet","p":"FV","a":25,"v":1.2},{"n":"Yira Sor","p":"FV","a":26,"v":1},{"n":"Muhammed Yıldırım","p":"FV","a":21,"v":0.6},{"n":"Mbaye Diagne","p":"FV","a":35,"v":0.6},{"n":"Mohamed Khalil","p":"FV","a":26,"v":1},{"n":"Dilhan Demir","p":"FV","a":23,"v":0.8},{"n":"Gift Orban","p":"FV","a":24,"v":3}]},
-{"name":"Çorum FK","short":"ÇOR","city":"Çorum","c1":"#D71920","c2":"#000000","stadium":"Çorum Şehir Stadyumu","capacity":13119,"coach":"Burak Yılmaz","players":[{"n":"Marcos Felipe","p":"KL","a":30,"v":0.9},{"n":"Erhan Erentürk","p":"KL","a":31,"v":0.4},{"n":"Arif Şimşir","p":"KL","a":21,"v":1.1},{"n":"Çağlar Söyüncü","p":"DEF","a":30,"v":1.6},{"n":"Serdar Saatçı","p":"DEF","a":23,"v":1.6},{"n":"Alexandre Penetra","p":"DEF","a":25,"v":9.1},{"n":"Hrvoje Smolčić","p":"DEF","a":26,"v":1.6},{"n":"Gökhan Sazdağı","p":"DEF","a":32,"v":0.7},{"n":"Arda Şengül","p":"DEF","a":28,"v":0.5},{"n":"Hüseyin Bulut","p":"DEF","a":27,"v":0.3},{"n":"Andrei Borza","p":"DEF","a":21,"v":4.7},{"n":"Cemali Sertel","p":"DEF","a":26,"v":0.5},{"n":"Berat Özdemir","p":"OS","a":28,"v":1.4},{"n":"Markus Karlsbakk","p":"OS","a":26,"v":1.3},{"n":"Mohamed Diomande","p":"OS","a":25,"v":7.2},{"n":"Fredy","p":"OS","a":36,"v":0.2},{"n":"Emircan Gürlük","p":"OS","a":23,"v":1.1},{"n":"Ylber Ramadani","p":"OS","a":30,"v":1.1},{"n":"Göktan Gürpüz","p":"OS","a":23,"v":1.8},{"n":"Ermin Mahmić","p":"OS","a":21,"v":9},{"n":"Ahmed Ildız","p":"OS","a":30,"v":0.3},{"n":"Atakan Akkaynak","p":"OS","a":27,"v":0.4},{"n":"Cengiz Ünder","p":"FV","a":29,"v":1.8},{"n":"Mame Thiam","p":"FV","a":34,"v":0.4},{"n":"Youssoufa Moukoko","p":"FV","a":22,"v":5.8},{"n":"Jesús Ramírez","p":"FV","a":28,"v":5.3},{"n":"Hasanege Akdoğan","p":"FV","a":18,"v":0.7},{"n":"Furkan Çetinkaya","p":"FV","a":17,"v":0.2},{"n":"Alexandros Kyziridis","p":"FV","a":26,"v":0.8}]}]},"avrupa":{"ad":"Avrupa Devleri Ligi","isimler":"int","taban":64,"teams":[
-{"name":"Real Madrid","short":"RMA","city":"Madrid","c1":"#FFFFFF","c2":"#FEBE10","stadium":"Santiago Bernabéu","capacity":83186,"coach":"José Mourinho","players":[{"n":"Thibaut Courtois","p":"KL","a":34,"v":12.6,"g":88},{"n":"Andriy Lunin","p":"KL","a":27,"v":13.1},{"n":"Raúl Asencio","p":"DEF","a":23,"v":21.1},{"n":"Éder Militão","p":"DEF","a":28,"v":15.5},{"n":"Dean Huijsen","p":"DEF","a":21,"v":67.2},{"n":"Trent Alexander-Arnold","p":"DEF","a":28,"v":55},{"n":"Ibrahima Konaté","p":"DEF","a":27,"v":44},{"n":"Marc Cucurella","p":"DEF","a":28,"v":54.9},{"n":"Álvaro Carreras","p":"DEF","a":23,"v":56.3},{"n":"Antonio Rüdiger","p":"DEF","a":33,"v":2.1},{"n":"Ferland Mendy","p":"DEF","a":31,"v":2.5},{"n":"Denzel Dumfries","p":"DEF","a":30,"v":23.2},{"n":"Jude Bellingham","p":"OS","a":23,"v":147.5,"g":89,"p2":["FV"]},{"n":"Eduardo Camavinga","p":"OS","a":24,"v":58.9},{"n":"Federico Valverde","p":"OS","a":28,"v":95.6,"g":88,"p2":["FV","DEF"]},{"n":"Aurélien Tchouaméni","p":"OS","a":26,"v":65.7},{"n":"Arda Güler","p":"OS","a":21,"v":95},{"n":"Bernardo Silva","p":"OS","a":32,"v":15.3},{"n":"Thiago Pitarch","p":"OS","a":19,"v":17.6},{"n":"Vinícius Júnior","p":"FV","a":26,"v":98.9,"g":89,"p2":["OS"]},{"n":"Kylian Mbappé","p":"FV","a":27,"v":120.7,"g":90,"p2":[]},{"n":"Endrick","p":"FV","a":20,"v":49.2},{"n":"Rodrygo","p":"FV","a":25,"v":40.9},{"n":"Carlos Espí","p":"FV","a":21,"v":28.2},{"n":"Brahim Díaz","p":"FV","a":27,"v":23.4},{"n":"Yan Diomande","p":"FV","a":20,"v":108.1}]},
-{"name":"Barcelona","short":"BAR","city":"Barcelona","c1":"#A50044","c2":"#004D98","stadium":"Spotify Camp Nou","capacity":62652,"coach":"Hansi Flick","players":[{"n":"Joan García","p":"KL","a":25,"v":43.2},{"n":"Wojciech Szczęsny","p":"KL","a":36,"v":0.4},{"n":"Dominik Livaković","p":"KL","a":31,"v":2.2},{"n":"João Cancelo","p":"DEF","a":32,"v":5.1},{"n":"Alejandro Balde","p":"DEF","a":23,"v":42.9},{"n":"Pau Cubarsí","p":"DEF","a":19,"v":143.8},{"n":"Xavi Espart","p":"DEF","a":19,"v":30.5},{"n":"Andreas Christensen","p":"DEF","a":30,"v":5.8},{"n":"Gerard Martín","p":"DEF","a":24,"v":37.5},{"n":"Jules Koundé","p":"DEF","a":28,"v":53.2},{"n":"Eric García","p":"DEF","a":25,"v":46.6},{"n":"Brian Fariñas","p":"OS","a":20,"v":null},{"n":"Gavi","p":"OS","a":22,"v":31.5,"g":84,"p2":["FV"]},{"n":"Fermín López","p":"OS","a":23,"v":96.3},{"n":"Pedri","p":"OS","a":24,"v":88.2,"g":88,"p2":["FV"]},{"n":"Rodri","p":"OS","a":30,"v":53.2,"g":88,"p2":["DEF"]},{"n":"Dani Olmo","p":"OS","a":28,"v":55.7},{"n":"Frenkie de Jong","p":"OS","a":29,"v":23.6},{"n":"Marc Bernal","p":"OS","a":19,"v":48.8},{"n":"Gabriel Jesus","p":"FV","a":29,"v":14.9},{"n":"Lamine Yamal","p":"FV","a":19,"v":209.4,"g":89,"p2":["OS"]},{"n":"Raphinha","p":"FV","a":29,"v":53.6,"g":87,"p2":["OS"]},{"n":"Karim Adeyemi","p":"FV","a":24,"v":41.8},{"n":"Anthony Gordon","p":"FV","a":25,"v":72.8},{"n":"Roony Bardghji","p":"FV","a":21,"v":12.2}]},
-{"name":"Atlético Madrid","short":"ATM","city":"Madrid","c1":"#CB3524","c2":"#272E61","stadium":"Riyadh Air Metropolitano","capacity":70813,"coach":"Diego Simeone","players":[{"n":"Jan Oblak","p":"KL","a":33,"v":12.1,"g":86},{"n":"Juan Musso","p":"KL","a":32,"v":2},{"n":"Marcos Llorente","p":"DEF","a":31,"v":11.5},{"n":"Dávid Hancko","p":"DEF","a":28,"v":39.1},{"n":"Marc Pubill","p":"DEF","a":23,"v":68.2},{"n":"Cristian Romero","p":"DEF","a":28,"v":40.7},{"n":"Alejandro Grimaldo","p":"DEF","a":31,"v":20.3},{"n":"Robin Le Normand","p":"DEF","a":30,"v":17.7},{"n":"Dani Martínez","p":"DEF","a":22,"v":null},{"n":"Obed Vargas","p":"OS","a":21,"v":14.2},{"n":"Rodrigo Mendoza","p":"OS","a":21,"v":23.9},{"n":"Johnny Cardoso","p":"OS","a":25,"v":22.4},{"n":"Koke","p":"OS","a":34,"v":2.8},{"n":"Lee Kang-in","p":"OS","a":25,"v":39.4},{"n":"Pablo Barrios","p":"OS","a":23,"v":69.1},{"n":"Álex Baena","p":"OS","a":25,"v":44},{"n":"Giuliano Simeone","p":"OS","a":23,"v":41.4},{"n":"Morten Hjulmand","p":"OS","a":27,"v":42.1},{"n":"Arnau Ortiz","p":"OS","a":25,"v":5.7},{"n":"Alexander Sørloth","p":"FV","a":30,"v":12.5},{"n":"Ademola Lookman","p":"FV","a":29,"v":40.5,"g":84,"p2":["OS"]},{"n":"Jonathan David","p":"FV","a":26,"v":32.8},{"n":"Julián Álvarez","p":"FV","a":26,"v":100.1}]},
+{"name":"Çorum FK","short":"ÇOR","city":"Çorum","c1":"#D71920","c2":"#000000","stadium":"Çorum Şehir Stadyumu","capacity":13119,"coach":"Burak Yılmaz","players":[{"n":"Marcos Felipe","p":"KL","a":30,"v":0.9},{"n":"Erhan Erentürk","p":"KL","a":31,"v":0.4},{"n":"Arif Şimşir","p":"KL","a":21,"v":1.1},{"n":"Çağlar Söyüncü","p":"DEF","a":30,"v":1.6},{"n":"Serdar Saatçı","p":"DEF","a":23,"v":1.6},{"n":"Alexandre Penetra","p":"DEF","a":25,"v":9.1},{"n":"Hrvoje Smolčić","p":"DEF","a":26,"v":1.6},{"n":"Gökhan Sazdağı","p":"DEF","a":32,"v":0.7},{"n":"Arda Şengül","p":"DEF","a":28,"v":0.5},{"n":"Hüseyin Bulut","p":"DEF","a":27,"v":0.3},{"n":"Andrei Borza","p":"DEF","a":21,"v":4.7},{"n":"Cemali Sertel","p":"DEF","a":26,"v":0.5},{"n":"Berat Özdemir","p":"OS","a":28,"v":1.4},{"n":"Markus Karlsbakk","p":"OS","a":26,"v":1.3},{"n":"Mohamed Diomande","p":"OS","a":25,"v":7.2},{"n":"Fredy","p":"OS","a":36,"v":0.2},{"n":"Emircan Gürlük","p":"OS","a":23,"v":1.1},{"n":"Ylber Ramadani","p":"OS","a":30,"v":1.1},{"n":"Göktan Gürpüz","p":"OS","a":23,"v":1.8},{"n":"Ermin Mahmić","p":"OS","a":21,"v":9},{"n":"Ahmed Ildız","p":"OS","a":30,"v":0.3},{"n":"Atakan Akkaynak","p":"OS","a":27,"v":0.4},{"n":"Cengiz Ünder","p":"FV","a":29,"v":1.8},{"n":"Mame Thiam","p":"FV","a":34,"v":0.4},{"n":"Youssoufa Moukoko","p":"FV","a":22,"v":5.8},{"n":"Jesús Ramírez","p":"FV","a":28,"v":5.3},{"n":"Hasanege Akdoğan","p":"FV","a":18,"v":0.7},{"n":"Furkan Çetinkaya","p":"FV","a":17,"v":0.2},{"n":"Alexandros Kyziridis","p":"FV","a":26,"v":0.8}]}]},"premier":{"ad":"Premier League 2026-27","isimler":"int","taban":64,"teams":[
 {"name":"Manchester City","short":"MCI","city":"Manchester","c1":"#6CABDD","c2":"#1C2C5B","stadium":"Etihad Stadium","capacity":61038,"coach":"Enzo Maresca","players":[{"n":"Gianluigi Donnarumma","p":"KL","a":27,"v":50.5},{"n":"Gerónimo Rulli","p":"KL","a":34,"v":4.3},{"n":"Marcus Bettinelli","p":"KL","a":34,"v":0.6},{"n":"Rúben Dias","p":"DEF","a":29,"v":59.1},{"n":"Marc Guéhi","p":"DEF","a":26,"v":75.3},{"n":"Joško Gvardiol","p":"DEF","a":24,"v":73.6},{"n":"Rayan Aït-Nouri","p":"DEF","a":25,"v":43},{"n":"Abdukodir Khusanov","p":"DEF","a":22,"v":61.9},{"n":"Rico Lewis","p":"DEF","a":22,"v":31.4},{"n":"Matheus Nunes","p":"DEF","a":28,"v":44.1},{"n":"Nico O'Reilly","p":"OS","a":21,"v":77.3},{"n":"Elliot Anderson","p":"OS","a":24,"v":101},{"n":"Mateo Kovačić","p":"OS","a":32,"v":6},{"n":"Rayan Cherki","p":"OS","a":23,"v":109.2},{"n":"Enzo Fernández","p":"OS","a":25,"v":116.4},{"n":"Ayyoub Bouaddi","p":"OS","a":19,"v":126},{"n":"Phil Foden","p":"OS","a":26,"v":64.6},{"n":"Erling Haaland","p":"FV","a":26,"v":159.3,"g":90,"p2":[]},{"n":"Antoine Semenyo","p":"FV","a":26,"v":73},{"n":"Iliman Ndiaye","p":"FV","a":26,"v":71.2},{"n":"Jérémy Doku","p":"FV","a":24,"v":87.1},{"n":"Allan","p":"FV","a":22,"v":39.9},{"n":"Ryan McAidoo","p":"FV","a":18,"v":15}]},
 {"name":"Liverpool","short":"LIV","city":"Liverpool","c1":"#C8102E","c2":"#F6EB61","stadium":"Anfield","capacity":61276,"coach":"Andoni Iraola","players":[{"n":"Alisson Becker","p":"KL","a":34,"v":12.9,"g":88},{"n":"Giorgi Mamardashvili","p":"KL","a":26,"v":35.8},{"n":"Freddie Woodman","p":"KL","a":29,"v":2.3},{"n":"Vítězslav Jaroš","p":"KL","a":25,"v":6.4},{"n":"Virgil van Dijk","p":"DEF","a":35,"v":13,"g":87,"p2":[]},{"n":"Jérémy Jacquet","p":"DEF","a":21,"v":85.2},{"n":"Milos Kerkez","p":"DEF","a":23,"v":48.3},{"n":"Conor Bradley","p":"DEF","a":23,"v":26.4},{"n":"Giovanni Leoni","p":"DEF","a":19,"v":30.5},{"n":"Kostas Tsimikas","p":"DEF","a":30,"v":2.5},{"n":"Jeremie Frimpong","p":"DEF","a":25,"v":37.9},{"n":"Ronald Araújo","p":"DEF","a":27,"v":26},{"n":"Joe Gomez","p":"DEF","a":29,"v":6.7},{"n":"Wataru Endo","p":"OS","a":33,"v":1.8},{"n":"Dominik Szoboszlai","p":"OS","a":26,"v":101.8},{"n":"Alexis Mac Allister","p":"OS","a":27,"v":61.2},{"n":"Ryan Gravenberch","p":"OS","a":24,"v":72.4},{"n":"Florian Wirtz","p":"OS","a":23,"v":74.7,"g":87,"p2":["FV"]},{"n":"Trey Nyoni","p":"OS","a":19,"v":26.6},{"n":"Alexander Isak","p":"FV","a":27,"v":101.9},{"n":"Federico Chiesa","p":"FV","a":29,"v":11.2},{"n":"Cody Gakpo","p":"FV","a":27,"v":73.1},{"n":"Hugo Ekitike","p":"FV","a":24,"v":70.9},{"n":"Víctor Muñoz","p":"FV","a":23,"v":50.3},{"n":"Bradley Barcola","p":"FV","a":24,"v":97.3},{"n":"Lewis Koumas","p":"FV","a":21,"v":13.3},{"n":"Rio Ngumoha","p":"FV","a":18,"v":71.3}]},
 {"name":"Arsenal","short":"ARS","city":"London","c1":"#EF0107","c2":"#FFFFFF","stadium":"Emirates Stadium","capacity":60704,"coach":"Mikel Arteta","players":[{"n":"David Raya","p":"KL","a":31,"v":25.9},{"n":"Kepa Arrizabalaga","p":"KL","a":32,"v":4.5},{"n":"Illan Meslier","p":"KL","a":26,"v":7.9},{"n":"William Saliba","p":"DEF","a":25,"v":112},{"n":"Gabriel Magalhães","p":"DEF","a":28,"v":73.9},{"n":"Ben White","p":"DEF","a":29,"v":39.2},{"n":"Cristhian Mosquera","p":"DEF","a":22,"v":56.4},{"n":"Jurriën Timber","p":"DEF","a":25,"v":66.4},{"n":"Riccardo Calafiori","p":"DEF","a":24,"v":77.4},{"n":"Ezri Konsa","p":"DEF","a":29,"v":57.9},{"n":"Piero Hincapié","p":"DEF","a":24,"v":60.3},{"n":"Myles Lewis-Skelly","p":"DEF","a":20,"v":72.6},{"n":"Martin Ødegaard","p":"OS","a":27,"v":67.9},{"n":"Declan Rice","p":"OS","a":27,"v":106.9,"g":87,"p2":["DEF"]},{"n":"Mikel Merino","p":"OS","a":30,"v":20.4},{"n":"Martín Zubimendi","p":"OS","a":27,"v":70},{"n":"Bruno Guimarães","p":"OS","a":29,"v":67.5},{"n":"Eberechi Eze","p":"OS","a":28,"v":58.2},{"n":"Max Dowman","p":"FV","a":16,"v":60},{"n":"Bukayo Saka","p":"FV","a":25,"v":96.8,"g":88,"p2":["OS"]},{"n":"Viktor Gyökeres","p":"FV","a":28,"v":58.2},{"n":"Kai Havertz","p":"FV","a":27,"v":53.7},{"n":"Noni Madueke","p":"FV","a":24,"v":53.2},{"n":"Christos Tzolis","p":"FV","a":24,"v":48.8}]},
 {"name":"Chelsea","short":"CHE","city":"Londra","c1":"#034694","c2":"#FFFFFF","stadium":"Stamford Bridge","capacity":40044,"coach":"Xabi Alonso","players":[{"n":"Emiliano Martínez","p":"KL","a":34,"v":12.6,"g":85},{"n":"Mike Penders","p":"KL","a":21,"v":30.7},{"n":"Gabriel Slonina","p":"KL","a":22,"v":4.5},{"n":"Aarón Anselmino","p":"DEF","a":21,"v":15},{"n":"Josh Acheampong","p":"DEF","a":20,"v":24.9},{"n":"Pep Chavarría","p":"DEF","a":28,"v":20.3},{"n":"Reece James","p":"DEF","a":26,"v":60.4},{"n":"Malo Gusto","p":"DEF","a":23,"v":45.3},{"n":"Marco Palestra","p":"DEF","a":21,"v":52.1},{"n":"Maxence Lacroix","p":"DEF","a":26,"v":61.3},{"n":"Jorrel Hato","p":"DEF","a":20,"v":59.4},{"n":"Levi Colwill","p":"DEF","a":23,"v":61.4},{"n":"Wesley Fofana","p":"DEF","a":25,"v":39.9},{"n":"Cole Palmer","p":"OS","a":24,"v":97.9,"g":87,"p2":["FV"]},{"n":"Roméo Lavia","p":"OS","a":22,"v":27.7},{"n":"Valentín Barco","p":"OS","a":22,"v":50.9},{"n":"Jordan Henderson","p":"OS","a":36,"v":1.4},{"n":"Moisés Caicedo","p":"OS","a":25,"v":104.2},{"n":"Morgan Rogers","p":"OS","a":24,"v":97.6},{"n":"João Pedro","p":"FV","a":25,"v":102.2},{"n":"Emmanuel Emegha","p":"FV","a":23,"v":25.7},{"n":"Jamie Gittens","p":"FV","a":22,"v":34.8},{"n":"Geovany Quenda","p":"FV","a":19,"v":55.4},{"n":"Pedro Neto","p":"FV","a":26,"v":61.3},{"n":"Estêvão","p":"FV","a":19,"v":106.6},{"n":"Danny Welbeck","p":"FV","a":36,"v":2.3}]},
 {"name":"Manchester United","short":"MUN","city":"Manchester","c1":"#DA291C","c2":"#FBE122","stadium":"Old Trafford","capacity":74158,"coach":"Mauricio Pochettino","players":[{"n":"Senne Lammens","p":"KL","a":24,"v":45.1},{"n":"Karl Darlow","p":"KL","a":36,"v":0.9},{"n":"Tom Heaton","p":"KL","a":40,"v":0.6,"g":64},{"n":"Leny Yoro","p":"DEF","a":21,"v":57.6},{"n":"Matthijs de Ligt","p":"DEF","a":27,"v":27.1},{"n":"Noussair Mazraoui","p":"DEF","a":29,"v":16.5},{"n":"Ayden Heaven","p":"DEF","a":20,"v":41.1},{"n":"Harry Maguire","p":"DEF","a":33,"v":5.2},{"n":"Lisandro Martínez","p":"DEF","a":28,"v":30.8},{"n":"Luke Shaw","p":"DEF","a":31,"v":5.5},{"n":"Diogo Dalot","p":"DEF","a":27,"v":31.7},{"n":"Patrick Dorgu","p":"DEF","a":22,"v":46.3},{"n":"Andrey Santos","p":"OS","a":22,"v":54.1},{"n":"Carlos Baleba","p":"OS","a":22,"v":68},{"n":"Kobbie Mainoo","p":"OS","a":21,"v":92.3},{"n":"Manuel Ugarte","p":"OS","a":25,"v":24.6},{"n":"Bruno Fernandes","p":"OS","a":32,"v":23.8,"g":86,"p2":["FV"]},{"n":"Youri Tielemans","p":"OS","a":29,"v":47.5},{"n":"Mason Mount","p":"OS","a":27,"v":22.3},{"n":"Amad Diallo","p":"FV","a":24,"v":52.2},{"n":"Marcus Rashford","p":"FV","a":29,"v":36.4},{"n":"Shea Lacey","p":"FV","a":19,"v":21.3},{"n":"Benjamin Šeško","p":"FV","a":23,"v":73.3},{"n":"Bryan Mbeumo","p":"FV","a":27,"v":72.9},{"n":"Joshua Zirkzee","p":"FV","a":25,"v":24.5},{"n":"Matheus Cunha","p":"FV","a":27,"v":72.5}]},
+{"name":"Aston Villa","short":"AVL","city":"Birmingham","c1":"#670E36","c2":"#95BFE5","stadium":"Villa Park","capacity":36887,"coach":"Unai Emery","players":[{"n":"Marco Bizot","p":"KL","a":35,"v":0.66},{"n":"James Wright","p":"KL","a":22,"v":0.6},{"n":"Zion Suzuki","p":"KL","a":24,"v":22.14},{"n":"Taylor Harwood-Bellis","p":"DEF","a":24,"v":16.5},{"n":"Ian Maatsen","p":"DEF","a":24,"v":26.04},{"n":"Modou Kéba Cissé","p":"DEF","a":21,"v":6.78},{"n":"Tyrone Mings","p":"DEF","a":33,"v":1.2},{"n":"Pau Torres","p":"DEF","a":29,"v":11.64},{"n":"Victor Lindelöf","p":"DEF","a":32,"v":2.76},{"n":"Aaron Wan-Bissaka","p":"DEF","a":29,"v":10.56},{"n":"Matteo Ruggeri","p":"DEF","a":24,"v":22.08},{"n":"Matty Cash","p":"DEF","a":29,"v":14.16},{"n":"Boubacar Kamara","p":"OS","a":27,"v":32.04},{"n":"Leon Goretzka","p":"OS","a":31,"v":5.88},{"n":"Amadou Onana","p":"OS","a":25,"v":26.46},{"n":"Ross Barkley","p":"OS","a":33,"v":1.32},{"n":"Lamare Bogarde","p":"OS","a":22,"v":11.88},{"n":"John McGinn","p":"OS","a":32,"v":7.44},{"n":"Emiliano Buendía","p":"OS","a":29,"v":8.4},{"n":"João Gomes","p":"OS","a":25,"v":28.62},{"n":"Johan Manzambi","p":"OS","a":21,"v":42.84},{"n":"George Hemmings","p":"OS","a":19,"v":13.44},{"n":"Nicolas Jackson","p":"FV","a":25,"v":32.64},{"n":"Alejandro Garnacho","p":"FV","a":22,"v":17.34},{"n":"Alysson","p":"FV","a":20,"v":12.9},{"n":"Ibrahim Mbaye","p":"FV","a":18,"v":48.6},{"n":"Tammy Abraham","p":"FV","a":29,"v":12.06}]},
+{"name":"Bournemouth","short":"BOU","city":"Bournemouth","c1":"#DA291C","c2":"#000000","stadium":"Dean Court","capacity":12357,"coach":"Marco Rose","players":[{"n":"Đorđe Petrović","p":"KL","a":27,"v":21.66},{"n":"Fraser Forster","p":"KL","a":38,"v":0.24},{"n":"Michele Di Gregorio","p":"KL","a":29,"v":6.12},{"n":"Adrien Truffert","p":"DEF","a":25,"v":26.94},{"n":"Bafodé Diakité","p":"DEF","a":25,"v":15.12},{"n":"Juanlu Sánchez","p":"DEF","a":23,"v":8.58},{"n":"Julio Soler","p":"DEF","a":21,"v":5.16},{"n":"Max Aarons","p":"DEF","a":26,"v":1.2},{"n":"Veljko Milosavljević","p":"DEF","a":19,"v":17.82},{"n":"James Hill","p":"DEF","a":24,"v":22.14},{"n":"Julián Araujo","p":"DEF","a":25,"v":4.56},{"n":"Adam Smith","p":"DEF","a":35,"v":0.6},{"n":"António Silva","p":"DEF","a":23,"v":23.28},{"n":"Alex Tóth","p":"OS","a":21,"v":10.8},{"n":"Tyler Adams","p":"OS","a":27,"v":17.82},{"n":"Alex Scott","p":"OS","a":23,"v":40.98},{"n":"Justin Kluivert","p":"OS","a":27,"v":13.98},{"n":"Ryan Christie","p":"OS","a":31,"v":4.32},{"n":"Lewis Cook","p":"OS","a":29,"v":6.84},{"n":"Marcus Tavernier","p":"OS","a":27,"v":20.52},{"n":"David Brooks","p":"OS","a":29,"v":8.52},{"n":"Álvaro Rodríguez","p":"FV","a":22,"v":15.36},{"n":"Ben Gannon-Doak","p":"FV","a":21,"v":12.84},{"n":"Eli Junior Kroupi","p":"FV","a":20,"v":46.86},{"n":"Daniel Jebbison","p":"FV","a":23,"v":6.78},{"n":"Evanilson","p":"FV","a":27,"v":26.52},{"n":"Amine Adli","p":"FV","a":26,"v":14.82},{"n":"Rayan","p":"FV","a":20,"v":42.78}]},
+{"name":"Brentford","short":"BRE","city":"London","c1":"#E30613","c2":"#FFFFFF","stadium":"Brentford Community Stadium","capacity":17250,"coach":"Keith Andrews","players":[{"n":"Caoimhín Kelleher","p":"KL","a":28,"v":22.44},{"n":"Ellery Balcombe","p":"KL","a":27,"v":0.36},{"n":"Hákon Valdimarsson","p":"KL","a":25,"v":1.38},{"n":"Benjamin Fredrick","p":"DEF","a":21,"v":0.6},{"n":"Rico Henry","p":"DEF","a":29,"v":4.62},{"n":"Sepp van den Berg","p":"DEF","a":24,"v":24.72},{"n":"Aaron Hickey","p":"DEF","a":24,"v":13.32},{"n":"Jannik Schuster","p":"DEF","a":20,"v":16.68},{"n":"Kim Ji-soo","p":"DEF","a":21,"v":0.84},{"n":"Nathan Collins","p":"DEF","a":25,"v":22.74},{"n":"Michael Kayode","p":"DEF","a":22,"v":33.36},{"n":"Kristoffer Ajer","p":"DEF","a":28,"v":15.6},{"n":"El Hadji Malick Diouf","p":"DEF","a":21,"v":22.2},{"n":"Keane Lewis-Potter","p":"OS","a":25,"v":21.96},{"n":"Antoni Milambo","p":"OS","a":21,"v":12.96},{"n":"Mikkel Damsgaard","p":"OS","a":26,"v":22.56},{"n":"Vitaly Janelt","p":"OS","a":28,"v":13.92},{"n":"Josh Dasilva","p":"OS","a":28,"v":0.72},{"n":"Mamadou Sangaré","p":"OS","a":24,"v":41.16},{"n":"Yehor Yarmolyuk","p":"OS","a":22,"v":26.52},{"n":"Fábio Carvalho","p":"OS","a":24,"v":6.9},{"n":"Mathias Jensen","p":"OS","a":30,"v":3.3},{"n":"Gustavo Nunes","p":"FV","a":21,"v":null},{"n":"Callum Wilson","p":"FV","a":34,"v":1.38},{"n":"Kaye Furo","p":"FV","a":19,"v":9.24},{"n":"Dango Ouattara","p":"FV","a":24,"v":25.74},{"n":"Jaidon Anthony","p":"FV","a":27,"v":14.7},{"n":"Kevin Schade","p":"FV","a":25,"v":32.16},{"n":"Igor Thiago","p":"FV","a":25,"v":40.92}]},
+{"name":"Brighton & Hove Albion","short":"BHA","city":"Brighton","c1":"#0057B8","c2":"#FFFFFF","stadium":"Falmer Stadium","capacity":32176,"coach":"Fabian Hürzeler","players":[{"n":"Tom McGill","p":"KL","a":26,"v":0.3},{"n":"Bart Verbruggen","p":"KL","a":24,"v":25.86},{"n":"Jason Steele","p":"KL","a":36,"v":0.24},{"n":"Jaouen Hadjam","p":"DEF","a":23,"v":8.4},{"n":"Luka Vušković","p":"DEF","a":19,"v":51.48},{"n":"Olivier Boscagli","p":"DEF","a":29,"v":14.1},{"n":"Mats Wieffer","p":"DEF","a":27,"v":16.14},{"n":"Pascal Struijk","p":"DEF","a":27,"v":15.12},{"n":"Ferdi Kadıoğlu","p":"DEF","a":27,"v":26.16},{"n":"Lewis Dunk","p":"DEF","a":35,"v":1.56},{"n":"Michael Svoboda","p":"DEF","a":28,"v":3.12},{"n":"Costinha","p":"DEF","a":26,"v":7.92},{"n":"Maxim De Cuyper","p":"DEF","a":25,"v":21.3},{"n":"Jack Hinshelwood","p":"OS","a":21,"v":29.58},{"n":"Malick Yalcouyé","p":"OS","a":21,"v":11.76},{"n":"Matt O'Riley","p":"OS","a":26,"v":12.66},{"n":"Diego Gómez","p":"OS","a":23,"v":24.48},{"n":"Pascal Groß","p":"OS","a":35,"v":1.08},{"n":"Chema Andrés","p":"OS","a":21,"v":15.96},{"n":"Yasin Ayari","p":"OS","a":23,"v":21.78},{"n":"Charalampos Kostoulas","p":"FV","a":19,"v":33.9},{"n":"Evan Ferguson","p":"FV","a":22,"v":12.72},{"n":"Ibrahim Osman","p":"FV","a":22,"v":6.78},{"n":"Zadok Yohanna","p":"FV","a":19,"v":19.02},{"n":"Promise David","p":"FV","a":25,"v":14.88},{"n":"Femi Azeez","p":"FV","a":25,"v":11.22},{"n":"Kaoru Mitoma","p":"FV","a":29,"v":9.06},{"n":"Yankuba Minteh","p":"FV","a":22,"v":41.22},{"n":"Georginio Rutter","p":"FV","a":24,"v":20.7}]},
+{"name":"Coventry City","short":"COV","city":"Coventry","c1":"#59CBE8","c2":"#FFFFFF","stadium":"Coventry Building Society Arena","capacity":32609,"coach":"Frank Lampard","players":[{"n":"Ben Wilson","p":"KL","a":34,"v":0.24},{"n":"Carl Rushworth","p":"KL","a":25,"v":11.52},{"n":"Dan Bentley","p":"KL","a":33,"v":0.48},{"n":"Aurèle Amenda","p":"DEF","a":23,"v":12},{"n":"Bobby Thomas","p":"DEF","a":25,"v":14.88},{"n":"Jake Bidwell","p":"DEF","a":33,"v":0.42},{"n":"Luke Woolfenden","p":"DEF","a":28,"v":0.96},{"n":"Milan van Ewijk","p":"DEF","a":26,"v":11.16},{"n":"Stephen Mfuni","p":"DEF","a":18,"v":4.5},{"n":"Kaine Kesler-Hayden","p":"DEF","a":24,"v":2.76},{"n":"Ethan Pinnock","p":"DEF","a":33,"v":1.2},{"n":"Joel Latibeaudiere","p":"DEF","a":26,"v":1.44},{"n":"Jay Dasilva","p":"DEF","a":28,"v":5.76},{"n":"Frank Onyeka","p":"OS","a":28,"v":5.04},{"n":"Josh Eccles","p":"OS","a":26,"v":6.9},{"n":"Victor Torp","p":"OS","a":27,"v":8.58},{"n":"Gustavo Hamer","p":"OS","a":29,"v":4.02},{"n":"Matt Grimes","p":"OS","a":31,"v":3.12},{"n":"Jack Rudoni","p":"OS","a":25,"v":12.96},{"n":"Caleb Yirenkyi","p":"OS","a":20,"v":null},{"n":"Brandon Thomas-Asante","p":"FV","a":27,"v":9.18},{"n":"Ellis Simms","p":"FV","a":25,"v":7.98},{"n":"Haji Wright","p":"FV","a":28,"v":7.2},{"n":"Sidiki Cherif","p":"FV","a":19,"v":13.14},{"n":"Taiwo Awoniyi","p":"FV","a":29,"v":3.84},{"n":"Ephron Mason-Clark","p":"FV","a":27,"v":9.9},{"n":"Loum Tchaouna","p":"FV","a":23,"v":13.38},{"n":"Tatsuhiro Sakamoto","p":"FV","a":30,"v":1.44},{"n":"Yann Gboho","p":"FV","a":25,"v":9.3}]},
+{"name":"Crystal Palace","short":"CRY","city":"London","c1":"#1B458F","c2":"#C4122E","stadium":"Selhurst Park","capacity":25194,"coach":"Thomas Frank","players":[{"n":"Remi Matthews","p":"KL","a":32,"v":0.24},{"n":"Dean Henderson","p":"KL","a":29,"v":20.88},{"n":"Walter Benítez","p":"KL","a":33,"v":1.44},{"n":"Axel Disasi","p":"DEF","a":28,"v":10.62},{"n":"Ben Chilwell","p":"DEF","a":29,"v":3.84},{"n":"Chris Richards","p":"DEF","a":26,"v":16.86},{"n":"Jaydee Canvot","p":"DEF","a":20,"v":30.78},{"n":"Tyrick Mitchell","p":"DEF","a":27,"v":10.8},{"n":"Chadi Riad","p":"DEF","a":23,"v":11.94},{"n":"Takehiro Tomiyasu","p":"DEF","a":28,"v":1.5},{"n":"Honest Ahanor","p":"DEF","a":18,"v":32.46},{"n":"Anan Khalaili","p":"DEF","a":22,"v":15.96},{"n":"Óscar Mingueza","p":"DEF","a":27,"v":11.1},{"n":"Cheick Doucouré","p":"OS","a":26,"v":4.98},{"n":"Jefferson Lerma","p":"OS","a":32,"v":1.74},{"n":"Will Hughes","p":"OS","a":31,"v":1.56},{"n":"Adam Wharton","p":"OS","a":22,"v":48.06},{"n":"Daichi Kamada","p":"OS","a":30,"v":4.56},{"n":"Quinten Timber","p":"OS","a":25,"v":16.2},{"n":"Eddie Nketiah","p":"FV","a":27,"v":10.38},{"n":"Ismaïla Sarr","p":"FV","a":28,"v":29.28},{"n":"Yéremy Pino","p":"FV","a":24,"v":23.58},{"n":"Darío Osorio","p":"FV","a":22,"v":15.36},{"n":"Dwight McNeil","p":"FV","a":27,"v":14.94},{"n":"Evann Guessand","p":"FV","a":25,"v":14.64},{"n":"Zavier Gozo","p":"FV","a":19,"v":6},{"n":"Jean-Philippe Mateta","p":"FV","a":29,"v":15.66},{"n":"Jørgen Strand Larsen","p":"FV","a":26,"v":28.5}]},
+{"name":"Everton","short":"EVE","city":"Liverpool","c1":"#003399","c2":"#FFFFFF","stadium":"Hill Dickinson Stadium","capacity":52769,"coach":"David Moyes","players":[{"n":"Jordan Pickford","p":"KL","a":32,"v":10.2},{"n":"Mark Travers","p":"KL","a":27,"v":2.64},{"n":"Tom King","p":"KL","a":31,"v":0.36},{"n":"James Tarkowski","p":"DEF","a":34,"v":3},{"n":"Jarrad Branthwaite","p":"DEF","a":24,"v":31.74},{"n":"Michael Keane","p":"DEF","a":33,"v":1.02},{"n":"Vitaliy Mykolenko","p":"DEF","a":27,"v":16.2},{"n":"Jake O'Brien","p":"DEF","a":25,"v":11.04},{"n":"Ainsley Maitland-Niles","p":"DEF","a":29,"v":7.2},{"n":"Christian Nørgaard","p":"OS","a":32,"v":2.58},{"n":"Harrison Armstrong","p":"OS","a":19,"v":23.94},{"n":"Hayden Hackney","p":"OS","a":24,"v":24.3},{"n":"James Garner","p":"OS","a":25,"v":35.88},{"n":"Kiernan Dewsbury-Hall","p":"OS","a":28,"v":27.54},{"n":"Charly Alcaraz","p":"OS","a":24,"v":9.96},{"n":"Merlin Röhl","p":"OS","a":24,"v":15.18},{"n":"Jack Grealish","p":"OS","a":31,"v":9.48},{"n":"Braiden Graham","p":"FV","a":19,"v":0.6},{"n":"Tyler Dibling","p":"FV","a":20,"v":13.02},{"n":"Tyrique George","p":"FV","a":20,"v":17.52},{"n":"Thierno Barry","p":"FV","a":24,"v":27.54},{"n":"Brennan Johnson","p":"FV","a":25,"v":16.68}]},
+{"name":"Fulham","short":"FUL","city":"London","c1":"#FFFFFF","c2":"#000000","stadium":"Craven Cottage","capacity":28107,"coach":"Álvaro Arbeloa","players":[{"n":"Benjamin Lecomte","p":"KL","a":35,"v":0.6},{"n":"Bernd Leno","p":"KL","a":34,"v":2.7},{"n":"Antonee Robinson","p":"DEF","a":29,"v":11.28},{"n":"David Affengruber","p":"DEF","a":25,"v":14.82},{"n":"Joachim Andersen","p":"DEF","a":30,"v":null},{"n":"Jorge Cuenca","p":"DEF","a":27,"v":6.24},{"n":"Timothy Castagne","p":"DEF","a":31,"v":3.66},{"n":"Ryan Sessegnon","p":"DEF","a":26,"v":11.28},{"n":"Kenny Tete","p":"DEF","a":31,"v":3.12},{"n":"Calvin Bassey","p":"DEF","a":26,"v":15.96},{"n":"Emile Smith Rowe","p":"OS","a":26,"v":11.76},{"n":"Manuel Ángel","p":"OS","a":22,"v":null},{"n":"Sander Berge","p":"OS","a":28,"v":15.42},{"n":"Hugo Larsson","p":"OS","a":22,"v":17.22},{"n":"Josh King","p":"OS","a":19,"v":33.12},{"n":"Shea Charles","p":"OS","a":23,"v":16.62},{"n":"César Palacios","p":"OS","a":22,"v":11.34},{"n":"Tom Cairney","p":"OS","a":35,"v":0.36},{"n":"Alex Iwobi","p":"OS","a":30,"v":10.74},{"n":"Harrison Reed","p":"OS","a":31,"v":0.66},{"n":"Jonah Kusi-Asare","p":"FV","a":19,"v":8.1},{"n":"Kevin","p":"FV","a":23,"v":16.68},{"n":"Gonzalo García","p":"FV","a":22,"v":26.16},{"n":"Oscar Bobb","p":"FV","a":23,"v":21.78},{"n":"Rodrigo Muniz","p":"FV","a":25,"v":14.7}]},
+{"name":"Hull City","short":"HUL","city":"Hull","c1":"#F5A12D","c2":"#000000","stadium":"MKM Stadium","capacity":24983,"coach":"Sergej Jakirović","players":[{"n":"Jack Butland","p":"KL","a":33,"v":1},{"n":"Dillon Phillips","p":"KL","a":31,"v":0.6},{"n":"Konstantinos Tzolakis","p":"KL","a":24,"v":3},{"n":"Lewie Coyle","p":"DEF","a":31,"v":1},{"n":"Ryan Giles","p":"DEF","a":26,"v":3},{"n":"Charlie Hughes","p":"DEF","a":22,"v":2},{"n":"Semi Ajayi","p":"DEF","a":33,"v":1.5},{"n":"John Egan","p":"DEF","a":34,"v":1},{"n":"Paddy McNair","p":"DEF","a":31,"v":2},{"n":"Brooke Norton-Cuffy","p":"DEF","a":22,"v":4},{"n":"Lucas Herrington","p":"DEF","a":21,"v":2},{"n":"Matt Targett","p":"DEF","a":31,"v":2.5},{"n":"Nobel Mendy","p":"DEF","a":22,"v":1.5},{"n":"Hidemasa Morita","p":"OS","a":31,"v":3},{"n":"Eliot Matazo","p":"OS","a":24,"v":3.5},{"n":"Jens Hjertø-Dahl","p":"OS","a":19,"v":1.5},{"n":"Óscar Zambrano","p":"OS","a":22,"v":2},{"n":"Darko Gyabi","p":"OS","a":22,"v":2.5},{"n":"Matt Crooks","p":"OS","a":33,"v":1},{"n":"Kieran Dowell","p":"OS","a":29,"v":1.5},{"n":"Regan Slater","p":"OS","a":27,"v":2},{"n":"Lucas Gourna-Douath","p":"OS","a":23,"v":8},{"n":"Abdülkadir Ömür","p":"OS","a":27,"v":5},{"n":"Christos Mouzakitis","p":"OS","a":20,"v":2.5},{"n":"Tim Iroegbunam","p":"OS","a":23,"v":8},{"n":"Joe Gelhardt","p":"OS","a":24,"v":2.5},{"n":"Sorba Thomas","p":"FV","a":27,"v":2},{"n":"Oli McBurnie","p":"FV","a":30,"v":1},{"n":"Mohamed Belloumi","p":"FV","a":21,"v":3},{"n":"Elliot Stroud","p":"FV","a":20,"v":1},{"n":"Ilyas Ansah","p":"FV","a":21,"v":3},{"n":"Robinio Vaz","p":"FV","a":19,"v":8},{"n":"Mohamed-Ali Cho","p":"FV","a":22,"v":5}]},
+{"name":"Ipswich Town","short":"IPS","city":"Ipswich","c1":"#0044AA","c2":"#FFFFFF","stadium":"Portman Road","capacity":30056,"coach":"Gary O'Neil","players":[{"n":"Alex Palmer","p":"KL","a":30,"v":3},{"n":"David Button","p":"KL","a":37,"v":0.3},{"n":"Christian Walton","p":"KL","a":31,"v":1.5},{"n":"Kjell Scherpen","p":"KL","a":26,"v":2},{"n":"Darnell Furlong","p":"DEF","a":31,"v":2},{"n":"Leif Davis","p":"DEF","a":26,"v":8},{"n":"Cédric Kipré","p":"DEF","a":29,"v":3},{"n":"Issa Diop","p":"DEF","a":29,"v":6},{"n":"Jacob Greaves","p":"DEF","a":25,"v":6},{"n":"Dara O'Shea","p":"DEF","a":28,"v":8},{"n":"Abdoul Ouattara","p":"DEF","a":23,"v":2},{"n":"Azor Matusiwa","p":"OS","a":28,"v":6},{"n":"Florentino Luís","p":"OS","a":27,"v":8},{"n":"Jack Taylor","p":"OS","a":27,"v":4},{"n":"Saša Lukić","p":"OS","a":30,"v":6},{"n":"Exequiel Palacios","p":"OS","a":28,"v":12},{"n":"Marcelino Núñez","p":"OS","a":26,"v":6},{"n":"Abdul Fatawu","p":"FV","a":22,"v":8},{"n":"Sindre Walle Egeli","p":"FV","a":21,"v":5},{"n":"Zian Flemming","p":"FV","a":28,"v":8},{"n":"Julio Enciso","p":"FV","a":22,"v":10},{"n":"Jaden Philogene","p":"FV","a":25,"v":8},{"n":"Emersonn","p":"FV","a":21,"v":4},{"n":"Kasey McAteer","p":"FV","a":25,"v":4},{"n":"Chuba Akpom","p":"FV","a":31,"v":3},{"n":"Anis Mehmeti","p":"FV","a":25,"v":4},{"n":"Daizen Maeda","p":"FV","a":29,"v":8},{"n":"Jack Clarke","p":"FV","a":26,"v":6}]},
+{"name":"Leeds United","short":"LEE","city":"Leeds","c1":"#FFFFFF","c2":"#1D428A","stadium":"Elland Road","capacity":37633,"coach":"Daniel Farke","players":[{"n":"James Trafford","p":"KL","a":24,"v":28},{"n":"Michael Zetterer","p":"KL","a":31,"v":4},{"n":"Alex Cairns","p":"KL","a":33,"v":0.3},{"n":"Jayden Bogle","p":"DEF","a":26,"v":8},{"n":"Gabriel Gudmundsson","p":"DEF","a":27,"v":12},{"n":"Tarik Muharemović","p":"DEF","a":23,"v":12},{"n":"Joe Rodon","p":"DEF","a":29,"v":10},{"n":"Jaka Bijol","p":"DEF","a":27,"v":12},{"n":"James Justin","p":"DEF","a":28,"v":8},{"n":"Melvin Bard","p":"DEF","a":26,"v":5},{"n":"Nico Elvedi","p":"DEF","a":30,"v":5},{"n":"Jayden Lienou","p":"DEF","a":19,"v":0.5},{"n":"Ethan Ampadu","p":"OS","a":26,"v":20},{"n":"Sean Longstaff","p":"OS","a":28,"v":8},{"n":"Anton Stach","p":"OS","a":28,"v":18},{"n":"Ao Tanaka","p":"OS","a":28,"v":8},{"n":"Ilia Gruev","p":"OS","a":26,"v":7},{"n":"Brenden Aaronson","p":"OS","a":26,"v":10},{"n":"Harry Wilson","p":"OS","a":29,"v":12},{"n":"Daniel James","p":"FV","a":29,"v":7},{"n":"Dominic Calvert-Lewin","p":"FV","a":29,"v":12},{"n":"Lukas Nmecha","p":"FV","a":26,"v":10},{"n":"Noah Okafor","p":"FV","a":26,"v":12},{"n":"Jean-Mattéo Bahoya","p":"FV","a":21,"v":8}]},
+{"name":"Newcastle United","short":"NEW","city":"Newcastle upon Tyne","c1":"#241F20","c2":"#FFFFFF","stadium":"St James' Park","capacity":52305,"coach":"Matthias Jaissle","players":[{"n":"Nick Pope","p":"KL","a":34,"v":10.4},{"n":"Lukáš Horníček","p":"KL","a":24,"v":13},{"n":"Ewen Jaouen","p":"KL","a":20,"v":0.65},{"n":"Mark Gillespie","p":"KL","a":34,"v":0.26},{"n":"Aidan Harris","p":"KL","a":20,"v":0.26},{"n":"Tino Livramento","p":"DEF","a":24,"v":45.5},{"n":"Lewis Hall","p":"DEF","a":22,"v":39},{"n":"Sven Botman","p":"DEF","a":27,"v":32.5},{"n":"Fabian Schär","p":"DEF","a":35,"v":3.9},{"n":"Malick Thiaw","p":"DEF","a":25,"v":45.5},{"n":"Dan Burn","p":"DEF","a":34,"v":6.5},{"n":"Amar Dedić","p":"DEF","a":24,"v":15.6},{"n":"Nico González","p":"OS","a":25,"v":65},{"n":"Aladji Bamba","p":"OS","a":20,"v":19.5},{"n":"Sean Steur","p":"OS","a":19,"v":3.9},{"n":"Joe Willock","p":"OS","a":27,"v":13},{"n":"Jacob Ramsey","p":"OS","a":25,"v":32.5},{"n":"Lewis Miley","p":"OS","a":20,"v":32.5},{"n":"Joelinton","p":"OS","a":30,"v":39},{"n":"Jacob Murphy","p":"FV","a":31,"v":13},{"n":"Yoane Wissa","p":"FV","a":30,"v":32.5},{"n":"William Osula","p":"FV","a":23,"v":32.5},{"n":"Harvey Barnes","p":"FV","a":29,"v":32.5},{"n":"Bazoumana Touré","p":"FV","a":20,"v":15.6},{"n":"Anthony Elanga","p":"FV","a":24,"v":39},{"n":"Matias Fernandez-Pardo","p":"FV","a":20,"v":15.6}]},
+{"name":"Nottingham Forest","short":"NFO","city":"Nottingham","c1":"#DD0000","c2":"#FFFFFF","stadium":"City Ground","capacity":31212,"coach":"Oliver Glasner","players":[{"n":"Matz Sels","p":"KL","a":34,"v":8},{"n":"John Victor","p":"KL","a":30,"v":3},{"n":"Steven Benda","p":"KL","a":28,"v":1},{"n":"Ousmane Diomande","p":"DEF","a":23,"v":25},{"n":"Neco Williams","p":"DEF","a":25,"v":18},{"n":"Murillo","p":"DEF","a":24,"v":40},{"n":"Jair Cunha","p":"DEF","a":21,"v":12},{"n":"Luca Netz","p":"DEF","a":23,"v":12},{"n":"Daniel Muñoz","p":"DEF","a":30,"v":25},{"n":"Nikola Milenković","p":"DEF","a":29,"v":20},{"n":"Ola Aina","p":"DEF","a":29,"v":10},{"n":"Nicolò Savona","p":"DEF","a":23,"v":10},{"n":"Ibrahim Sangaré","p":"OS","a":29,"v":25},{"n":"Nicolás Domínguez","p":"OS","a":28,"v":20},{"n":"Morgan Gibbs-White","p":"OS","a":27,"v":40},{"n":"Xaver Schlager","p":"OS","a":29,"v":15},{"n":"Ryan Yates","p":"OS","a":29,"v":10},{"n":"James McAtee","p":"OS","a":24,"v":25},{"n":"Callum Hudson-Odoi","p":"FV","a":26,"v":25},{"n":"Chris Wood","p":"FV","a":35,"v":8},{"n":"Igor Jesus","p":"FV","a":25,"v":25},{"n":"Dan Ndoye","p":"FV","a":26,"v":30},{"n":"Arnaud Kalimuendo","p":"FV","a":24,"v":25},{"n":"Liam Delap","p":"FV","a":23,"v":30}]},
+{"name":"Sunderland","short":"SUN","city":"Sunderland","c1":"#EB172B","c2":"#FFFFFF","stadium":"Stadium of Light","capacity":48095,"coach":"Régis Le Bris","players":[{"n":"Simon Moore","p":"KL","a":36,"v":0.3},{"n":"Robin Roefs","p":"KL","a":23,"v":15},{"n":"Melker Ellborg","p":"KL","a":21,"v":2},{"n":"Dan Ballard","p":"DEF","a":27,"v":8},{"n":"Dayann Methalie","p":"DEF","a":24,"v":3},{"n":"Thomas Meunier","p":"DEF","a":35,"v":1.5},{"n":"Omar Alderete","p":"DEF","a":29,"v":7},{"n":"Reinildo","p":"DEF","a":32,"v":5},{"n":"Nordi Mukiele","p":"DEF","a":29,"v":10},{"n":"Trai Hume","p":"DEF","a":24,"v":8},{"n":"Kevin Danso","p":"DEF","a":28,"v":18},{"n":"Alan Browne","p":"OS","a":31,"v":3},{"n":"Luke O'Nien","p":"OS","a":32,"v":3},{"n":"Chris Rigg","p":"OS","a":19,"v":18},{"n":"Habib Diarra","p":"OS","a":22,"v":18},{"n":"Noah Sadiki","p":"OS","a":22,"v":22},{"n":"Enzo Le Fée","p":"OS","a":26,"v":20},{"n":"Jules Ahoka","p":"OS","a":20,"v":2},{"n":"Granit Xhaka","p":"OS","a":34,"v":8},{"n":"Abdoullah Ba","p":"OS","a":19,"v":5},{"n":"Brian Brobbey","p":"FV","a":24,"v":28},{"n":"Nilson Angulo","p":"FV","a":22,"v":18},{"n":"Chemsdine Talbi","p":"FV","a":21,"v":15},{"n":"Romaine Mundle","p":"FV","a":23,"v":6},{"n":"Wilson Isidor","p":"FV","a":26,"v":10},{"n":"Jocelin Ta Bi","p":"FV","a":20,"v":3},{"n":"Malick Fofana","p":"FV","a":21,"v":18},{"n":"Juan Riquelme Angulo","p":"FV","a":19,"v":2},{"n":"Timur Tutyerov","p":"FV","a":19,"v":1.5}]},
+{"name":"Tottenham Hotspur","short":"TOT","city":"London","c1":"#FFFFFF","c2":"#132257","stadium":"Tottenham Hotspur Stadium","capacity":62850,"coach":"Roberto De Zerbi","players":[{"n":"Antonín Kinský","p":"KL","a":23,"v":12},{"n":"Martin Dúbravka","p":"KL","a":37,"v":1},{"n":"Brandon Austin","p":"KL","a":27,"v":3},{"n":"Andy Robertson","p":"DEF","a":32,"v":5},{"n":"Tosin Adarabioyo","p":"DEF","a":29,"v":12},{"n":"Marcos Senesi","p":"DEF","a":29,"v":25},{"n":"Jan Paul van Hecke","p":"DEF","a":26,"v":30},{"n":"Destiny Udogie","p":"DEF","a":24,"v":30},{"n":"Pedro Porro","p":"DEF","a":27,"v":30},{"n":"Ben Davies","p":"DEF","a":33,"v":4},{"n":"Micky van de Ven","p":"DEF","a":25,"v":55},{"n":"Xavi Simons","p":"OS","a":23,"v":60},{"n":"Conor Gallagher","p":"OS","a":26,"v":35},{"n":"James Maddison","p":"OS","a":30,"v":30},{"n":"Archie Gray","p":"OS","a":20,"v":40},{"n":"Lucas Bergvall","p":"OS","a":20,"v":40},{"n":"Sandro Tonali","p":"OS","a":26,"v":60},{"n":"Mateus Fernandes","p":"OS","a":22,"v":30},{"n":"Rodrigo Bentancur","p":"OS","a":29,"v":20},{"n":"Luca Williams-Barnett","p":"OS","a":19,"v":0.5},{"n":"Richarlison","p":"FV","a":29,"v":20},{"n":"Mathys Tel","p":"FV","a":21,"v":30},{"n":"Sávio","p":"FV","a":22,"v":30},{"n":"Dominic Solanke","p":"FV","a":29,"v":40},{"n":"Mohammed Kudus","p":"FV","a":26,"v":45},{"n":"Dejan Kulusevski","p":"FV","a":26,"v":40},{"n":"Omar Marmoush","p":"FV","a":27,"v":50},{"n":"Mykhailo Mudryk","p":"FV","a":25,"v":20},{"n":"Wilson Odobert","p":"FV","a":22,"v":25}]}]},"laliga":{"ad":"LaLiga 2026-27","isimler":"int","taban":64,"teams":[
+{"name":"Real Madrid","short":"RMA","city":"Madrid","c1":"#FFFFFF","c2":"#FEBE10","stadium":"Santiago Bernabéu","capacity":83186,"coach":"José Mourinho","players":[{"n":"Thibaut Courtois","p":"KL","a":34,"v":12.6,"g":88},{"n":"Andriy Lunin","p":"KL","a":27,"v":13.1},{"n":"Raúl Asencio","p":"DEF","a":23,"v":21.1},{"n":"Éder Militão","p":"DEF","a":28,"v":15.5},{"n":"Dean Huijsen","p":"DEF","a":21,"v":67.2},{"n":"Trent Alexander-Arnold","p":"DEF","a":28,"v":55},{"n":"Ibrahima Konaté","p":"DEF","a":27,"v":44},{"n":"Marc Cucurella","p":"DEF","a":28,"v":54.9},{"n":"Álvaro Carreras","p":"DEF","a":23,"v":56.3},{"n":"Antonio Rüdiger","p":"DEF","a":33,"v":2.1},{"n":"Ferland Mendy","p":"DEF","a":31,"v":2.5},{"n":"Denzel Dumfries","p":"DEF","a":30,"v":23.2},{"n":"Jude Bellingham","p":"OS","a":23,"v":147.5,"g":89,"p2":["FV"]},{"n":"Eduardo Camavinga","p":"OS","a":24,"v":58.9},{"n":"Federico Valverde","p":"OS","a":28,"v":95.6,"g":88,"p2":["FV","DEF"]},{"n":"Aurélien Tchouaméni","p":"OS","a":26,"v":65.7},{"n":"Arda Güler","p":"OS","a":21,"v":95},{"n":"Bernardo Silva","p":"OS","a":32,"v":15.3},{"n":"Thiago Pitarch","p":"OS","a":19,"v":17.6},{"n":"Vinícius Júnior","p":"FV","a":26,"v":98.9,"g":89,"p2":["OS"]},{"n":"Kylian Mbappé","p":"FV","a":27,"v":120.7,"g":90,"p2":[]},{"n":"Endrick","p":"FV","a":20,"v":49.2},{"n":"Rodrygo","p":"FV","a":25,"v":40.9},{"n":"Carlos Espí","p":"FV","a":21,"v":28.2},{"n":"Brahim Díaz","p":"FV","a":27,"v":23.4},{"n":"Yan Diomande","p":"FV","a":20,"v":108.1}]},
+{"name":"Barcelona","short":"BAR","city":"Barcelona","c1":"#A50044","c2":"#004D98","stadium":"Spotify Camp Nou","capacity":62652,"coach":"Hansi Flick","players":[{"n":"Joan García","p":"KL","a":25,"v":43.2},{"n":"Wojciech Szczęsny","p":"KL","a":36,"v":0.4},{"n":"Dominik Livaković","p":"KL","a":31,"v":2.2},{"n":"João Cancelo","p":"DEF","a":32,"v":5.1},{"n":"Alejandro Balde","p":"DEF","a":23,"v":42.9},{"n":"Pau Cubarsí","p":"DEF","a":19,"v":143.8},{"n":"Xavi Espart","p":"DEF","a":19,"v":30.5},{"n":"Andreas Christensen","p":"DEF","a":30,"v":5.8},{"n":"Gerard Martín","p":"DEF","a":24,"v":37.5},{"n":"Jules Koundé","p":"DEF","a":28,"v":53.2},{"n":"Eric García","p":"DEF","a":25,"v":46.6},{"n":"Brian Fariñas","p":"OS","a":20,"v":null},{"n":"Gavi","p":"OS","a":22,"v":31.5,"g":84,"p2":["FV"]},{"n":"Fermín López","p":"OS","a":23,"v":96.3},{"n":"Pedri","p":"OS","a":24,"v":88.2,"g":88,"p2":["FV"]},{"n":"Rodri","p":"OS","a":30,"v":53.2,"g":88,"p2":["DEF"]},{"n":"Dani Olmo","p":"OS","a":28,"v":55.7},{"n":"Frenkie de Jong","p":"OS","a":29,"v":23.6},{"n":"Marc Bernal","p":"OS","a":19,"v":48.8},{"n":"Gabriel Jesus","p":"FV","a":29,"v":14.9},{"n":"Lamine Yamal","p":"FV","a":19,"v":209.4,"g":89,"p2":["OS"]},{"n":"Raphinha","p":"FV","a":29,"v":53.6,"g":87,"p2":["OS"]},{"n":"Karim Adeyemi","p":"FV","a":24,"v":41.8},{"n":"Anthony Gordon","p":"FV","a":25,"v":72.8},{"n":"Roony Bardghji","p":"FV","a":21,"v":12.2}]},
+{"name":"Atlético Madrid","short":"ATM","city":"Madrid","c1":"#CB3524","c2":"#272E61","stadium":"Riyadh Air Metropolitano","capacity":70813,"coach":"Diego Simeone","players":[{"n":"Jan Oblak","p":"KL","a":33,"v":12.1,"g":86},{"n":"Juan Musso","p":"KL","a":32,"v":2},{"n":"Marcos Llorente","p":"DEF","a":31,"v":11.5},{"n":"Dávid Hancko","p":"DEF","a":28,"v":39.1},{"n":"Marc Pubill","p":"DEF","a":23,"v":68.2},{"n":"Cristian Romero","p":"DEF","a":28,"v":40.7},{"n":"Alejandro Grimaldo","p":"DEF","a":31,"v":20.3},{"n":"Robin Le Normand","p":"DEF","a":30,"v":17.7},{"n":"Dani Martínez","p":"DEF","a":22,"v":null},{"n":"Obed Vargas","p":"OS","a":21,"v":14.2},{"n":"Rodrigo Mendoza","p":"OS","a":21,"v":23.9},{"n":"Johnny Cardoso","p":"OS","a":25,"v":22.4},{"n":"Koke","p":"OS","a":34,"v":2.8},{"n":"Lee Kang-in","p":"OS","a":25,"v":39.4},{"n":"Pablo Barrios","p":"OS","a":23,"v":69.1},{"n":"Álex Baena","p":"OS","a":25,"v":44},{"n":"Giuliano Simeone","p":"OS","a":23,"v":41.4},{"n":"Morten Hjulmand","p":"OS","a":27,"v":42.1},{"n":"Arnau Ortiz","p":"OS","a":25,"v":5.7},{"n":"Alexander Sørloth","p":"FV","a":30,"v":12.5},{"n":"Ademola Lookman","p":"FV","a":29,"v":40.5,"g":84,"p2":["OS"]},{"n":"Jonathan David","p":"FV","a":26,"v":32.8},{"n":"Julián Álvarez","p":"FV","a":26,"v":100.1}]},
+{"name":"Deportivo Alavés","short":"ALA","city":"Vitoria-Gasteiz","c1":"#0761AF","c2":"#FFFFFF","stadium":"Mendizorrotza","capacity":19840,"coach":"Quique Sánchez Flores","players":[{"n":"Antonio Sivera","p":"KL","a":30,"v":5.3},{"n":"Adrián Rodríguez","p":"KL","a":25,"v":0.58},{"n":"Hugo Novoa","p":"DEF","a":23,"v":0.96},{"n":"Nicolás Valentini","p":"DEF","a":25,"v":2.5},{"n":"Facundo Garcés","p":"DEF","a":27,"v":1.6},{"n":"Nahuel Tenaglia","p":"DEF","a":30,"v":2.4},{"n":"Ville Koski","p":"DEF","a":24,"v":4.1},{"n":"Jonny Otto","p":"DEF","a":32,"v":1.3},{"n":"Carlos Protesoni","p":"DEF","a":28,"v":0.97},{"n":"Youssef Enríquez","p":"DEF","a":21,"v":null},{"n":"Selu Diallo","p":"OS","a":23,"v":0.73},{"n":"Denis Suárez","p":"OS","a":32,"v":0.7},{"n":"Ander Guevara","p":"OS","a":29,"v":1.5},{"n":"Antonio Blanco","p":"OS","a":26,"v":7.3},{"n":"Mikel Rodríguez","p":"OS","a":24,"v":0.73},{"n":"Pablo Ibáñez","p":"OS","a":28,"v":3.7},{"n":"Ángel Pérez","p":"FV","a":24,"v":7.2},{"n":"Carles Aleñá","p":"OS","a":28,"v":1.9},{"n":"Abde Rebbach","p":"FV","a":28,"v":1.9},{"n":"Miguel Rodríguez","p":"FV","a":23,"v":5.9},{"n":"Mariano Díaz","p":"FV","a":33,"v":0.4},{"n":"Toni Martínez","p":"FV","a":29,"v":8.1},{"n":"Lucas Boyé","p":"FV","a":30,"v":4.6},{"n":"Aitor Mañas","p":"FV","a":23,"v":null}]},
+{"name":"Athletic Bilbao","short":"ATH","city":"Bilbao","c1":"#EE2523","c2":"#FFFFFF","stadium":"San Mamés","capacity":53289,"coach":"Edin Terzić","players":[{"n":"Unai Simón","p":"KL","a":29,"v":22},{"n":"Álex Padilla","p":"KL","a":23,"v":null},{"n":"Jesús Areso","p":"DEF","a":27,"v":4.9},{"n":"Hugo Rincón","p":"DEF","a":23,"v":4.1},{"n":"Daniel Vivian","p":"DEF","a":27,"v":22},{"n":"Aitor Paredes","p":"DEF","a":26,"v":9},{"n":"Yeray Álvarez","p":"DEF","a":31,"v":0.84},{"n":"Unai Eguiluz","p":"DEF","a":24,"v":0.59},{"n":"Aymeric Laporte","p":"DEF","a":32,"v":5.8},{"n":"Yuri Berchiche","p":"DEF","a":36,"v":0.95},{"n":"Beñat Prados","p":"OS","a":25,"v":14},{"n":"Iñigo Ruiz de Galarreta","p":"OS","a":33,"v":1.3},{"n":"Mikel Jauregizar","p":"OS","a":23,"v":26},{"n":"Alejandro Rego","p":"OS","a":23,"v":6.4},{"n":"Beñat Gerenabarrena","p":"OS","a":23,"v":6.1},{"n":"Álvaro Djaló","p":"FV","a":27,"v":2.4},{"n":"Oihan Sancet","p":"OS","a":26,"v":25},{"n":"Peio Canales","p":"OS","a":21,"v":13},{"n":"Alex Berenguer","p":"FV","a":31,"v":2},{"n":"Iñaki Williams","p":"FV","a":32,"v":5.9},{"n":"Nico Serrano","p":"FV","a":23,"v":1.5},{"n":"Nico Williams","p":"FV","a":24,"v":67},{"n":"Robert Navarro","p":"FV","a":24,"v":7.7},{"n":"Gorka Guruzeta","p":"FV","a":30,"v":4.3},{"n":"Maroan Sannadi","p":"FV","a":25,"v":2.4}]},
+{"name":"Celta Vigo","short":"CEL","city":"Vigo","c1":"#8AC3EE","c2":"#FFFFFF","stadium":"Balaídos","capacity":24870,"coach":"Claudio Giráldez","players":[{"n":"Altay Bayındır","p":"KL","a":28,"v":2.3},{"n":"Ionuț Radu","p":"KL","a":29,"v":11},{"n":"Iván Villar","p":"KL","a":29,"v":0.48},{"n":"Carl Starfelt","p":"DEF","a":31,"v":1.9},{"n":"Marcos Alonso","p":"DEF","a":35,"v":1.5},{"n":"Abdoulaye Faye","p":"DEF","a":22,"v":6},{"n":"Álvaro Núñez","p":"DEF","a":26,"v":2.8},{"n":"Yoel Lago","p":"DEF","a":22,"v":9.7},{"n":"Javi Rodríguez","p":"DEF","a":23,"v":22},{"n":"Sebastián Cáceres","p":"DEF","a":27,"v":2.6},{"n":"Javi Galán","p":"DEF","a":32,"v":1.4},{"n":"Ilaix Moriba","p":"OS","a":23,"v":19},{"n":"Miguel Román","p":"OS","a":23,"v":16},{"n":"Aleix Febas","p":"OS","a":30,"v":3.9},{"n":"Javi Rueda","p":"DEF","a":24,"v":7.3},{"n":"Jones El-Abdellaoui","p":"FV","a":20,"v":11},{"n":"Sergio Carreira","p":"DEF","a":26,"v":14},{"n":"Iago Aspas","p":"FV","a":39,"v":0.82},{"n":"Hugo González","p":"FV","a":23,"v":2.3},{"n":"Williot Swedberg","p":"FV","a":22,"v":24},{"n":"Hugo Álvarez","p":"FV","a":23,"v":11},{"n":"Couhaib Driouech","p":"FV","a":24,"v":8.8},{"n":"Borja Iglesias","p":"FV","a":33,"v":1.7},{"n":"Ferrán Jutglà","p":"FV","a":27,"v":11},{"n":"Pablo Durán","p":"FV","a":25,"v":4.4}]},
+{"name":"Deportivo A Coruña","short":"DEP","city":"A Coruña","c1":"#0A4DA2","c2":"#FFFFFF","stadium":"Riazor","capacity":32660,"coach":"Antonio Hidalgo","players":[{"n":"Germán Parreño","p":"KL","a":33,"v":0.5},{"n":"Leo Román","p":"KL","a":26,"v":11},{"n":"Álvaro Fernández","p":"KL","a":28,"v":0.91},{"n":"Adrià Altimira","p":"DEF","a":25,"v":1.5},{"n":"Ximo Navarro","p":"DEF","a":36,"v":0.33},{"n":"Arnau Comas","p":"DEF","a":26,"v":0.64},{"n":"Lucas Noubi","p":"DEF","a":21,"v":1.5},{"n":"Dani Barcia","p":"DEF","a":23,"v":1.2},{"n":"Miguel Loureiro","p":"DEF","a":30,"v":0.95},{"n":"José Giménez","p":"DEF","a":31,"v":4.1},{"n":"Bright Ede","p":"DEF","a":19,"v":10},{"n":"Giacomo Quagliata","p":"DEF","a":26,"v":2.5},{"n":"Angeliño","p":"DEF","a":29,"v":2.6},{"n":"Marc Casadó","p":"OS","a":23,"v":17},{"n":"Diego Villares","p":"OS","a":30,"v":0.9},{"n":"Riki Rodríguez","p":"OS","a":29,"v":1.1},{"n":"Lorenzo Amatucci","p":"OS","a":22,"v":11},{"n":"Mario Soriano","p":"OS","a":24,"v":6},{"n":"Luismi Cruz","p":"OS","a":25,"v":1.7},{"n":"David Mella","p":"FV","a":21,"v":6.8},{"n":"Adama Traoré","p":"FV","a":30,"v":2.4},{"n":"Jonathan Asp","p":"FV","a":20,"v":10},{"n":"Pierre-Emerick Aubameyang","p":"FV","a":37,"v":1.8},{"n":"Zakaria Eddahchouri","p":"FV","a":26,"v":1.9},{"n":"Yeremay Hernández","p":"FV","a":23,"v":26},{"n":"Bil Nsongo","p":"FV","a":22,"v":8.2}]},
+{"name":"Elche","short":"ELC","city":"Elche","c1":"#00A650","c2":"#FFFFFF","stadium":"Martínez Valero","capacity":31388,"coach":"Martín Anselmi","players":[{"n":"Matías Dituro","p":"KL","a":39,"v":0.73},{"n":"Alejandro Iturbe","p":"KL","a":23,"v":1.8},{"n":"Buba Sangaré","p":"DEF","a":19,"v":null},{"n":"Bambo Diaby","p":"DEF","a":28,"v":0.39},{"n":"Federico Redondo","p":"DEF","a":23,"v":2.1},{"n":"Pedro Bigas","p":"DEF","a":36,"v":0.35},{"n":"Kevin Lomónaco","p":"DEF","a":24,"v":5.9},{"n":"Víctor Chust","p":"DEF","a":26,"v":2.1},{"n":"Matia Barzić","p":"DEF","a":22,"v":1.2},{"n":"Roy Revivo","p":"DEF","a":23,"v":5.7},{"n":"Josan","p":"DEF","a":37,"v":0.36},{"n":"Marc Aguado","p":"OS","a":26,"v":2.2},{"n":"Gonzalo Villar","p":"OS","a":28,"v":1.3},{"n":"Martim Neto","p":"OS","a":23,"v":4.1},{"n":"Grady Diangana","p":"OS","a":28,"v":1.2},{"n":"Ali Houary","p":"OS","a":21,"v":1.1},{"n":"Javi Morcillo","p":"OS","a":20,"v":null},{"n":"Tete Morente","p":"FV","a":30,"v":1.3},{"n":"Germán Valera","p":"FV","a":24,"v":4.1},{"n":"Facundo Buonanotte","p":"OS","a":21,"v":15},{"n":"Thomas Lemar","p":"OS","a":31,"v":1.3},{"n":"Lucas Cepeda","p":"FV","a":24,"v":2},{"n":"Yago Santiago","p":"FV","a":23,"v":0.91},{"n":"Ezequiel Ponce","p":"FV","a":29,"v":2.1},{"n":"Fer Niño","p":"FV","a":26,"v":4},{"n":"Abiel Osorio","p":"FV","a":24,"v":1.5}]},
+{"name":"Espanyol","short":"ESP","city":"Cornellà de Llobregat","c1":"#0B63B0","c2":"#FFFFFF","stadium":"RCDE Stadium","capacity":37776,"coach":"Eder Sarabia","players":[{"n":"Ángel Fortuño","p":"KL","a":25,"v":0.66},{"n":"Marko Dmitrović","p":"KL","a":34,"v":0.89},{"n":"Andoni Gorosabel","p":"DEF","a":30,"v":2.2},{"n":"Omar El Hilali","p":"DEF","a":23,"v":15},{"n":"Clemens Riedel","p":"DEF","a":23,"v":5.1},{"n":"Leandro Cabrera","p":"DEF","a":35,"v":0.76},{"n":"Unai Núñez","p":"DEF","a":29,"v":2.5},{"n":"Vanja Drkušić","p":"DEF","a":27,"v":4.9},{"n":"Gabriel Moscardo","p":"DEF","a":21,"v":9.9},{"n":"Quilindschy Hartman","p":"DEF","a":25,"v":14},{"n":"Roger Hinojo","p":"DEF","a":21,"v":5},{"n":"Urko González","p":"OS","a":25,"v":14},{"n":"Edu Expósito","p":"OS","a":30,"v":2.2},{"n":"Pol Lozano","p":"OS","a":27,"v":2.4},{"n":"Rafel Bauzà","p":"OS","a":21,"v":1.4},{"n":"Jofre Carreras","p":"FV","a":25,"v":2.5},{"n":"Javi Hernández","p":"OS","a":22,"v":7.1},{"n":"Pere Milla","p":"FV","a":34,"v":0.65},{"n":"Bryan Zaragoza","p":"FV","a":25,"v":9.2},{"n":"Tyrhys Dolan","p":"FV","a":24,"v":11},{"n":"Javi Puado","p":"FV","a":28,"v":7},{"n":"Roberto Fernández","p":"FV","a":24,"v":23},{"n":"Marcos Fernández","p":"FV","a":23,"v":0.47},{"n":"Kike García","p":"FV","a":37,"v":0.57},{"n":"Álex Calatrava","p":"FV","a":26,"v":4.2}]},
+{"name":"Getafe","short":"GET","city":"Getafe","c1":"#0B4FA0","c2":"#FFFFFF","stadium":"Coliseum","capacity":16500,"coach":"José Bordalás","players":[{"n":"Jiří Letáček","p":"KL","a":27,"v":1.4},{"n":"David Soria","p":"KL","a":33,"v":2.3},{"n":"Dani Carvajal","p":"DEF","a":34,"v":2},{"n":"Andrés García","p":"DEF","a":23,"v":9.1},{"n":"Djené","p":"DEF","a":34,"v":1.2},{"n":"Saba Sazonov","p":"DEF","a":24,"v":0.49},{"n":"Abdelkabir Abqar","p":"DEF","a":27,"v":2.4},{"n":"Nemanja Gudelj","p":"DEF","a":35,"v":1.3},{"n":"Sebastián Boselli","p":"DEF","a":23,"v":1.6},{"n":"Zaid Romero","p":"DEF","a":26,"v":2.4},{"n":"Jean Ives Valou","p":"DEF","a":20,"v":1.1},{"n":"Bafode Gassama","p":"DEF","a":18,"v":null},{"n":"Davinchi","p":"DEF","a":19,"v":3.9},{"n":"Johan Mojica","p":"DEF","a":34,"v":1.1},{"n":"Kiko","p":"DEF","a":35,"v":0.48},{"n":"Mario Martín","p":"OS","a":22,"v":13},{"n":"Ramón Terrats","p":"OS","a":26,"v":2.8},{"n":"Francho Serrano","p":"OS","a":25,"v":2.3},{"n":"Orel Mangala","p":"OS","a":28,"v":7.4},{"n":"Juanmi","p":"FV","a":33,"v":0.7},{"n":"Borja Mayoral","p":"FV","a":29,"v":2.2},{"n":"Martín Satriano","p":"FV","a":25,"v":11},{"n":"Christantus Uche","p":"FV","a":23,"v":11},{"n":"Enes Ünal","p":"FV","a":29,"v":6.7},{"n":"Iván Azón","p":"FV","a":23,"v":9.7},{"n":"Marcos Pachón","p":"FV","a":18,"v":null}]},
+{"name":"Levante","short":"LEV","city":"Valencia","c1":"#B4122C","c2":"#00428A","stadium":"Ciutat de València","capacity":26354,"coach":"Luís Castro","players":[{"n":"Pablo Campos","p":"KL","a":24,"v":1},{"n":"Mathew Ryan","p":"KL","a":34,"v":1.1},{"n":"Ihor Galdin","p":"KL","a":16,"v":null},{"n":"Axel Tape","p":"DEF","a":19,"v":12},{"n":"Jeremy Toljan","p":"DEF","a":32,"v":1.3},{"n":"Nacho Pérez","p":"DEF","a":18,"v":5},{"n":"Aïssa Mandi","p":"DEF","a":35,"v":1.3},{"n":"Ifeanyi Ndukwe","p":"DEF","a":18,"v":7},{"n":"Adrián De La Fuente","p":"DEF","a":27,"v":2.3},{"n":"Jorge Cabello","p":"DEF","a":22,"v":1.3},{"n":"Manuel Sánchez","p":"DEF","a":26,"v":5.9},{"n":"Marc Santos","p":"DEF","a":16,"v":null},{"n":"Oriol Rey","p":"OS","a":28,"v":1},{"n":"Hugo Sotelo","p":"OS","a":22,"v":5.7},{"n":"Dani Requena","p":"OS","a":22,"v":1.6},{"n":"Jon Olasagasti","p":"OS","a":26,"v":2.2},{"n":"Enzo Bardeli","p":"OS","a":25,"v":6.3},{"n":"Roger Brugué","p":"FV","a":30,"v":2},{"n":"Víctor García","p":"FV","a":29,"v":0.87},{"n":"Thiago Fernández","p":"FV","a":22,"v":6.2},{"n":"Paco Cortés","p":"FV","a":19,"v":3.9},{"n":"Iván Romero","p":"FV","a":25,"v":8.9},{"n":"Petar Ratkov","p":"FV","a":23,"v":11},{"n":"Yanis Musuayi","p":"FV","a":19,"v":7.2},{"n":"Etta Eyong","p":"FV","a":23,"v":16}]},
+{"name":"Málaga","short":"MAL","city":"Málaga","c1":"#0077C8","c2":"#FFFFFF","stadium":"La Rosaleda","capacity":30044,"coach":"Juan Francisco Funes","players":[{"n":"Alfonso Herrero","p":"KL","a":32,"v":0.63},{"n":"Carlos López","p":"KL","a":22,"v":0.68},{"n":"Carlos Puga","p":"DEF","a":26,"v":1.1},{"n":"Einar Galilea","p":"DEF","a":32,"v":0.32},{"n":"Álex Pastor","p":"DEF","a":27,"v":0.53},{"n":"Ángel Recio","p":"DEF","a":23,"v":1.4},{"n":"Diego Murillo","p":"DEF","a":25,"v":1.3},{"n":"Fernando Calero","p":"DEF","a":31,"v":1.1},{"n":"Juan Berrocal","p":"DEF","a":27,"v":0.83},{"n":"José Salinas","p":"DEF","a":26,"v":1.6},{"n":"Adam Aznou","p":"DEF","a":20,"v":6.1},{"n":"Jens-Lys Cajuste","p":"OS","a":27,"v":6.1},{"n":"Ramón Enríquez","p":"OS","a":25,"v":0.39},{"n":"Pablo Martínez","p":"OS","a":28,"v":1.7},{"n":"Carlos Dotor","p":"OS","a":25,"v":1.2},{"n":"Rafa Rodríguez","p":"OS","a":23,"v":1.2},{"n":"Dani Lorenzo","p":"OS","a":23,"v":2.3},{"n":"Izan Merino","p":"OS","a":20,"v":7.6},{"n":"David Larrubia","p":"FV","a":24,"v":6.2},{"n":"Haitam Abaida","p":"FV","a":24,"v":0.39},{"n":"Joaquín Muñoz","p":"FV","a":27,"v":1.2},{"n":"Julen Lobete","p":"FV","a":26,"v":0.72},{"n":"Aarón Ochoa","p":"FV","a":19,"v":1.5},{"n":"Juan Cruz","p":"FV","a":26,"v":1.3},{"n":"Chupe","p":"FV","a":22,"v":13},{"n":"Eneko Jauregi","p":"FV","a":30,"v":0.36},{"n":"Adrián Niño","p":"FV","a":22,"v":null}]},
+{"name":"Osasuna","short":"OSA","city":"Pamplona","c1":"#D91A21","c2":"#0A1F44","stadium":"El Sadar","capacity":23576,"coach":"Jagoba Arrasate","players":[{"n":"Sergio Herrera","p":"KL","a":33,"v":2},{"n":"Aitor Fernández","p":"KL","a":35,"v":1.5},{"n":"Jorge Herrando","p":"DEF","a":25,"v":10},{"n":"Diego Rico","p":"DEF","a":33,"v":1.5},{"n":"Valentin Rosier","p":"DEF","a":30,"v":2},{"n":"Enzo Boyomo","p":"DEF","a":25,"v":8},{"n":"Abel Bretones","p":"DEF","a":26,"v":4},{"n":"Alejandro Catena","p":"DEF","a":32,"v":4.5},{"n":"Iñigo Arguibide","p":"DEF","a":20,"v":0.5},{"n":"Rockson Yeboah","p":"DEF","a":20,"v":0.8},{"n":"Lucas Torró","p":"OS","a":32,"v":4},{"n":"Jon Moncayola","p":"OS","a":28,"v":9},{"n":"Iker Muñoz","p":"OS","a":23,"v":4.5},{"n":"Aimar Oroz","p":"OS","a":25,"v":14},{"n":"Rubén García","p":"OS","a":33,"v":3},{"n":"Moi Gómez","p":"OS","a":32,"v":3},{"n":"Jonathan Dubasin","p":"OS","a":22,"v":1.5},{"n":"Mauro Echegoyen","p":"OS","a":20,"v":0.5},{"n":"Asier Osambela","p":"OS","a":21,"v":0.8},{"n":"Raúl García","p":"FV","a":40,"v":0.5},{"n":"Kike Barja","p":"FV","a":29,"v":3.5},{"n":"Ante Budimir","p":"FV","a":35,"v":3.5},{"n":"Raúl Moro","p":"FV","a":24,"v":4},{"n":"Romain Del Castillo","p":"FV","a":30,"v":2.5}]},
+{"name":"Racing Santander","short":"RAC","city":"Santander","c1":"#00A650","c2":"#FFFFFF","stadium":"El Sardinero","capacity":22308,"coach":"José Alberto","players":[{"n":"Simon Eriksson","p":"KL","a":25,"v":1},{"n":"Julen Agirrezabala","p":"KL","a":25,"v":3.5},{"n":"Álvaro Mantilla","p":"DEF","a":25,"v":1.5},{"n":"Aarón Martín","p":"DEF","a":29,"v":2.5},{"n":"Manu Hernando","p":"DEF","a":28,"v":1.2},{"n":"Pablo Ramón","p":"DEF","a":29,"v":1},{"n":"Facundo González","p":"DEF","a":24,"v":1.5},{"n":"Jorge Salinas","p":"DEF","a":22,"v":0.8},{"n":"Pedro Felipe","p":"DEF","a":26,"v":0.8},{"n":"Jeanuël Belocian","p":"DEF","a":22,"v":10},{"n":"Íñigo Sainz-Maza","p":"OS","a":31,"v":1},{"n":"André Almeida","p":"OS","a":26,"v":6},{"n":"Iñigo Vicente","p":"OS","a":28,"v":4.5},{"n":"Maguette Gueye","p":"OS","a":26,"v":1},{"n":"Matteo Prati","p":"OS","a":23,"v":3.5},{"n":"Sergio Canales","p":"OS","a":35,"v":1},{"n":"Iván Martín","p":"OS","a":27,"v":3},{"n":"Giorgi Guliashvili","p":"FV","a":25,"v":2.5},{"n":"Juan Carlos Arana","p":"FV","a":26,"v":1},{"n":"Andrés Martín","p":"FV","a":26,"v":3},{"n":"Asier Villalibre","p":"FV","a":29,"v":1.5},{"n":"Pablo García","p":"FV","a":20,"v":0.5},{"n":"Iker Luque","p":"FV","a":23,"v":0.8},{"n":"Yassir Zabiri","p":"FV","a":23,"v":3}]},
+{"name":"Rayo Vallecano","short":"RAY","city":"Madrid","c1":"#FFFFFF","c2":"#E30613","stadium":"Estadio de Vallecas","capacity":14708,"coach":"Beñat San José","players":[{"n":"Dani Cárdenas","p":"KL","a":29,"v":1.5},{"n":"Augusto Batalla","p":"KL","a":30,"v":2.5},{"n":"Emil Audero","p":"KL","a":29,"v":4},{"n":"Andrei Rațiu","p":"DEF","a":28,"v":8},{"n":"Marash Kumbulla","p":"DEF","a":26,"v":5},{"n":"Luiz Felipe","p":"DEF","a":29,"v":4},{"n":"Mujaid Sadick","p":"DEF","a":21,"v":2},{"n":"Adrià Pedrosa","p":"DEF","a":26,"v":5},{"n":"Iván Balliu","p":"DEF","a":34,"v":1.5},{"n":"Pelayo Fernández","p":"DEF","a":20,"v":0.5},{"n":"Florian Lejeune","p":"DEF","a":35,"v":1},{"n":"Jozhua Vertrouwd","p":"DEF","a":20,"v":0.8},{"n":"Pedro Díaz","p":"OS","a":27,"v":4},{"n":"Pathé Ciss","p":"OS","a":32,"v":3},{"n":"Unai López","p":"OS","a":31,"v":3.5},{"n":"Giorgi Tsitaishvili","p":"OS","a":25,"v":6},{"n":"Álvaro García","p":"OS","a":34,"v":3.5},{"n":"Óscar Valentín","p":"OS","a":32,"v":3},{"n":"Gnangoro Bouare","p":"OS","a":20,"v":0.5},{"n":"Rayane Belaid","p":"OS","a":20,"v":0.5},{"n":"Isi Palazón","p":"FV","a":32,"v":6},{"n":"Alemão","p":"FV","a":26,"v":3},{"n":"Sergio Camello","p":"FV","a":25,"v":5},{"n":"Randy Nteka","p":"FV","a":28,"v":3},{"n":"Jorge de Frutos","p":"FV","a":29,"v":5},{"n":"Fran Pérez","p":"FV","a":24,"v":3},{"n":"Raúl de Tomás","p":"FV","a":32,"v":3}]},
+{"name":"Real Betis","short":"BET","city":"Seville","c1":"#0BB363","c2":"#FFFFFF","stadium":"Estadio de La Cartuja","capacity":70000,"coach":"Manuel Pellegrini","players":[{"n":"Álvaro Valles","p":"KL","a":29,"v":4},{"n":"Diego Conde","p":"KL","a":29,"v":1},{"n":"Héctor Bellerín","p":"DEF","a":31,"v":4},{"n":"Diego Llorente","p":"DEF","a":33,"v":3},{"n":"Natan","p":"DEF","a":25,"v":15},{"n":"Marc Bartra","p":"DEF","a":36,"v":2.5},{"n":"Fran García","p":"DEF","a":27,"v":10},{"n":"Ángel Ortiz","p":"DEF","a":22,"v":3},{"n":"Valentín Gómez","p":"DEF","a":23,"v":8},{"n":"Junior Firpo","p":"DEF","a":30,"v":5},{"n":"Facundo Bernal","p":"OS","a":20,"v":2},{"n":"Pablo Fornals","p":"OS","a":30,"v":14},{"n":"Álvaro Fidalgo","p":"OS","a":29,"v":18},{"n":"Rodrigo Riquelme","p":"OS","a":26,"v":9},{"n":"Nelson Deossa","p":"OS","a":26,"v":10},{"n":"Giovani Lo Celso","p":"OS","a":30,"v":12},{"n":"Marc Roca","p":"OS","a":30,"v":9},{"n":"Isco","p":"OS","a":34,"v":8},{"n":"Dani Ceballos","p":"OS","a":30,"v":5},{"n":"Antony","p":"FV","a":26,"v":18},{"n":"Cucho Hernández","p":"FV","a":27,"v":15},{"n":"Abde Ezzalzouli","p":"FV","a":25,"v":25},{"n":"Iker Losada","p":"FV","a":24,"v":3},{"n":"Troy Parrott","p":"FV","a":24,"v":9},{"n":"Aitor Ruibal","p":"FV","a":30,"v":5}]},
+{"name":"Real Sociedad","short":"RSO","city":"San Sebastián","c1":"#0067B1","c2":"#FFFFFF","stadium":"Reale Arena","capacity":39313,"coach":"Pellegrino Matarazzo","players":[{"n":"Álex Remiro","p":"KL","a":31,"v":10},{"n":"Unai Marrero","p":"KL","a":27,"v":1},{"n":"Jon Aramburu","p":"DEF","a":24,"v":8},{"n":"Aihen Muñoz","p":"DEF","a":29,"v":8},{"n":"Igor Zubeldia","p":"DEF","a":29,"v":20},{"n":"Jon Martín","p":"DEF","a":25,"v":8},{"n":"Jon Pacheco","p":"DEF","a":25,"v":10},{"n":"Mamadou Sarr","p":"DEF","a":21,"v":8},{"n":"Álvaro Odriozola","p":"DEF","a":31,"v":2.5},{"n":"Héctor Fort","p":"DEF","a":20,"v":2},{"n":"Jon Gorrotxategi","p":"OS","a":25,"v":8},{"n":"Beñat Turrientes","p":"OS","a":24,"v":12},{"n":"Takefusa Kubo","p":"OS","a":25,"v":30},{"n":"Pablo Marín","p":"OS","a":20,"v":3},{"n":"Sergio Gómez","p":"OS","a":26,"v":10},{"n":"Carlos Soler","p":"OS","a":29,"v":12},{"n":"Yangel Herrera","p":"OS","a":28,"v":10},{"n":"Arsen Zakharyan","p":"OS","a":23,"v":10},{"n":"Luka Sučić","p":"OS","a":24,"v":10},{"n":"Ander Barrenetxea","p":"FV","a":25,"v":12},{"n":"Orri Óskarsson","p":"FV","a":22,"v":18},{"n":"Mikel Oyarzabal","p":"FV","a":29,"v":40},{"n":"Gonçalo Guedes","p":"FV","a":30,"v":8},{"n":"Job Ochieng","p":"FV","a":19,"v":2}]},
+{"name":"Sevilla","short":"SEV","city":"Seville","c1":"#FFFFFF","c2":"#D6001C","stadium":"Estadio Ramón Sánchez-Pizjuán","capacity":43883,"coach":"Luis García","players":[{"n":"Odysseas Vlachodimos","p":"KL","a":32,"v":4},{"n":"Fran González","p":"KL","a":21,"v":0.5},{"n":"Rafa Romero","p":"KL","a":20,"v":0.5},{"n":"Juan Iglesias","p":"DEF","a":26,"v":3},{"n":"Julio Díaz","p":"DEF","a":21,"v":2},{"n":"Kike Salas","p":"DEF","a":25,"v":10},{"n":"Andrés Castrín","p":"DEF","a":21,"v":1.5},{"n":"Arouna Sangante","p":"DEF","a":24,"v":3.5},{"n":"Fábio Cardoso","p":"DEF","a":32,"v":2},{"n":"Gabriel Suazo","p":"DEF","a":29,"v":8},{"n":"José Ángel Carmona","p":"DEF","a":24,"v":5},{"n":"Marcão","p":"DEF","a":30,"v":4},{"n":"Lucien Agoumé","p":"OS","a":24,"v":6},{"n":"Giorgi Kochorashvili","p":"OS","a":27,"v":7},{"n":"Peque Fernández","p":"OS","a":22,"v":3},{"n":"Manu Bueno","p":"OS","a":21,"v":2.5},{"n":"Jon Guridi","p":"OS","a":31,"v":3},{"n":"Youssouf Fofana","p":"OS","a":27,"v":22},{"n":"Alfon González","p":"FV","a":21,"v":2.5},{"n":"Robbie Ure","p":"FV","a":21,"v":1.5},{"n":"Rubén Vargas","p":"FV","a":28,"v":6},{"n":"Isaac Romero","p":"FV","a":26,"v":6},{"n":"Lucas Stassin","p":"FV","a":22,"v":10},{"n":"Félix Correia","p":"FV","a":25,"v":8},{"n":"Chidera Ejuke","p":"FV","a":28,"v":6},{"n":"Miguel Sierra","p":"FV","a":20,"v":0.5}]},
+{"name":"Valencia","short":"VAL","city":"Valencia","c1":"#FFFFFF","c2":"#000000","stadium":"Mestalla","capacity":49430,"coach":"Javier Aguirre","players":[{"n":"Stole Dimitrievski","p":"KL","a":33,"v":3},{"n":"Cristian Rivero","p":"KL","a":22,"v":0.5},{"n":"Kayne van Oevelen","p":"KL","a":21,"v":0.5},{"n":"Guido Rodríguez","p":"OS","a":32,"v":3.5},{"n":"José Copete","p":"DEF","a":22,"v":1.5},{"n":"Mouctar Diakhaby","p":"DEF","a":30,"v":7},{"n":"César Tárrega","p":"DEF","a":24,"v":7},{"n":"Justin de Haas","p":"DEF","a":23,"v":1.5},{"n":"José Gayà","p":"DEF","a":31,"v":15},{"n":"Dimitri Foulquier","p":"DEF","a":33,"v":1.5},{"n":"Jesús Vázquez","p":"DEF","a":23,"v":3},{"n":"Arnau Martínez","p":"DEF","a":23,"v":8},{"n":"Pablo Maffeo","p":"DEF","a":29,"v":3},{"n":"Javi Guerra","p":"OS","a":23,"v":12},{"n":"Aliou Dieng","p":"OS","a":29,"v":3},{"n":"Pepelu","p":"OS","a":28,"v":10},{"n":"Filip Ugrinić","p":"OS","a":23,"v":6},{"n":"Ryūnosuke Satō","p":"OS","a":19,"v":0.8},{"n":"Umar Sadiq","p":"FV","a":29,"v":4},{"n":"Arnaut Danjuma","p":"FV","a":27,"v":10},{"n":"Hugo Duro","p":"FV","a":27,"v":10},{"n":"Harvey Elliott","p":"FV","a":23,"v":15},{"n":"Luis Rioja","p":"FV","a":32,"v":3},{"n":"Diego López","p":"FV","a":25,"v":10},{"n":"Dani Raba","p":"FV","a":31,"v":3},{"n":"Sergi Canós","p":"FV","a":29,"v":2}]},
+{"name":"Villarreal","short":"VIL","city":"Villarreal","c1":"#FFE667","c2":"#005187","stadium":"Estadio de la Cerámica","capacity":23008,"coach":"Iñigo Pérez","players":[{"n":"Luiz Júnior","p":"KL","a":25,"v":8},{"n":"Rubén Gómez","p":"KL","a":21,"v":0.5},{"n":"Péter Gulácsi","p":"KL","a":36,"v":1.5},{"n":"Logan Costa","p":"DEF","a":25,"v":15},{"n":"Alex Freeman","p":"DEF","a":22,"v":10},{"n":"Pau Navarro","p":"DEF","a":20,"v":2},{"n":"Juan Foyth","p":"DEF","a":29,"v":14},{"n":"Renato Veiga","p":"DEF","a":23,"v":20},{"n":"Santiago Mouriño","p":"DEF","a":25,"v":12},{"n":"Carlos Romero","p":"DEF","a":25,"v":5},{"n":"Sergi Cardona","p":"DEF","a":30,"v":6},{"n":"Alassane Diatta","p":"OS","a":20,"v":1.5},{"n":"Alberto Moleiro","p":"OS","a":23,"v":35},{"n":"Santi Comesaña","p":"OS","a":30,"v":8},{"n":"Carlos Maciá","p":"OS","a":21,"v":1},{"n":"Tajon Buchanan","p":"OS","a":27,"v":8},{"n":"Pape Gueye","p":"OS","a":27,"v":15},{"n":"Nathan Saliba","p":"OS","a":22,"v":2},{"n":"Gerard Moreno","p":"FV","a":34,"v":4},{"n":"Georges Mikautadze","p":"FV","a":26,"v":30},{"n":"Ilias Akhomach","p":"FV","a":22,"v":6},{"n":"Nicolas Pépé","p":"FV","a":31,"v":5},{"n":"Tani Oluwaseyi","p":"FV","a":26,"v":10},{"n":"Ayoze Pérez","p":"FV","a":33,"v":6}]}]},"avrupa":{"ad":"Avrupa Devleri Ligi","aciklama":"Almanya, Fransa, İtalya, Portekiz ve Hollanda’nın büyükleri","isimler":"int","taban":64,"teams":[
 {"name":"Bayern München","short":"BAY","city":"Münih","c1":"#DC052D","c2":"#FFFFFF","stadium":"Allianz Arena","capacity":75024,"coach":"Vincent Kompany","players":[{"n":"Manuel Neuer","p":"KL","a":40,"v":2.1,"g":84},{"n":"Jonas Urbig","p":"KL","a":23,"v":21.5},{"n":"Sven Ulreich","p":"KL","a":38,"v":0.3},{"n":"Alphonso Davies","p":"DEF","a":26,"v":44.4},{"n":"Dayot Upamecano","p":"DEF","a":28,"v":67.3},{"n":"Hiroki Itō","p":"DEF","a":27,"v":16},{"n":"Jonathan Tah","p":"DEF","a":30,"v":28.6},{"n":"Sacha Boey","p":"DEF","a":26,"v":6.3},{"n":"Josip Stanišić","p":"DEF","a":26,"v":40.5},{"n":"Kim Min-jae","p":"DEF","a":30,"v":16.5},{"n":"Nathaniel Brown","p":"DEF","a":23,"v":62.9},{"n":"Konrad Laimer","p":"OS","a":29,"v":34.7},{"n":"David Santos Daiber","p":"OS","a":19,"v":2.4},{"n":"Lennart Karl","p":"OS","a":18,"v":70.9},{"n":"Jamal Musiala","p":"OS","a":23,"v":86.9,"g":88,"p2":["FV"]},{"n":"Ismael Saibari","p":"OS","a":25,"v":60},{"n":"Aleksandar Pavlović","p":"OS","a":22,"v":92.3},{"n":"Joshua Kimmich","p":"OS","a":31,"v":36.3,"g":87,"p2":["DEF"]},{"n":"Tom Bischof","p":"OS","a":21,"v":48},{"n":"Michael Olise","p":"FV","a":24,"v":167.1},{"n":"Harry Kane","p":"FV","a":33,"v":34.9,"g":89,"p2":[]},{"n":"Serge Gnabry","p":"FV","a":31,"v":13.2},{"n":"Luis Díaz","p":"FV","a":29,"v":79.6}]},
 {"name":"Borussia Dortmund","short":"BVB","city":"Dortmund","c1":"#FDE100","c2":"#000000","stadium":"Signal Iduna Park","capacity":81365,"coach":"Niko Kovač","players":[{"n":"Gregor Kobel","p":"KL","a":28,"v":33.9},{"n":"Alexander Meyer","p":"KL","a":35,"v":0.2},{"n":"Patrick Drewes","p":"KL","a":33,"v":0.3},{"n":"Filippo Mané","p":"DEF","a":21,"v":6.3},{"n":"Joane Gadou","p":"DEF","a":19,"v":34.7},{"n":"Luca Reggiani","p":"DEF","a":18,"v":15.3},{"n":"Waldemar Anton","p":"DEF","a":30,"v":13.4},{"n":"Nico Schlotterbeck","p":"DEF","a":27,"v":55.5},{"n":"Ramy Bensebaini","p":"DEF","a":31,"v":3.1},{"n":"Daniel Svensson","p":"DEF","a":24,"v":23},{"n":"Julian Ryerson","p":"DEF","a":29,"v":19.4},{"n":"Emre Can","p":"OS","a":32,"v":2},{"n":"Carney Chukwuemeka","p":"OS","a":23,"v":18.2},{"n":"Felix Nmecha","p":"OS","a":26,"v":67.4},{"n":"Jobe Bellingham","p":"OS","a":21,"v":46.8},{"n":"Joey Veerman","p":"OS","a":28,"v":25.1},{"n":"Marcel Sabitzer","p":"OS","a":32,"v":2.3},{"n":"Ethan Nwaneri","p":"OS","a":19,"v":45.5},{"n":"Giannis Konstantelias","p":"OS","a":23,"v":24.2},{"n":"Konstantinos Karetsas","p":"OS","a":19,"v":46.1},{"n":"Serhou Guirassy","p":"FV","a":30,"v":29.6},{"n":"Fábio Silva","p":"FV","a":24,"v":23.9},{"n":"Maximilian Beier","p":"FV","a":24,"v":40.9},{"n":"Samuele Inácio","p":"FV","a":18,"v":25.1}]},
 {"name":"Bayer Leverkusen","short":"B04","city":"Leverkusen","c1":"#E32219","c2":"#000000","stadium":"BayArena","capacity":30210,"coach":"Carles Martínez Novell","players":[{"n":"Mark Flekken","p":"KL","a":33,"v":3.9},{"n":"Janis Blaswich","p":"KL","a":35,"v":0.3},{"n":"Niklas Lomb","p":"KL","a":33,"v":0.3},{"n":"Jarell Quansah","p":"DEF","a":23,"v":58.8},{"n":"Loïc Badé","p":"DEF","a":26,"v":22.6},{"n":"Lucas Vázquez","p":"DEF","a":35,"v":0.9},{"n":"Miguel Gutiérrez","p":"DEF","a":25,"v":25.2},{"n":"Edmond Tapsoba","p":"DEF","a":27,"v":38.5},{"n":"Facundo Medina","p":"DEF","a":27,"v":22.4},{"n":"Tim Oermann","p":"DEF","a":23,"v":4.6},{"n":"Guéla Doué","p":"DEF","a":24,"v":34.2},{"n":"Kennet Eichhorn","p":"OS","a":17,"v":28},{"n":"Ibrahim Maza","p":"OS","a":21,"v":60.8},{"n":"Robert Andrich","p":"OS","a":32,"v":3.6},{"n":"Jonas Hofmann","p":"OS","a":34,"v":0.9},{"n":"Equi Fernández","p":"OS","a":24,"v":23.3},{"n":"Malik Tillman","p":"OS","a":24,"v":33.5},{"n":"Eliesse Ben Seghir","p":"FV","a":21,"v":27.3},{"n":"Montrell Culbreath","p":"FV","a":19,"v":20.3},{"n":"Christian Kofane","p":"FV","a":20,"v":47.1},{"n":"Victor Boniface","p":"FV","a":25,"v":5.8},{"n":"Martin Terrier","p":"FV","a":29,"v":7},{"n":"Moussa Diaby","p":"FV","a":27,"v":24.9},{"n":"Nathan Tella","p":"FV","a":27,"v":16.5},{"n":"Afonso Moreira","p":"FV","a":21,"v":34.8},{"n":"Patrik Schick","p":"FV","a":30,"v":16.8}]},
@@ -171,7 +208,15 @@ window.LEAGUES={"superlig":{"ad":"Trendyol Süper Lig 2026-27","isimler":"tr","t
 {"name":"Inter","short":"INT","city":"Milano","c1":"#0068A8","c2":"#000000","stadium":"San Siro (Stadio Giuseppe Meazza)","capacity":75817,"coach":"Cristian Chivu","players":[{"n":"Josep Martínez","p":"KL","a":28,"v":10.7},{"n":"Raffaele Di Gennaro","p":"KL","a":33,"v":0.2},{"n":"Ivan Provedel","p":"KL","a":32,"v":2.2},{"n":"Carlos Augusto","p":"DEF","a":27,"v":18.6},{"n":"Manuel Akanji","p":"DEF","a":31,"v":12.1},{"n":"Alessandro Bastoni","p":"DEF","a":27,"v":54.4},{"n":"Benjamin Pavard","p":"DEF","a":30,"v":9.4},{"n":"John Stones","p":"DEF","a":32,"v":9.2},{"n":"Yann Bisseck","p":"DEF","a":26,"v":54.8},{"n":"Djed Spence","p":"DEF","a":26,"v":39.4},{"n":"Federico Dimarco","p":"DEF","a":29,"v":45.6},{"n":"Andy Diouf","p":"OS","a":23,"v":34.1},{"n":"Curtis Jones","p":"OS","a":25,"v":39.5},{"n":"Petar Sučić","p":"OS","a":23,"v":46.2},{"n":"Luis Henrique","p":"OS","a":24,"v":22.9},{"n":"Henrikh Mkhitaryan","p":"OS","a":37,"v":1.7,"g":79,"p2":[]},{"n":"Nicolò Barella","p":"OS","a":29,"v":52.4,"g":86,"p2":[]},{"n":"Piotr Zieliński","p":"OS","a":32,"v":7.4},{"n":"Hakan Çalhanoğlu","p":"OS","a":32,"v":7.5},{"n":"Aleksandar Stanković","p":"OS","a":21,"v":42.6},{"n":"Pio Esposito","p":"FV","a":21,"v":56.3},{"n":"Ange-Yoan Bonny","p":"FV","a":23,"v":40.7},{"n":"Lautaro Martínez","p":"FV","a":29,"v":72.6,"g":87,"p2":[]},{"n":"Marcus Thuram","p":"FV","a":29,"v":45.6}]},
 {"name":"Milan","short":"MIL","city":"Milano","c1":"#FB090B","c2":"#000000","stadium":"San Siro (Stadio Giuseppe Meazza)","capacity":75817,"coach":"Ruben Amorim","players":[{"n":"Mike Maignan","p":"KL","a":31,"v":20.3,"g":86},{"n":"Pietro Terracciano","p":"KL","a":36,"v":0.6},{"n":"Lorenzo Torriani","p":"KL","a":21,"v":1.8},{"n":"Filippo Terracciano","p":"DEF","a":23,"v":4.9},{"n":"Koni De Winter","p":"DEF","a":24,"v":25.8},{"n":"Matteo Gabbia","p":"DEF","a":27,"v":16.6},{"n":"Sankhoun Diawara","p":"DEF","a":20,"v":2.3},{"n":"Pervis Estupiñán","p":"DEF","a":28,"v":13},{"n":"Fikayo Tomori","p":"DEF","a":28,"v":5.8},{"n":"Mario Gila","p":"DEF","a":26,"v":32.9},{"n":"Strahinja Pavlović","p":"DEF","a":25,"v":41.1},{"n":"Davide Bartesaghi","p":"DEF","a":20,"v":28.2},{"n":"Ardon Jashari","p":"OS","a":24,"v":23.7},{"n":"Adrien Rabiot","p":"OS","a":31,"v":11.4},{"n":"Yunus Musah","p":"OS","a":24,"v":18},{"n":"Luka Modrić","p":"OS","a":41,"v":2,"g":82,"p2":[]},{"n":"Alphadjo Cissé","p":"OS","a":20,"v":24.7},{"n":"Ruben Loftus-Cheek","p":"OS","a":30,"v":3.9},{"n":"Alexis Saelemaekers","p":"OS","a":27,"v":19.7},{"n":"Omari Hutchinson","p":"OS","a":23,"v":35.3},{"n":"Diego Moreira","p":"FV","a":22,"v":46.8},{"n":"Francesco Camarda","p":"FV","a":18,"v":19.7},{"n":"Gonçalo Ramos","p":"FV","a":25,"v":55.8},{"n":"Christian Pulisic","p":"FV","a":28,"v":25.3},{"n":"Samuel Chukwueze","p":"FV","a":27,"v":17.9}]},
 {"name":"Juventus","short":"JUV","city":"Torino","c1":"#000000","c2":"#FFFFFF","stadium":"Allianz Stadium","capacity":41507,"coach":"Luciano Spalletti","players":[{"n":"Kamil Grabara","p":"KL","a":27,"v":11.7},{"n":"Guglielmo Vicario","p":"KL","a":30,"v":9.6},{"n":"Juan Cabal","p":"DEF","a":25,"v":6.9},{"n":"Lloyd Kelly","p":"DEF","a":28,"v":21.8},{"n":"Zeki Çelik","p":"DEF","a":29,"v":14.3},{"n":"Bremer","p":"DEF","a":29,"v":38.4},{"n":"Daniele Rugani","p":"DEF","a":32,"v":1.4},{"n":"Federico Gatti","p":"DEF","a":28,"v":10.9},{"n":"Jhon Lucumí","p":"DEF","a":28,"v":22.2},{"n":"Pierre Kalulu","p":"DEF","a":26,"v":36.9},{"n":"Andrea Cambiaso","p":"DEF","a":26,"v":17.2},{"n":"Khéphren Thuram","p":"OS","a":25,"v":38.9},{"n":"Pape Matar Sarr","p":"OS","a":24,"v":33.9},{"n":"Weston McKennie","p":"OS","a":28,"v":31.5},{"n":"Douglas Luiz","p":"OS","a":28,"v":18.4},{"n":"Manuel Locatelli","p":"OS","a":28,"v":23.4},{"n":"Teun Koopmeiners","p":"OS","a":28,"v":14.2},{"n":"Nick Woltemade","p":"FV","a":24,"v":56},{"n":"Randal Kolo Muani","p":"FV","a":27,"v":31.7},{"n":"Jeff Ekhator","p":"FV","a":20,"v":22.8},{"n":"Francisco Conceição","p":"FV","a":23,"v":34.3},{"n":"Jérémie Boga","p":"FV","a":29,"v":6.7},{"n":"Nico González","p":"FV","a":28,"v":22.4},{"n":"Edon Zhegrova","p":"FV","a":27,"v":10.6},{"n":"Kerim Alajbegović","p":"FV","a":19,"v":42.4},{"n":"Kenan Yıldız","p":"FV","a":21,"v":79.7}]},
-{"name":"Napoli","short":"NAP","city":"Napoli","c1":"#12A0D7","c2":"#FFFFFF","stadium":"Stadio Diego Armando Maradona","capacity":54732,"coach":"Massimiliano Allegri","players":[{"n":"Alex Meret","p":"KL","a":29,"v":4.6},{"n":"Vanja Milinković-Savić","p":"KL","a":29,"v":15.2},{"n":"Alessandro Buongiorno","p":"DEF","a":27,"v":25.5},{"n":"Amir Rrahmani","p":"DEF","a":32,"v":5.6},{"n":"Giovanni Di Lorenzo","p":"DEF","a":33,"v":6.3},{"n":"Luca Marianucci","p":"DEF","a":22,"v":9.3},{"n":"Mathías Olivera","p":"DEF","a":29,"v":16.2},{"n":"Rafa Marín","p":"DEF","a":24,"v":17.7},{"n":"Sam Beukema","p":"DEF","a":28,"v":18.7},{"n":"Benoît Badiashile","p":"DEF","a":25,"v":16.8},{"n":"Costantino Favasuli","p":"DEF","a":22,"v":10.2},{"n":"Leonardo Spinazzola","p":"DEF","a":33,"v":2.5},{"n":"Frank Anguissa","p":"OS","a":31,"v":11.5},{"n":"Antonio Vergara","p":"OS","a":23,"v":24.2},{"n":"Kevin De Bruyne","p":"OS","a":35,"v":3.7,"g":84,"p2":["FV"]},{"n":"Billy Gilmour","p":"OS","a":25,"v":22.4},{"n":"Stanislav Lobotka","p":"OS","a":32,"v":5.7},{"n":"Scott McTominay","p":"OS","a":29,"v":32.9},{"n":"Alisson Santos","p":"FV","a":24,"v":32.6},{"n":"Rasmus Højlund","p":"FV","a":23,"v":57.3},{"n":"Lorenzo Lucca","p":"FV","a":26,"v":22.3},{"n":"David Neres","p":"FV","a":29,"v":14.6},{"n":"Noa Lang","p":"FV","a":27,"v":22.3},{"n":"Matteo Politano","p":"FV","a":33,"v":3.7},{"n":"Giovane","p":"FV","a":23,"v":15.3}]}]}};
+{"name":"Napoli","short":"NAP","city":"Napoli","c1":"#12A0D7","c2":"#FFFFFF","stadium":"Stadio Diego Armando Maradona","capacity":54732,"coach":"Massimiliano Allegri","players":[{"n":"Alex Meret","p":"KL","a":29,"v":4.6},{"n":"Vanja Milinković-Savić","p":"KL","a":29,"v":15.2},{"n":"Alessandro Buongiorno","p":"DEF","a":27,"v":25.5},{"n":"Amir Rrahmani","p":"DEF","a":32,"v":5.6},{"n":"Giovanni Di Lorenzo","p":"DEF","a":33,"v":6.3},{"n":"Luca Marianucci","p":"DEF","a":22,"v":9.3},{"n":"Mathías Olivera","p":"DEF","a":29,"v":16.2},{"n":"Rafa Marín","p":"DEF","a":24,"v":17.7},{"n":"Sam Beukema","p":"DEF","a":28,"v":18.7},{"n":"Benoît Badiashile","p":"DEF","a":25,"v":16.8},{"n":"Costantino Favasuli","p":"DEF","a":22,"v":10.2},{"n":"Leonardo Spinazzola","p":"DEF","a":33,"v":2.5},{"n":"Frank Anguissa","p":"OS","a":31,"v":11.5},{"n":"Antonio Vergara","p":"OS","a":23,"v":24.2},{"n":"Kevin De Bruyne","p":"OS","a":35,"v":3.7,"g":84,"p2":["FV"]},{"n":"Billy Gilmour","p":"OS","a":25,"v":22.4},{"n":"Stanislav Lobotka","p":"OS","a":32,"v":5.7},{"n":"Scott McTominay","p":"OS","a":29,"v":32.9},{"n":"Alisson Santos","p":"FV","a":24,"v":32.6},{"n":"Rasmus Højlund","p":"FV","a":23,"v":57.3},{"n":"Lorenzo Lucca","p":"FV","a":26,"v":22.3},{"n":"David Neres","p":"FV","a":29,"v":14.6},{"n":"Noa Lang","p":"FV","a":27,"v":22.3},{"n":"Matteo Politano","p":"FV","a":33,"v":3.7},{"n":"Giovane","p":"FV","a":23,"v":15.3}]},
+{"name":"Benfica","short":"SLB","city":"Lisbon","c1":"#E30613","c2":"#FFFFFF","stadium":"Estádio da Luz","capacity":68100,"coach":"Marco Silva","players":[{"n":"Anatoliy Trubin","p":"KL","a":25,"v":30},{"n":"Clément Lenglet","p":"DEF","a":31,"v":5},{"n":"Alessandro Circati","p":"DEF","a":23,"v":12},{"n":"Enzo Barrenechea","p":"OS","a":25,"v":18},{"n":"Alexander Bah","p":"DEF","a":28,"v":8},{"n":"Fredrik Aursnes","p":"OS","a":30,"v":15},{"n":"Heorhiy Sudakov","p":"OS","a":24,"v":28},{"n":"Dodi Lukébakio","p":"FV","a":29,"v":15},{"n":"Jakub Kamiński","p":"OS","a":24,"v":8},{"n":"Vangelis Pavlidis","p":"FV","a":28,"v":22},{"n":"Manu Silva","p":"OS","a":25,"v":8},{"n":"Leandro Barreiro","p":"OS","a":26,"v":15},{"n":"Andreas Schjelderup","p":"FV","a":22,"v":18},{"n":"Jhon Durán","p":"FV","a":22,"v":25},{"n":"Samuel Soares","p":"KL","a":24,"v":6},{"n":"Gianluca Prestianni","p":"FV","a":20,"v":15},{"n":"Samuel Dahl","p":"DEF","a":23,"v":6},{"n":"Rafa Silva","p":"OS","a":33,"v":8},{"n":"Claudio Echeverri","p":"OS","a":20,"v":20},{"n":"Gabriel Índio","p":"DEF","a":18,"v":4},{"n":"Souffian El Karouani","p":"DEF","a":26,"v":3},{"n":"João Palhinha","p":"OS","a":31,"v":25},{"n":"Tomás Araújo","p":"DEF","a":24,"v":25},{"n":"Diogo Ferreira","p":"KL","a":19,"v":1},{"n":"Daniel Banjaqui","p":"DEF","a":18,"v":1.5},{"n":"José Neto","p":"DEF","a":18,"v":2},{"n":"Anísio Cabral","p":"FV","a":18,"v":5}]},
+{"name":"FC Porto","short":"POR","city":"Porto","c1":"#00428C","c2":"#FFFFFF","stadium":"Estádio do Dragão","capacity":50033,"coach":"Francesco Farioli","players":[{"n":"Jakub Kiwior","p":"DEF","a":26,"v":28},{"n":"Jan Bednarek","p":"DEF","a":30,"v":8},{"n":"Chris Smalling","p":"DEF","a":37,"v":2},{"n":"William Gomes","p":"FV","a":20,"v":18},{"n":"Victor Froholdt","p":"OS","a":20,"v":20},{"n":"Samu Aghehowa","p":"FV","a":22,"v":30},{"n":"Gabri Veiga","p":"OS","a":24,"v":18},{"n":"Pepê","p":"FV","a":29,"v":18},{"n":"Zaidu Sanusi","p":"DEF","a":29,"v":5},{"n":"Pablo Rosario","p":"OS","a":29,"v":14},{"n":"Cláudio Ramos","p":"KL","a":35,"v":1},{"n":"Vasco Sousa","p":"OS","a":23,"v":5},{"n":"Hwang In-beom","p":"OS","a":30,"v":8},{"n":"Borja Sainz","p":"FV","a":25,"v":15},{"n":"Nehuén Pérez","p":"DEF","a":26,"v":12},{"n":"André Silva","p":"FV","a":31,"v":6},{"n":"Alberto Costa","p":"DEF","a":23,"v":12},{"n":"Dominik Prpić","p":"DEF","a":22,"v":8},{"n":"Alan Varela","p":"OS","a":25,"v":25},{"n":"João Costa","p":"KL","a":30,"v":4},{"n":"Santiago Giménez","p":"FV","a":25,"v":28},{"n":"Souza","p":"DEF","a":20,"v":10},{"n":"Gabriel Mec","p":"FV","a":18,"v":5},{"n":"Seko Fofana","p":"OS","a":31,"v":14},{"n":"João Afonso","p":"KL","a":19,"v":1},{"n":"Martim Fernandes","p":"DEF","a":20,"v":12},{"n":"Francisco Moura","p":"DEF","a":27,"v":8},{"n":"Oskar Pietuszewski","p":"FV","a":18,"v":20},{"n":"Diogo Costa","p":"KL","a":27,"v":35}]},
+{"name":"Sporting CP","short":"SCP","city":"Lisbon","c1":"#00855A","c2":"#FFFFFF","stadium":"Estádio José Alvalade","capacity":52095,"coach":"Paulo Fonseca","players":[{"n":"Rui Silva","p":"KL","a":32,"v":10},{"n":"Silas Andersen","p":"OS","a":22,"v":5},{"n":"Sergi Altimira","p":"OS","a":25,"v":8},{"n":"Zeno Debast","p":"DEF","a":23,"v":28},{"n":"Fotis Ioannidis","p":"FV","a":26,"v":14},{"n":"João Simões","p":"OS","a":19,"v":25},{"n":"Rafael Nel","p":"FV","a":21,"v":6},{"n":"Geny Catamo","p":"FV","a":25,"v":15},{"n":"Nuno Santos","p":"DEF","a":31,"v":10},{"n":"Georgios Vagiannidis","p":"DEF","a":25,"v":10},{"n":"Rodrigo Zalazar","p":"OS","a":27,"v":15},{"n":"Moncef Zekri","p":"DEF","a":18,"v":4},{"n":"Nestory Irankunda","p":"FV","a":20,"v":12},{"n":"Maximiliano Araújo","p":"FV","a":26,"v":15},{"n":"Pedro Lima","p":"OS","a":23,"v":6},{"n":"Iván Fresneda","p":"DEF","a":22,"v":12},{"n":"Gonçalo Inácio","p":"DEF","a":25,"v":35},{"n":"Jesse Derry","p":"FV","a":19,"v":8},{"n":"Kaique Pereira","p":"KL","a":23,"v":3},{"n":"Luis Guilherme","p":"FV","a":20,"v":8},{"n":"Diego Callai","p":"KL","a":22,"v":2},{"n":"Rodrigo Dias","p":"DEF","a":21,"v":1},{"n":"Ibrahima Ba","p":"DEF","a":21,"v":4},{"n":"Flávio Gonçalves","p":"OS","a":19,"v":2},{"n":"Eduardo Quaresma","p":"DEF","a":24,"v":20},{"n":"Eduardo Felicíssimo","p":"DEF","a":19,"v":3},{"n":"Issa Doumbia","p":"OS","a":23,"v":8},{"n":"Luis Suárez","p":"FV","a":29,"v":22},{"n":"Francisco Silva","p":"KL","a":21,"v":1}]},
+{"name":"Ajax","short":"AJA","city":"Amsterdam","c1":"#D2122E","c2":"#FFFFFF","stadium":"Johan Cruyff Arena","capacity":55865,"coach":"Míchel","players":[{"n":"Marc-André ter Stegen","p":"KL","a":34,"v":8},{"n":"Lucas Rosa","p":"DEF","a":26,"v":5},{"n":"Anton Gaaei","p":"DEF","a":24,"v":8},{"n":"Sofyan Amrabat","p":"OS","a":30,"v":10},{"n":"Owen Wijndal","p":"DEF","a":27,"v":6},{"n":"Thilo Kehrer","p":"DEF","a":30,"v":7},{"n":"Simon Adingra","p":"FV","a":24,"v":18},{"n":"Julian Brandt","p":"OS","a":30,"v":18},{"n":"Kasper Dolberg","p":"FV","a":29,"v":8},{"n":"Oscar Gloukh","p":"OS","a":22,"v":15},{"n":"Viktor Tsyhankov","p":"OS","a":29,"v":8},{"n":"Caio Henrique","p":"DEF","a":29,"v":9},{"n":"Youri Baas","p":"DEF","a":23,"v":8},{"n":"Daley Blind","p":"DEF","a":36,"v":1},{"n":"Davy Klaassen","p":"OS","a":33,"v":3},{"n":"Oliver Edvardsen","p":"FV","a":27,"v":6},{"n":"Jofre Torrents","p":"DEF","a":19,"v":5},{"n":"Joeri Heerkens","p":"KL","a":20,"v":1},{"n":"Steven Berghuis","p":"FV","a":34,"v":3},{"n":"Jorthy Mokio","p":"OS","a":18,"v":10},{"n":"Maarten Paes","p":"KL","a":28,"v":8},{"n":"Yves Bissouma","p":"OS","a":30,"v":12},{"n":"Aaron Bouwman","p":"DEF","a":19,"v":3},{"n":"Dies Janse","p":"DEF","a":20,"v":2},{"n":"Marcos Leonardo","p":"FV","a":23,"v":18},{"n":"Rayane Bounida","p":"OS","a":20,"v":12},{"n":"Abdellah Ouazane","p":"OS","a":17,"v":5},{"n":"Tolu Arokodare","p":"FV","a":26,"v":20}]},
+{"name":"PSV Eindhoven","short":"PSV","city":"Eindhoven","c1":"#E4002B","c2":"#FFFFFF","stadium":"Philips Stadion","capacity":35000,"coach":"Peter Bosz","players":[{"n":"Nick Olij","p":"KL","a":31,"v":3},{"n":"Lutsharel Geertruida","p":"DEF","a":26,"v":28},{"n":"Yarek Gasiorowski","p":"DEF","a":21,"v":12},{"n":"Armando Obispo","p":"DEF","a":27,"v":8},{"n":"Ivan Perišić","p":"OS","a":37,"v":2},{"n":"Ryan Flamingo","p":"DEF","a":23,"v":8},{"n":"Ruben van Bommel","p":"FV","a":22,"v":12},{"n":"Sergiño Dest","p":"DEF","a":26,"v":14},{"n":"Ricardo Pepi","p":"FV","a":23,"v":18},{"n":"Paul Wanner","p":"OS","a":20,"v":22},{"n":"Sami Ouaissa","p":"FV","a":22,"v":7},{"n":"Alassane Pléa","p":"FV","a":33,"v":3},{"n":"Mauro Júnior","p":"DEF","a":27,"v":14},{"n":"Filip Kostić","p":"OS","a":34,"v":3},{"n":"Esmir Bajraktarević","p":"FV","a":21,"v":14},{"n":"Guus Til","p":"OS","a":28,"v":8},{"n":"Sven Mijnans","p":"OS","a":26,"v":12},{"n":"Jerdy Schouten","p":"OS","a":29,"v":14},{"n":"Mikkel Bro Hansen","p":"FV","a":17,"v":4},{"n":"Kodai Sano","p":"OS","a":23,"v":8},{"n":"Kiliann Sildillia","p":"DEF","a":24,"v":6},{"n":"Dennis Man","p":"FV","a":28,"v":10},{"n":"Sam Lammers","p":"FV","a":29,"v":5},{"n":"Noah Fernandez","p":"OS","a":18,"v":3},{"n":"Matěj Kovář","p":"KL","a":26,"v":8},{"n":"Ayoni Santos","p":"OS","a":21,"v":3},{"n":"Amir Bouhamdi","p":"FV","a":18,"v":4},{"n":"Fabian Merién","p":"DEF","a":18,"v":2},{"n":"Adamo Nagalo","p":"DEF","a":24,"v":4},{"n":"Shuryjano Cornecion","p":"OS","a":20,"v":1.5},{"n":"Tijn Smolenaars","p":"KL","a":21,"v":0.5}]},
+{"name":"Atalanta","short":"ATA","city":"Bergamo","c1":"#1E71B8","c2":"#000000","stadium":"New Balance Arena","capacity":23439,"coach":"Maurizio Sarri","players":[{"n":"Odilon Kossounou","p":"DEF","a":25,"v":22},{"n":"Isak Hien","p":"DEF","a":27,"v":25},{"n":"Kamaldeen Sulemana","p":"FV","a":24,"v":20},{"n":"Mario Pašalić","p":"OS","a":31,"v":15},{"n":"Gianluca Scamacca","p":"FV","a":27,"v":28},{"n":"Lazar Samardžić","p":"OS","a":24,"v":28},{"n":"Jonathan Rowe","p":"FV","a":23,"v":18},{"n":"Éderson","p":"OS","a":27,"v":40},{"n":"Raoul Bellanova","p":"DEF","a":26,"v":28},{"n":"Charles De Ketelaere","p":"OS","a":25,"v":35},{"n":"Giacomo Raspadori","p":"FV","a":26,"v":12},{"n":"Franck Kessié","p":"OS","a":29,"v":8},{"n":"Thomas Pompei","p":"KL","a":20,"v":0.5},{"n":"Sead Kolašinac","p":"DEF","a":33,"v":5},{"n":"Marco Carnesecchi","p":"KL","a":26,"v":28},{"n":"Thomas Kristensen","p":"DEF","a":24,"v":8},{"n":"Relja Obrić","p":"DEF","a":20,"v":4},{"n":"Giorgio Scalvini","p":"DEF","a":22,"v":30},{"n":"Lorenzo Bernasconi","p":"DEF","a":23,"v":4},{"n":"Marco Sportiello","p":"KL","a":34,"v":3},{"n":"Nicola Zalewski","p":"OS","a":24,"v":18},{"n":"Gianluca Gaetano","p":"OS","a":26,"v":8},{"n":"Davide Zappacosta","p":"DEF","a":34,"v":3},{"n":"Nikola Krstović","p":"FV","a":26,"v":20},{"n":"Eljif Elmas","p":"OS","a":27,"v":15}]},
+{"name":"AS Roma","short":"ROM","city":"Rome","c1":"#8E1F2F","c2":"#F0BC42","stadium":"Stadio Olimpico","capacity":70634,"coach":"Gian Piero Gasperini","players":[{"n":"Devyne Rensch","p":"DEF","a":23,"v":12},{"n":"Konstantinos Koulierakis","p":"DEF","a":23,"v":25},{"n":"Bryan Cristante","p":"OS","a":31,"v":20},{"n":"Evan Ndicka","p":"DEF","a":27,"v":30},{"n":"Lorenzo Pellegrini","p":"OS","a":30,"v":15},{"n":"Santiago Castro","p":"FV","a":22,"v":22},{"n":"Donyell Malen","p":"FV","a":27,"v":30},{"n":"Marten de Roon","p":"OS","a":35,"v":5},{"n":"Manu Koné","p":"OS","a":25,"v":30},{"n":"Matías Soulé","p":"FV","a":23,"v":28},{"n":"Nahuel Molina","p":"DEF","a":28,"v":18},{"n":"Paulo Dybala","p":"FV","a":33,"v":10},{"n":"Mario Hermoso","p":"DEF","a":31,"v":8},{"n":"Gianluca Mancini","p":"DEF","a":30,"v":22},{"n":"Leonardo Balerdi","p":"DEF","a":27,"v":18},{"n":"Devis Vásquez","p":"KL","a":28,"v":4},{"n":"Wesley","p":"DEF","a":23,"v":22},{"n":"Niccolò Pisilli","p":"OS","a":22,"v":12},{"n":"Antonio Arena","p":"FV","a":17,"v":2},{"n":"Giorgio De Marzi","p":"KL","a":19,"v":0.5},{"n":"Emanuele Lulli","p":"DEF","a":19,"v":1},{"n":"Rodrigo Mora","p":"OS","a":19,"v":15},{"n":"Daniele Ghilardi","p":"DEF","a":23,"v":6},{"n":"Pierluigi Gollini","p":"KL","a":31,"v":2},{"n":"Mile Svilar","p":"KL","a":27,"v":30}]},
+{"name":"Olympique de Marseille","short":"OLM","city":"Marseille","c1":"#2FAEE0","c2":"#FFFFFF","stadium":"Stade Vélodrome","capacity":67394,"coach":"Bruno Génésio","players":[{"n":"Jeffrey de Lange","p":"KL","a":28,"v":5},{"n":"CJ Egan-Riley","p":"DEF","a":23,"v":8},{"n":"Tochukwu Nnadi","p":"OS","a":23,"v":6},{"n":"Angel Gomes","p":"OS","a":26,"v":15},{"n":"Himad Abdelli","p":"OS","a":27,"v":12},{"n":"Amine Gouiri","p":"FV","a":26,"v":22},{"n":"Neal Maupay","p":"FV","a":30,"v":4},{"n":"Derek Cornelius","p":"DEF","a":29,"v":5},{"n":"Igor Paixão","p":"FV","a":26,"v":28},{"n":"Bamo Meïté","p":"DEF","a":25,"v":8},{"n":"Geoffrey Kondogbia","p":"OS","a":33,"v":6},{"n":"Nayef Aguerd","p":"DEF","a":30,"v":15},{"n":"Timothy Weah","p":"FV","a":26,"v":14},{"n":"Pierre-Emile Højbjerg","p":"OS","a":31,"v":15},{"n":"Ulisses Garcia","p":"DEF","a":30,"v":4},{"n":"Faris Moumbagna","p":"FV","a":26,"v":5},{"n":"Emerson Palmieri","p":"DEF","a":32,"v":8},{"n":"Jelle Van Neck","p":"KL","a":20,"v":1},{"n":"Tadjidine Mmadi","p":"OS","a":19,"v":3},{"n":"Keyliane Abdallah","p":"OS","a":20,"v":5},{"n":"Nouhoum Kamissoko","p":"OS","a":21,"v":4},{"n":"Kelyann Bezahaf","p":"DEF","a":20,"v":1.5},{"n":"Amine Harit","p":"OS","a":29,"v":8},{"n":"Théo Vermot","p":"KL","a":21,"v":1}]}]}};
 
 </script>
 <script>
@@ -207,6 +252,17 @@ function leagueList(){
   return out;
 }
 const leagueInfo=k=>leagueList().find(l=>l.key===k)||leagueList()[0];
+const worldOf=k=>k==='kurgu'||!DATA[k]?'kurgu':'real';
+const lgName=k=>(S&&S.lgs&&S.lgs[k]&&S.lgs[k].name)||leagueInfo(k).name;
+const lgBase=k=>(DATA[k]&&DATA[k].taban)||(S&&S.base)||62;
+/* Avrupa kupaları: her kupada 16 takım, 4'lü 4 grup, gruplardan ilk 2 çeyrek finale. Çeyrek ve yarı final çift maç, final tarafsız sahada tek maç. */
+const CUPS={
+  ucl:{n:'Şampiyonlar Ligi',s:'ŞL',c:'#3b6fd8',prize:{part:15,w:2,d:0.7,qf:8,sf:12,f:15,win:20},fan:12,rep:4},
+  uel:{n:'Avrupa Ligi',s:'AL',c:'#f08c00',prize:{part:4,w:0.6,d:0.2,qf:2,sf:3,f:4,win:6},fan:8,rep:2},
+  uecl:{n:'Konferans Ligi',s:'KoL',c:'#2fb36b',prize:{part:2.5,w:0.4,d:0.15,qf:1.2,sf:2,f:3,win:4},fan:6,rep:1}};
+// Lig sıralamasına göre kupa kontenjanları [ilk sıra, son sıra]
+const ALLOC={ucl:{premier:[1,4],laliga:[1,4],superlig:[1,2],avrupa:[1,6]},uel:{premier:[5,7],laliga:[5,7],superlig:[3,5],avrupa:[7,13]},uecl:{premier:[8,11],laliga:[8,11],superlig:[6,10],avrupa:[14,16]}};
+const STAGE={g:'Grup',qf:'Çeyrek final',sf:'Yarı final',f:'Final'};
 
 /* ======================= YARDIMCILAR ======================= */
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -225,21 +281,28 @@ const surname=n=>{const p=String(n).split(' ');return p.length>1?p.slice(1).join
 
 /* ======================= DURUM ======================= */
 let S=null;
-let UI={tab:'overview',start:'menu',league:null,modal:null,sale:null,tour:null,mkt:{pos:'',max:'',free:false},saved:null,form:{}};
+let UI={tab:'overview',start:'menu',league:null,modal:null,sale:null,tour:null,mkt:{pos:'',max:'',lg:'',q:'',all:false},saved:null,form:{},lgView:null,cupView:null};
 const T=id=>S.teams.find(t=>t.id===id);
-const P=id=>S.players.find(p=>p.id===id);
+// Oyuncu araması: ~2000 oyuncu olduğu için id → oyuncu haritası tutulur (oyuncu dizisi değişince yeniden kurulur)
+let PIDX=null;
+function P(id){
+  if(!PIDX||PIDX.arr!==S.players){PIDX={arr:S.players,m:new Map()};for(const p of S.players)PIDX.m.set(p.id,p);}
+  let p=PIDX.m.get(id);if(!p&&id!=null){p=S.players.find(x=>x.id===id);if(p)PIDX.m.set(id,p);}
+  return p;
+}
 const teamPlayers=id=>S.players.filter(p=>p.teamId===id);
 const userTeam=()=>T(S.userTeamId);
-function addNews(t){S.news.unshift({s:S.season,w:S.week,t});if(S.news.length>40)S.news.length=40;}
-function emptyFin(){return {tv:0,gate:0,prize:0,sales:0,wages:0,buys:0,invest:0,coach:0};}
+function addNews(t){S.news.unshift({s:S.season,w:S.slot,t});if(S.news.length>40)S.news.length=40;}
+function emptyFin(){return {tv:0,gate:0,prize:0,cup:0,sales:0,wages:0,buys:0,invest:0,coach:0};}
 
 /* ======================= DEĞER / GÜÇ ======================= */
 // Piyasa değeri (M€) ile güç (ovr) birbirine çevrilebilir. Gençlerin değeri potansiyelden şişer, yaşlılarınki düşer.
 // Tecrübeli oyuncunun değeri yaşla hızla düşer ama gücü o kadar düşmez: 27 yaş üstüne güç bonusu (en fazla +9).
 const ageAdj=a=>a<22?-(22-a)*1.2:a>27?Math.min(9,(a-27)*1.3):0;
 const baseOf=()=>(S&&S.base)||62; // lig tabanı: Süper Lig değerleri Avrupa'ya göre düşük kaldığı için daha yüksek taban
-const ovrFromValue=(v,a)=>Math.round(clamp(baseOf()+11*Math.log10(Math.max(v,0.03))+ageAdj(a),40,93));
-const playerValue=p=>Math.max(0.03,+Math.pow(10,(p.ovr-ageAdj(p.age)-baseOf())/11).toFixed(2));
+// Her oyuncu geldiği ligin tabanını (p.b) taşır; transferde değişmez, böylece değer ↔ güç dönüşümü tutarlı kalır.
+const ovrFromValue=(v,a,b)=>Math.round(clamp((b||baseOf())+11*Math.log10(Math.max(v,0.03))+ageAdj(a),40,93));
+const playerValue=p=>Math.max(0.03,+Math.pow(10,(p.ovr-ageAdj(p.age)-(p.b||baseOf()))/11).toFixed(2));
 const wageOf=v=>+(3+v*1.6).toFixed(1); // bin € / hafta
 const refPrice=t=>Math.round(8+t.rep*0.22);
 const squadValue=id=>teamPlayers(id).reduce((s,p)=>s+p.value,0);
@@ -253,12 +316,14 @@ const minSupport=()=>diffOf().min;
 const repFromValue=total=>clamp(Math.round(20+25*Math.log10(Math.max(total,5))),45,97);
 
 /* ======================= ÜRETİM ======================= */
-function genName(){const n=NAMES[S.names]||NAMES.tr;return pick(n.f)+' '+pick(n.l);}
+function genName(set){const n=NAMES[set||S.names]||NAMES.tr;return pick(n.f)+' '+pick(n.l);}
 function newPlayer(pos,mean,teamId,ageMin=18,ageMax=33){
   const age=rint(ageMin,ageMax);
   const ovr=Math.round(clamp(mean+gauss()*5-(age<21?4:0),38,90));
   const pot=Math.round(clamp(ovr+(age<22?rint(4,16):age<26?rint(0,7):0),ovr,94));
-  const p={id:S.nextId++,name:genName(),pos,age,ovr,pot,teamId,fit:100,goals:0,apps:0};
+  const t=teamId!=null?T(teamId):null,lg=t&&t.lg;
+  const names=lg&&DATA[lg]?DATA[lg].isimler:(lg==null&&S.world==='real'?pick(['tr','int']):S.names);
+  const p={id:S.nextId++,name:genName(names),pos,age,ovr,pot,teamId,fit:100,goals:0,apps:0,b:lg?lgBase(lg):(S.base||62)};
   assignAlt(p);p.value=playerValue(p);p.wage=wageOf(p.value);return p;
 }
 /* Yan mevkiler: oyuncu ana mevkisinin yanında komşu bir mevkide de oynayabilir (stoper/bek ↔ ön libero, orta saha ↔ kanat/forvet).
@@ -299,12 +364,14 @@ function baseTeam(id,o){
 function teamMeanOf(t){const o=teamPlayers(t.id).map(p=>p.ovr).sort((a,b)=>b-a).slice(0,18);return o.reduce((a,b)=>a+b,0)/Math.max(1,o.length);}
 function finishTeamEconomy(t){const tot=squadValue(t.id);t.tv=+(0.15+tot*0.0017).toFixed(3);t.mean=teamMeanOf(t);}
 const validPos=p=>({KL:'KL',GK:'KL',DEF:'DEF',DF:'DEF',OS:'OS',MF:'OS',FV:'FV',FW:'FV'})[String(p).toUpperCase()]||'OS';
-function teamFromData(id,d){
+function teamFromData(id,d,lg){
+  const b=lgBase(lg);
   const vals=d.players.map(p=>p.v).filter(v=>typeof v==='number'&&v>0).sort((a,b)=>a-b);
   const med=vals.length?vals[vals.length>>1]:0.5;
   const total=d.players.reduce((s,p)=>s+((typeof p.v==='number'&&p.v>0)?p.v:med*0.5),0);
   const rep=repFromValue(total);
   const t=baseTeam(id,{name:d.name,short:String(d.short||d.name.slice(0,3)).slice(0,3).toLocaleUpperCase('tr'),city:d.city||'',c1:d.c1||'#888888',c2:d.c2||'#ffffff',stadium:d.stadium||(d.name+' Stadı'),capacity:d.capacity,rep});
+  t.lg=lg;
   t.coach=newCoach(clamp(rep-4+rint(-3,3),45,92),d.coach);
   t.budget=+(3+total*0.06).toFixed(1);
   const seen=new Set();
@@ -312,7 +379,7 @@ function teamFromData(id,d){
     if(!pp||!pp.n||seen.has(pp.n))continue;seen.add(pp.n);
     const a=Number.isFinite(pp.a)?pp.a:25,v=(typeof pp.v==='number'&&pp.v>0)?pp.v:med*0.5;
     const g=Number.isFinite(pp.g)?Math.round(clamp(pp.g,40,95)):null; // elle verilmiş güç varsa onu kullan
-    const p={id:S.nextId++,name:pp.n,pos:validPos(pp.p),age:a,ovr:g??ovrFromValue(v,a),teamId:id,fit:100,goals:0,apps:0,real:true};
+    const p={id:S.nextId++,name:pp.n,pos:validPos(pp.p),age:a,ovr:g??ovrFromValue(v,a,b),teamId:id,fit:100,goals:0,apps:0,real:true,b};
     p.pot=Math.round(clamp(p.ovr+(a<=21?(23-a)*2+rint(0,5):a<=24?rint(0,4):0),p.ovr,94));
     assignAlt(p,pp);p.value=+v.toFixed(2);p.wage=wageOf(p.value);S.players.push(p);
   }
@@ -323,18 +390,21 @@ function teamFromData(id,d){
 }
 function makeFictionalTeam(id,def){
   const [name,short,city,c1,c2,stadium,rep]=def;
-  const t=baseTeam(id,{name,short,city,c1,c2,stadium,rep});
+  const t=baseTeam(id,{name,short,city,c1,c2,stadium,rep});t.lg='kurgu';
   t.coach=newCoach(clamp(rep+rint(-8,5),45,90));
   t.budget=+(4+(rep-50)*0.7).toFixed(1);
   S.teams.push(t);fillSquad(t,33+rep*0.45);finishTeamEconomy(t);
   return t;
 }
-function newLeague(key){
-  const info=leagueInfo(key);
-  S={v:2,league:info.key,leagueName:info.name,names:info.names,season:1,week:0,nextId:1,teams:[],players:[],coachPool:[],fixtures:[],results:[],news:[],history:[],
-     userTeamId:null,fin:emptyFin(),support:60,lastReport:null,lastSeason:null,gameOver:false,base:(DATA[info.key]&&DATA[info.key].taban)||62};
-  if(info.key==='kurgu')CLUBS.forEach((d,i)=>makeFictionalTeam(i+1,d));
-  else DATA[info.key].teams.forEach((d,i)=>teamFromData(i+1,d));
+/* Dünya: gerçek veride bütün ligler (Süper Lig, Premier League, LaLiga, Avrupa Devleri) aynı anda oynanır.
+   Kullanıcı birinin başkanı olur, diğer liglerden de transfer yapabilir, Avrupa kupalarında karşılaşır. */
+function newWorld(key){
+  const world=worldOf(key);
+  S={v:3,world,league:null,leagueName:'',names:world==='kurgu'?'tr':'int',season:1,slot:0,nextId:1,teams:[],players:[],coachPool:[],lgs:{},cal:[],N:0,cups:null,cupHist:[],myRes:[],news:[],history:[],
+     userTeamId:null,fin:emptyFin(),support:60,lastReport:null,lastSeason:null,gameOver:false,base:world==='kurgu'?62:64};
+  let id=1;
+  if(world==='kurgu'){S.lgs.kurgu={name:'Kurgusal Lig',fixtures:[],results:[],rAt:[]};CLUBS.forEach(d=>makeFictionalTeam(id++,d));}
+  else for(const l of leagueList()){if(l.key==='kurgu')continue;S.lgs[l.key]={name:l.name,fixtures:[],results:[],rAt:[]};DATA[l.key].teams.forEach(d=>teamFromData(id++,d,l.key));}
   const med=medianMean();
   for(let i=0;i<30;i++)S.players.push(newPlayer(pick(['KL','DEF','DEF','OS','OS','FV']),med-7,null));
   for(let i=0;i<8;i++)S.coachPool.push(newCoach(rint(clamp(Math.round(med)-15,45,80),clamp(Math.round(med)+8,55,92))));
@@ -350,10 +420,121 @@ function makeFixtures(ids){
   for(let r=0;r<n-1;r++){const m=[];for(let i=0;i<n/2;i++){const a=t[i],b=t[n-1-i];if(a!=null&&b!=null)m.push((r+i)%2?[b,a]:[a,b]);}rounds.push(m);t.splice(1,0,t.pop());}
   return rounds.concat(rounds.map(m=>m.map(([h,a])=>[a,h])));
 }
+const teamPower=t=>{const o=teamPlayers(t.id).map(p=>p.ovr).sort((a,b)=>b-a).slice(0,14);return o.reduce((a,b)=>a+b,0)/Math.max(1,o.length)+(t.coach?t.coach.rating:55)*0.05;};
+const lgTeams=k=>S.teams.filter(t=>t.lg===k);
+// Yönetim beklentisi her ligin kendi içinde sıralanır
 function computeExpected(){
-  const power=t=>{const o=teamPlayers(t.id).map(p=>p.ovr).sort((a,b)=>b-a).slice(0,14);return o.reduce((a,b)=>a+b,0)/Math.max(1,o.length)+(t.coach?t.coach.rating:55)*0.05;};
-  S.teams.slice().sort((a,b)=>power(b)-power(a)).forEach((t,i)=>t.expPos=i+1);
+  for(const k in S.lgs){const pw=new Map(lgTeams(k).map(t=>[t.id,teamPower(t)]));lgTeams(k).sort((a,b)=>pw.get(b.id)-pw.get(a.id)).forEach((t,i)=>t.expPos=i+1);}
 }
+/* ---- Takvim: lig haftaları (L) arasına Avrupa geceleri (C) yerleşir ---- */
+function buildCalendar(N,cups){
+  const at={},put=(n,e)=>{const k=Math.round(n*N/38);(at[k]=at[k]||[]).push(e);};
+  if(cups){[2,4,6,8,10,12].forEach((n,md)=>put(n,{t:'C',k:'g',md}));put(21,{t:'C',k:'qf',leg:0});put(23,{t:'C',k:'qf',leg:1});put(27,{t:'C',k:'sf',leg:0});put(29,{t:'C',k:'sf',leg:1});put(35,{t:'C',k:'f'});}
+  const cal=[];for(let n=0;n<N;n++){cal.push({t:'L',n});(at[n]||[]).forEach(e=>cal.push(e));}
+  return cal;
+}
+// Az haftalı ligler (ör. 18 takımlı Süper Lig) maçlarını sezona yayar; aradaki boş haftalar milli ara gibidir
+function spreadRounds(R,N){const a=new Array(N).fill(-1);for(let r=0;r<R;r++)a[R>1?Math.round(r*(N-1)/(R-1)):0]=r;return a;}
+function setupSeason(rank){
+  for(const k in S.lgs){const L=S.lgs[k];L.fixtures=makeFixtures(lgTeams(k).map(t=>t.id));L.results=[];}
+  S.N=Math.max(...Object.values(S.lgs).map(L=>L.fixtures.length));
+  for(const k in S.lgs)S.lgs[k].rAt=spreadRounds(S.lgs[k].fixtures.length,S.N);
+  S.cups=S.world==='real'?makeCups(rank):null;
+  S.cal=buildCalendar(S.N,!!S.cups);S.slot=0;
+}
+/* ---- Avrupa kupaları ---- */
+function makeCups(rank){
+  const used=new Set(),cups={};
+  for(const ck in CUPS){
+    let ids=[];
+    for(const lg in ALLOC[ck]){const r=rank[lg];if(!r)continue;const [a,b]=ALLOC[ck][lg];r.slice(a-1,b).forEach(id=>{if(!used.has(id))ids.push(id);});}
+    if(ids.length<16){const rest=S.teams.filter(t=>!used.has(t.id)&&!ids.includes(t.id)).sort((a,b)=>teamPower(b)-teamPower(a));while(ids.length<16&&rest.length)ids.push(rest.shift().id);}
+    ids=ids.slice(0,16);if(ids.length<16)return null;
+    ids.forEach(id=>used.add(id));
+    cups[ck]=drawCup(ck,ids);
+  }
+  return cups;
+}
+function drawCup(ck,ids){
+  const pw=new Map(ids.map(id=>[id,teamPower(T(id))])),sorted=ids.slice().sort((a,b)=>pw.get(b)-pw.get(a));
+  const pots=[0,1,2,3].map(i=>sorted.slice(i*4,i*4+4));let best=null,bc=1e9;
+  for(let k=0;k<300&&bc>0;k++){const sp=pots.map(shuffle),gs=[0,1,2,3].map(g=>sp.map(p=>p[g]));
+    let c=0;gs.forEach(g=>{for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(T(g[i]).lg===T(g[j]).lg)c++;});if(c<bc){bc=c;best=gs;}}
+  const gfix=[[],[],[],[],[],[]];
+  best.forEach((g,gi)=>{const [A,B,C,D]=g,r=[[[A,B],[C,D]],[[C,A],[D,B]],[[A,D],[B,C]]];
+    r.concat(r.map(m=>m.map(([h,a])=>[a,h]))).forEach((m,md)=>m.forEach(([h,a])=>gfix[md].push([h,a,gi])));});
+  const gst={};ids.forEach(id=>gst[id]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0,form:[]});
+  ids.forEach(id=>cupPay(T(id),CUPS[ck].prize.part));
+  return {groups:best,gfix,gst,gres:[[],[],[],[],[],[]],qf:null,sf:null,fin:null,winner:null};
+}
+function cupPay(t,m){t.budget=+(t.budget+m).toFixed(3);if(t.id===S.userTeamId)S.fin.cup=(S.fin.cup||0)+m;}
+const sortSt=(st,ids)=>ids.slice().sort((a,b)=>st[b].pts-st[a].pts||(st[b].gf-st[b].ga)-(st[a].gf-st[a].ga)||st[b].gf-st[a].gf||T(a).name.localeCompare(T(b).name,'tr'));
+const cupOf=id=>{if(!S.cups)return null;for(const ck in S.cups)if(S.cups[ck].gst[id])return ck;return null;};
+function cupStage(ck,id){const C=S.cups&&S.cups[ck];if(!C||!C.gst[id])return null;
+  if(C.winner===id)return 'Şampiyon';if(C.fin&&(C.fin.a===id||C.fin.b===id))return C.fin.w!=null?'Final':'Finalde';
+  if(C.sf&&C.sf.some(x=>x.a===id||x.b===id))return 'Yarı final';if(C.qf&&C.qf.some(x=>x.a===id||x.b===id))return 'Çeyrek final';return 'Grup';}
+function shootout(){let a=0,b=0;for(let i=0;i<5;i++){if(Math.random()<0.76)a++;if(Math.random()<0.76)b++;}while(a===b){const x=Math.random()<0.76,y=Math.random()<0.76;a+=x;b+=y;}return [a,b];}
+// Maçın sonucunu kupa tablosuna/eşleşmesine işler. r.note: rapor ve fikstürde gösterilecek tur bilgisi.
+function cupRecord(m,r){
+  const C=S.cups[m.c],P_=CUPS[m.c].prize,hT=T(m.h),aT=T(m.a);
+  if(r.hg>r.ag)cupPay(hT,P_.w);else if(r.ag>r.hg)cupPay(aT,P_.w);else{cupPay(hT,P_.d);cupPay(aT,P_.d);}
+  const slim={h:r.h,a:r.a,hg:r.hg,ag:r.ag};
+  if(m.stage==='g'){updStats(C.gst[m.h],r.hg,r.ag);updStats(C.gst[m.a],r.ag,r.hg);C.gres[m.md].push(slim);return;}
+  if(m.stage==='f'){
+    let w=r.hg>r.ag?m.h:r.ag>r.hg?m.a:null;
+    if(w==null){const pen=r.pen||shootout();r.pen=pen;w=pen[0]>pen[1]?m.h:m.a;}
+    slim.pen=r.pen;C.fin.r=slim;C.fin.w=w;r.note=`${T(w).name} kupayı kazandı!`+(r.pen?` (Penaltılar ${r.pen[0]}-${r.pen[1]})`:'');return;}
+  const tie=C[m.stage][m.i];tie['r'+m.leg]=slim;
+  if(m.leg===0){r.note='İlk maç. Rövanş sonra.';return;}
+  const r0=tie.r0,aggA=r0.ag+r.hg,aggB=r0.hg+r.ag;let w=aggA>aggB?tie.a:aggB>aggA?tie.b:null;
+  if(w==null){const pen=r.pen||shootout();r.pen=pen;slim.pen=pen;w=pen[0]>pen[1]?tie.a:tie.b;}
+  tie.w=w;r.note=`Toplam skor ${T(tie.a).short} ${aggA}-${aggB} ${T(tie.b).short}`+(r.pen?`, penaltılar ${r.pen[0]}-${r.pen[1]}`:'')+`. ${T(w).name} tur atladı.`;
+}
+// Bir turun maçları bitince bir sonraki tur eşleşmeleri kurulur ve tur primleri ödenir
+function cupAdvance(sl){
+  if(!S.cups||sl.t!=='C')return;const uid=S.userTeamId;
+  for(const ck in S.cups){const C=S.cups[ck],pz=CUPS[ck].prize,nm=CUPS[ck].n;
+    if(sl.k==='g'&&sl.md===5){
+      const g=C.groups.map(ids=>sortSt(C.gst,ids));
+      C.qf=[{a:g[0][0],b:g[1][1]},{a:g[1][0],b:g[0][1]},{a:g[2][0],b:g[3][1]},{a:g[3][0],b:g[2][1]}];
+      C.qf.forEach(x=>{cupPay(T(x.a),pz.qf);cupPay(T(x.b),pz.qf);});
+      if(C.gst[uid])addNews(C.qf.some(x=>x.a===uid||x.b===uid)?`🌍 ${nm}: grubu geçtik, çeyrek finaldeyiz! (+${money(pz.qf)})`:`🌍 ${nm}: grupta elendik.`);
+    }else if(sl.k==='qf'&&sl.leg===1){
+      const w=C.qf.map(x=>x.w);C.sf=[{a:w[0],b:w[2]},{a:w[1],b:w[3]}];
+      w.forEach(id=>cupPay(T(id),pz.sf));
+      if(C.qf.some(x=>x.a===uid||x.b===uid))addNews(w.includes(uid)?`🌍 ${nm}: yarı finaldeyiz! (+${money(pz.sf)})`:`🌍 ${nm}: çeyrek finalde elendik.`);
+    }else if(sl.k==='sf'&&sl.leg===1){
+      const w=C.sf.map(x=>x.w);C.fin={a:w[0],b:w[1],r:null,w:null};
+      w.forEach(id=>cupPay(T(id),pz.f));
+      if(C.sf.some(x=>x.a===uid||x.b===uid))addNews(w.includes(uid)?`🌍 ${nm}: FİNALDEYİZ! (+${money(pz.f)})`:`🌍 ${nm}: yarı finalde elendik.`);
+    }else if(sl.k==='f'&&C.fin&&C.fin.w!=null){
+      const w=T(C.fin.w);C.winner=w.id;cupPay(w,pz.win);
+      w.fanSat=clamp(w.fanSat+CUPS[ck].fan,0,100);w.rep=clamp(w.rep+CUPS[ck].rep,40,97);
+      addNews(w.id===uid?`🏆 ${nm} ŞAMPİYONU OLDUK! Taraftar bayram ediyor. (+${money(pz.win)})`:`🏆 ${nm} şampiyonu: ${w.name}.`);
+    }
+  }
+}
+/* ---- Haftanın (slotun) maçları ---- */
+function slotMatches(k){
+  const sl=S.cal[k],out=[];if(!sl)return out;
+  if(sl.t==='L'){for(const key in S.lgs){const L=S.lgs[key],r=L.rAt[sl.n];if(r!=null&&r>=0&&L.fixtures[r])L.fixtures[r].forEach(([h,a])=>out.push({c:'L',lg:key,r,h,a}));}}
+  else if(S.cups)for(const ck in S.cups){const C=S.cups[ck];
+    if(sl.k==='g')C.gfix[sl.md].forEach(([h,a,g])=>out.push({c:ck,stage:'g',md:sl.md,g,h,a}));
+    else if(sl.k==='qf'||sl.k==='sf'){(C[sl.k]||[]).forEach((x,i)=>{const [h,a]=sl.leg?[x.a,x.b]:[x.b,x.a];out.push({c:ck,stage:sl.k,leg:sl.leg,i,h,a});});}
+    else if(sl.k==='f'&&C.fin)out.push({c:ck,stage:'f',h:C.fin.a,a:C.fin.b,neutral:true});}
+  return out;
+}
+const myMatchIn=k=>slotMatches(k).find(m=>m.h===S.userTeamId||m.a===S.userTeamId)||null;
+// Kullanıcının oynayacağı sıradaki slot (kendi maçı olmayan Avrupa geceleri atlanır)
+// atlanabilir slot: kullanıcının maçı olmayan Avrupa gecesi ya da kendi liginin oynamadığı (milli ara) lig haftası
+const skippable=k=>{const sl=S.cal[k];return sl.t==='C'?!myMatchIn(k):myRound(sl.n)<0;};
+function curSlot(){let k=S.slot;while(k<S.cal.length&&skippable(k))k++;return k;}
+function compName(m){return m.c==='L'?lgName(m.lg):CUPS[m.c].n;}
+function stageLabel(m){if(m.c==='L')return `${m.r+1}. Hafta`;
+  return m.stage==='g'?`Grup ${'ABCD'[m.g]} · ${m.md+1}. maç`:m.stage==='f'?'Final':`${STAGE[m.stage]} · ${m.leg?'rövanş':'ilk maç'}`;}
+const myRound=n=>{const L=S.lgs[userTeam().lg];return L&&L.rAt[n]!=null?L.rAt[n]:n;};
+function slotLabel(k){const sl=S.cal[k];if(!sl)return 'Sezon sonu';if(sl.t==='L'){const L=S.lgs[userTeam().lg],r=myRound(sl.n);return r>=0?`Hafta ${r+1}/${L.fixtures.length}`:'Milli ara';}
+  const m=myMatchIn(k);return m?`${CUPS[m.c].s} ${stageLabel(m)}`:'Avrupa gecesi';}
 
 /* ======================= TAKTİK MOTORU ======================= */
 function slotsOf(f){const [d,m,fw]=FORMATIONS[f];return ['KL',...Array(d).fill('DEF'),...Array(m).fill('OS'),...Array(fw).fill('FV')];}
@@ -396,7 +577,7 @@ function teamStrength(team,home,fitMap){
   if(S&&S.userTeamId!=null&&team.id!==S.userTeamId){const k=diffOf().ai;att*=k;dfn*=k;} // zorluk: rakipler güçlenir/zayıflar
   return {att,dfn,g:te.g,M:M*(0.85+0.05*m),fitPct:fitSum/slots.length*100,cond:cond/slots.length};
 }
-function expectedGoals(hs,as){const g=(hs.g+as.g)/2;return [clamp(1.3*Math.pow(hs.att/as.dfn,2.4)*g,.1,5.5),clamp(1.05*Math.pow(as.att/hs.dfn,2.4)*g,.1,5.5)];}
+function expectedGoals(hs,as,neutral){const g=(hs.g+as.g)/2,kh=neutral?1.175:1.3,ka=neutral?1.175:1.05;return [clamp(kh*Math.pow(hs.att/as.dfn,2.4)*g,.1,5.5),clamp(ka*Math.pow(as.att/hs.dfn,2.4)*g,.1,5.5)];}
 function pickShooter(t,exclude){
   const slots=slotsOf(t.formation),W={FV:6,OS:2.2,DEF:.6};
   const c=t.lineup.map((id,i)=>({p:P(id),s:slots[i]})).filter(x=>x.p&&x.s!=='KL'&&x.p.id!==exclude&&!injNow(x.p.id));
@@ -422,8 +603,8 @@ function pickAssist(t,scorer){
   const ws=c.map(x=>W[x.s]),tot=ws.reduce((a,b)=>a+b,0);let r=Math.random()*tot;
   for(let i=0;i<c.length;i++){r-=ws[i];if(r<=0)return c[i].p;}return null;
 }
-function simMatch(hT,aT,apply=true){
-  const hs=teamStrength(hT,true),as=teamStrength(aT,false),cards=[];
+function simMatch(hT,aT,apply=true,neutral=false){
+  const hs=teamStrength(hT,!neutral),as=teamStrength(aT,false),cards=[];
   if(apply)for(const [t,side,st] of [[hT,'h',hs],[aT,'a',as]]){
     const yc={};let red=null;
     for(let k=poisson(1.7);k>0;k--){const p=pickFouler(t),m=rint(1,90);if(red&&red.pid===p.id)continue;if(yc[p.id]&&Math.random()>0.3)continue;
@@ -435,7 +616,7 @@ function simMatch(hT,aT,apply=true){
   }
   cards.sort((a,b)=>a.m-b.m);
   cards.filter(c=>c.k!=='y').forEach(c=>{P(c.pid).ban=1;});
-  const [xh,xa]=expectedGoals(hs,as);
+  const [xh,xa]=expectedGoals(hs,as,neutral);
   const hg=poisson(xh),ag=poisson(xa);
   if(!apply)return {hg,ag,xh,xa};
   const ev=[];
@@ -531,69 +712,91 @@ function fanUpdate(t,gf,ga,opp){
 }
 function supportParts(){
   const t=userTeam(),pos=posOf(t.id);
-  const posScore=S.week===0?60:clamp(55+(t.expPos-pos)*8,0,100);
+  const posScore=t.st.p===0?60:clamp(55+(t.expPos-pos)*8,0,100);
   const finScore=clamp(50+t.budget/Math.max(t.tv,.2)*1.2,0,100);
   return {fan:t.fanSat,pos:posScore,fin:finScore,total:Math.round(0.45*t.fanSat+0.35*posScore+0.2*finScore)};
 }
 
 /* ======================= LİG / HAFTA ======================= */
-const standings=()=>S.teams.slice().sort((a,b)=>b.st.pts-a.st.pts||(b.st.gf-b.st.ga)-(a.st.gf-a.st.ga)||b.st.gf-a.st.gf||a.name.localeCompare(b.name,'tr'));
-const posOf=id=>standings().findIndex(t=>t.id===id)+1;
-function nextMatch(id){for(let w=S.week;w<S.fixtures.length;w++){const m=S.fixtures[w].find(x=>x[0]===id||x[1]===id);if(m)return {w,h:m[0],a:m[1]};}return null;}
+const standings=lg=>lgTeams(lg||userTeam().lg).sort((a,b)=>b.st.pts-a.st.pts||(b.st.gf-b.st.ga)-(a.st.gf-a.st.ga)||b.st.gf-a.st.gf||a.name.localeCompare(b.name,'tr'));
+const posOf=id=>standings(T(id).lg).findIndex(t=>t.id===id)+1;
+function nextMatch(id){for(let k=S.slot;k<S.cal.length;k++){const m=slotMatches(k).find(x=>x.h===id||x.a===id);if(m)return {...m,k};}return null;}
 function updStats(st,gf,ga){st.p++;st.gf+=gf;st.ga+=ga;if(gf>ga){st.w++;st.pts+=3;st.form.push('G');}else if(gf===ga){st.d++;st.pts++;st.form.push('B');}else{st.l++;st.form.push('M');}if(st.form.length>5)st.form.shift();}
 
+function prepSlot(ms){for(const m of ms){if(m.h!==S.userTeamId)aiPrepare(T(m.h),T(m.a));if(m.a!==S.userTeamId)aiPrepare(T(m.a),T(m.h));}}
 function playWeek(quick){
   if(S.gameOver||LM)return;
-  if(S.week>=S.fixtures.length){endSeason();return;}
-  const round=S.fixtures[S.week];
-  for(const [h,a] of round){if(h!==S.userTeamId)aiPrepare(T(h),T(a));if(a!==S.userTeamId)aiPrepare(T(a),T(h));}
-  const um=round.find(m=>m.includes(S.userTeamId));
+  // kullanıcının maçı olmayan Avrupa geceleri arka planda oynanır
+  while(S.slot<S.cal.length&&skippable(S.slot)){prepSlot(slotMatches(S.slot));finishWeek(null,true);}
+  if(S.slot>=S.cal.length){endSeason();return;}
+  const ms=slotMatches(S.slot);prepSlot(ms);
+  const um=ms.find(m=>m.h===S.userTeamId||m.a===S.userTeamId);
   if(um&&userTeam().autoXI)autoLineup(userTeam()); // teknik direktör ilk 11'i kondisyon ve sakatlıklara göre seçer
   UI.tour=null;
   if(um&&!quick)startLive(um);else finishWeek(null);
 }
-function finishWeek(liveR){
-  S.players.forEach(p=>{if(p.inj>0&&!p.injFresh)p.inj--;delete p.injFresh;if(p.ban>0&&!p.banFresh)p.ban--;delete p.banFresh;});
-  const round=S.fixtures[S.week],results=[];let my=null;
-  for(const [h,a] of round){
-    const hT=T(h),aT=T(a),mine=h===S.userTeamId||a===S.userTeamId;
-    const r=mine&&liveR?liveR:simMatch(hT,aT);
-    r.att=attendance(hT);
-    const gate=r.att*hT.ticketPrice/1e6;
-    updStats(hT.st,r.hg,r.ag);updStats(aT.st,r.ag,r.hg);
+const slimR=r=>{const o={h:r.h,a:r.a,hg:r.hg,ag:r.ag};if(r.pen)o.pen=r.pen;if(r.note)o.note=r.note;return o;};
+function finishWeek(liveR,silent){
+  const sl=S.cal[S.slot],isL=sl.t==='L',ms=slotMatches(S.slot),uid=S.userTeamId;
+  const playing=new Set();ms.forEach(m=>{playing.add(m.h);playing.add(m.a);});
+  // ceza sadece takım o hafta oynuyorsa düşer; sakatlık lig haftalarında herkes için, Avrupa gecesinde oynayanlar için işler
+  S.players.forEach(p=>{const pl=playing.has(p.teamId);
+    if(p.inj>0&&!p.injFresh&&(isL||pl))p.inj--;delete p.injFresh;
+    if(p.ban>0&&!p.banFresh&&pl)p.ban--;delete p.banFresh;});
+  let my=null;const others=[],lgRes={};
+  for(const m of ms){
+    const hT=T(m.h),aT=T(m.a),mine=m.h===uid||m.a===uid;
+    const r=mine&&liveR?liveR:simMatch(hT,aT,true,!!m.neutral);
+    r.att=m.neutral?rint(60000,75000):attendance(hT);
+    const gate=m.neutral?0:r.att*hT.ticketPrice/1e6*(isL?1:1.25);
+    let fh,fa;
+    if(isL){updStats(hT.st,r.hg,r.ag);updStats(aT.st,r.ag,r.hg);fh=weeklyFinance(hT,gate);fa=weeklyFinance(aT,0);}
+    else{cupRecord(m,r);hT.budget=+(hT.budget+gate).toFixed(3);if(m.h===uid)S.fin.gate+=gate;fh={tv:0,gate,wages:0};fa={tv:0,gate:0,wages:0};}
     fanUpdate(hT,r.hg,r.ag,aT);fanUpdate(aT,r.ag,r.hg,hT);
-    const fh=weeklyFinance(hT,gate),fa=weeklyFinance(aT,0);
-    if(h===S.userTeamId)my={r,fin:fh,home:true};else if(a===S.userTeamId)my={r,fin:fa,home:false};
-    results.push(r);
+    if(m.h===uid)my={r,fin:fh,home:true,m};else if(m.a===uid)my={r,fin:fa,home:false,m};
+    const keep=mine?r:slimR(r);
+    if(isL)(lgRes[m.lg]=lgRes[m.lg]||{r:m.r,list:[]}).list.push(keep);
+    others.push({...(mine?slimR(r):keep),c:m.c,lg:m.lg,mine});
   }
-  const playing=new Set(round.flat());
-  S.teams.forEach(t=>{if(!playing.has(t.id)){const f=weeklyFinance(t,0);if(t.id===S.userTeamId)my={bye:true,fin:f};}});
+  const myC=my&&my.m?my.m.c:null,oth=others.filter(x=>!x.mine&&(isL?x.lg===userTeam().lg:x.c===myC));
+  for(const k in lgRes)S.lgs[k].results[lgRes[k].r]=lgRes[k].list;
+  if(isL)S.teams.forEach(t=>{if(!playing.has(t.id)){const f=weeklyFinance(t,0);if(t.id===uid)my={bye:true,fin:f};}});
   S.players.forEach(p=>p.fit=Math.min(100,p.fit+11));
-  S.results[S.week]=results;
-  const wk=++S.week;
+  cupAdvance(sl);
+  const label=my&&my.m?(my.m.c==='L'?stageLabel(my.m):`${CUPS[my.m.c].n} · ${stageLabel(my.m)}`):isL?(myRound(sl.n)>=0?`${myRound(sl.n)+1}. Hafta`:'Milli ara'):'Avrupa gecesi';
+  S.slot++;
   S.support=supportParts().total;
+  if(silent)return;
   if(my&&my.r){const r=my.r,u=userTeam(),o=T(my.home?r.a:r.h),gf=my.home?r.hg:r.ag,ga=my.home?r.ag:r.hg;
-    addNews(`${wk}. hafta: ${u.short} ${gf}-${ga} ${o.short} (${gf>ga?'Galibiyet':gf<ga?'Mağlubiyet':'Beraberlik'})`);
+    S.myRes.unshift({c:my.m.c,label,r});if(S.myRes.length>8)S.myRes.length=8;
+    addNews(`${label}: ${u.short} ${gf}-${ga} ${o.short} (${gf>ga?'Galibiyet':gf<ga?'Mağlubiyet':'Beraberlik'})${r.note&&my.m.c!=='L'&&r.note.indexOf('İlk maç')<0?' · '+r.note:''}`);
     (r.inj||[]).filter(x=>x.side===(my.home?'h':'a')).forEach(x=>addNews(`🚑 ${x.name} sakatlandı, ${x.w} hafta yok.`));
     (r.cards||[]).filter(c=>c.side===(my.home?'h':'a')&&c.k!=='y').forEach(c=>addNews(`🟥 ${c.name} kırmızı kart gördü, gelecek maç cezalı.`));
     (r.chg||[]).forEach(c=>addNews(c.to>c.from?`📈 ${c.name} formuyla gelişti: güç ${c.from} → ${c.to}`:`📉 ${c.name} kötü gidişatta: güç ${c.from} → ${c.to}`));}
   {const u=userTeam(),bad=u.lineup.map(P).filter(isOut);if(bad.length){ensureLineup(u);bad.forEach(p=>{if(!u.lineup.includes(p.id))addNews(p.inj>0?`🚑 ${p.name} sakat olduğu için ilk 11'den çıkarıldı (${p.inj} hafta).`:`🟥 ${p.name} cezalı olduğu için ilk 11'den çıkarıldı.`);});}}
   if(userTeam().budget<0)addNews('⚠ Kulüp kasası ekside! Üye desteği düşüyor.');
-  S.lastReport={week:wk,my};
+  S.lastReport={label,my,others:oth,isL};
   UI.modal={type:'report'};UI.sale=null;
   save();render();
 }
 
 function endSeason(){
-  const table=standings(),n=table.length,u=userTeam(),upos=table.findIndex(t=>t.id===u.id)+1,champ=table[0];
+  const u=userTeam(),table=standings(u.lg),upos=table.findIndex(t=>t.id===u.id)+1,champ=table[0];
   const parts=supportParts();S.support=parts.total;
-  const avgTv=S.teams.reduce((s,t)=>s+t.tv,0)/n;
-  let prize=0;
-  table.forEach((t,i)=>{const pz=+(avgTv*(4+(n-i)/n*20)).toFixed(1);t.budget+=pz;if(t.id===u.id){prize=pz;S.fin.prize+=pz;}
-    t.rep=clamp(Math.round(t.rep+(t.expPos-(i+1))*0.8),40,97);});
+  let prize=0;const rank={},champs=[];
+  for(const k in S.lgs){const tb=standings(k),n=tb.length;if(!n)continue;
+    if(tb.every(t=>t.st.p===0)){rank[k]=tb.sort((a,b)=>teamPower(b)-teamPower(a)).map(t=>t.id);continue;}
+    rank[k]=tb.map(t=>t.id);
+    champs.push({lg:S.lgs[k].name,name:tb[0].name,mine:k===u.lg});
+    const avgTv=tb.reduce((s,t)=>s+t.tv,0)/n;
+    tb.forEach((t,i)=>{const pz=+(avgTv*(4+(n-i)/n*20)).toFixed(1);t.budget+=pz;if(t.id===u.id){prize=pz;S.fin.prize+=pz;}
+      t.rep=clamp(Math.round(t.rep+(t.expPos-(i+1))*0.8),40,97);});}
   const reelected=S.support>=minSupport();
-  S.history.push({season:S.season,champ:champ.name,pos:upos,pts:u.st.pts,exp:u.expPos,support:S.support});
-  const ls={season:S.season,champ:{name:champ.name,short:champ.short,c1:champ.c1,c2:champ.c2},upos,exp:u.expPos,prize,support:S.support,parts,reelected,retired:[],youth:[]};
+  const uc=cupOf(u.id),cupTxt=uc?`${CUPS[uc].s}: ${cupStage(uc,u.id)}`:'';
+  const cupW=S.cups?Object.keys(S.cups).map(ck=>({c:ck,n:CUPS[ck].n,w:S.cups[ck].winner!=null?T(S.cups[ck].winner).name:'-'})):[];
+  if(cupW.length)S.cupHist.push({season:S.season,w:cupW.map(x=>x.w)});
+  S.history.push({season:S.season,champ:champ.name,pos:upos,pts:u.st.pts,exp:u.expPos,support:S.support,cup:cupTxt});
+  const ls={season:S.season,champ:{name:champ.name,short:champ.short,c1:champ.c1,c2:champ.c2},upos,exp:u.expPos,prize,support:S.support,parts,reelected,retired:[],youth:[],champs,cupW,cupTxt};
   S.lastSeason=ls;
   if(!reelected){S.gameOver=true;UI.modal={type:'season'};save();render();return;}
   for(const p of S.players){
@@ -621,9 +824,9 @@ function endSeason(){
   for(let i=0;i<12;i++)S.players.push(newPlayer(pick(['KL','DEF','DEF','OS','OS','FV']),med-7,null));
   S.coachPool=S.coachPool.slice(0,6);while(S.coachPool.length<8)S.coachPool.push(newCoach(rint(clamp(Math.round(med)-15,45,80),clamp(Math.round(med)+8,55,92))));
   S.teams.forEach(t=>{t.st={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0,form:[]};t.fanSat=clamp(t.fanSat,30,90);ensureLineup(t);});
-  S.season++;S.week=0;S.results=[];S.fin=emptyFin();
-  S.fixtures=makeFixtures(S.teams.map(t=>t.id));
+  S.season++;S.fin=emptyFin();S.myRes=[];
   computeExpected();
+  setupSeason(rank); // kupalara geçen sezonun final sıralamasıyla gidilir
   addNews(`${S.season}. sezon başladı. Yönetimin beklentisi: ${u.expPos}. sıra.`);
   UI.modal={type:'season'};save();render();
 }
@@ -631,16 +834,21 @@ function endSeason(){
 /* ======================= CANLI MAÇ ======================= */
 let LM=null;
 const MS_PER_MIN=520;
-function startLive([h,a]){
-  const hT=T(h),aT=T(a);ensureLineup(hT);ensureLineup(aT);
-  const hs=teamStrength(hT,true),as=teamStrength(aT,false);
+function startLive(m){
+  const {h,a}=m,hT=T(h),aT=T(a),neutral=!!m.neutral;ensureLineup(hT);ensureLineup(aT);
+  const hs=teamStrength(hT,!neutral),as=teamStrength(aT,false);
+  // eleme turunda ilk maçın skoru: toplam skor ve gerekirse penaltılar için
+  let ko=null;
+  if(m.c!=='L'&&m.stage!=='g'){ko={final:m.stage==='f'};if(m.leg===1){const r0=S.cups[m.c][m.stage][m.i].r0;ko.first={h:r0.ag,a:r0.hg};}}
   const sm=s=>({att:Math.round(s.att),dfn:Math.round(s.dfn),fit:Math.round(s.fitPct)});
   LM={h,a,min:0,added:rint(1,5),hg:0,ag:0,ev:[],feed:[],st:{shots:[0,0],on:[0,0],corners:[0,0],yellow:[0,0],red:[0,0],poss:[0,0],xg:[0,0],fouls:[0,0],pens:[0,0],fks:[0,0]},inj:{},off:{},yc:{},cards:[],pending:null,
     fit:{},mins:{},out:[],subs:[0,0],orig:{h:hT.lineup.slice(),a:aT.lineup.slice()},origTac:{h:{...hT.tactics},a:{...aT.tactics}},aiTac:0,
     speed:1,paused:false,done:false,hold:900,acc:0,me:h===S.userTeamId?0:1,start:{hs:sm(hs),as:sm(as)},
-    ball:{x:50,y:50,tx:50,ty:50},poss:0,freeze:0,flash:0,flashText:'',pl:null,selOut:null,selIn:null,last:0,t:0};
+    ball:{x:50,y:50,tx:50,ty:50},poss:0,freeze:0,flash:0,flashText:'',pl:null,selOut:null,selIn:null,last:0,t:0,
+    neutral,ko,comp:m.c==='L'?lgName(m.lg)+' · '+stageLabel(m):CUPS[m.c].n+' · '+stageLabel(m),compC:m.c==='L'?null:CUPS[m.c].c};
   [hT,aT].forEach(t=>teamPlayers(t.id).forEach(p=>LM.fit[p.id]=p.fit));
-  feed(`Hakem düdüğü çaldı! ${hT.name} - ${aT.name} maçı ${hT.stadium}'da başladı.`,'info');
+  feed(neutral?`Hakem düdüğü çaldı! ${CUPS[m.c].n} finali başladı: ${hT.name} - ${aT.name}.`:`Hakem düdüğü çaldı! ${hT.name} - ${aT.name} maçı ${hT.stadium}'da başladı.`,'info');
+  if(ko&&ko.first)feed(`İlk maç ${aT.short} ${ko.first.a}-${ko.first.h} ${hT.short} bitmişti.`,'info');
   openLive();
 }
 const minLabel=m=>m>90?`90+${m-90}'`:`${m}'`;
@@ -660,8 +868,8 @@ function liveStep(){
   liveInjuries();
   coachLive(1-LM.me,false);
   if(userTeam().autoSubs)coachLive(LM.me,true);
-  const hs=teamStrength(hT,true,LM.fit),as=teamStrength(aT,false,LM.fit);
-  const [xh,xa]=expectedGoals(hs,as);
+  const hs=teamStrength(hT,!LM.neutral,LM.fit),as=teamStrength(aT,false,LM.fit);
+  const [xh,xa]=expectedGoals(hs,as,LM.neutral);
   const ph=clamp(hs.M*hs.M/(hs.M*hs.M+as.M*as.M)+(hT.tactics.mentality-aT.tactics.mentality)*0.015+(aT.tactics.tempo-hT.tactics.tempo)*0.01,0.25,0.75);
   LM.st.poss[0]+=ph;LM.st.poss[1]+=1-ph;
   let ev=false;
@@ -809,7 +1017,13 @@ function endLive(){
   const [hT,aT]=liveTeams();
   LM.done=true;
   feed(`Maç sona erdi! ${hT.name} ${LM.hg} - ${LM.ag} ${aT.name}`,'info');
-  LM.result={h:LM.h,a:LM.a,hg:LM.hg,ag:LM.ag,xh:+LM.st.xg[0].toFixed(2),xa:+LM.st.xg[1].toFixed(2),ev:LM.ev,hs:LM.start.hs,as:LM.start.as,
+  let pen=null;
+  if(LM.ko){const ah=LM.hg+(LM.ko.first?LM.ko.first.h:0),aa=LM.ag+(LM.ko.first?LM.ko.first.a:0);
+    if(LM.ko.first)feed(`Toplam skor: ${hT.short} ${ah} - ${aa} ${aT.short}`,'info');
+    if(ah===aa){pen=shootout();const w=pen[0]>pen[1]?hT:aT;
+      feed(`🎯 Eşitlik bozulmadı, PENALTILAR! Atışlar: ${hT.short} ${pen[0]} - ${pen[1]} ${aT.short}. ${w.name} kazandı!`,'goal');
+      flash('PENALTILAR',`${hT.short} ${pen[0]} - ${pen[1]} ${aT.short}`,3200);}}
+  LM.result={pen,h:LM.h,a:LM.a,hg:LM.hg,ag:LM.ag,xh:+LM.st.xg[0].toFixed(2),xa:+LM.st.xg[1].toFixed(2),ev:LM.ev,hs:LM.start.hs,as:LM.start.as,
     cards:LM.cards,inj:Object.entries(LM.inj).map(([id,w])=>{const p=P(+id);return {side:p.teamId===LM.h?'h':'a',name:p.name,w};}),
     live:{shots:LM.st.shots,on:LM.st.on,corners:LM.st.corners,fouls:LM.st.fouls,pens:LM.st.pens,poss:Math.round(LM.st.poss[0]/(LM.st.poss[0]+LM.st.poss[1])*100)}};
   renderLiveCtrl();
@@ -843,6 +1057,7 @@ function openLive(){
   const [hT,aT]=liveTeams();
   document.body.style.overflow='hidden';
   document.getElementById('live').innerHTML=`<div class="live-bg"><div class="wrap">
+   <div class="comp-tag" style="${LM.compC?`background:${LM.compC}`:''}">${esc(LM.comp)}<span id="lv-agg"></span></div>
    <div class="sb">${crest(hT,40)}<div class="n">${esc(hT.name)}</div><div><div class="s" id="lv-score">0 - 0</div><div class="m" id="lv-min">0'</div></div><div class="n r">${esc(aT.name)}</div>${crest(aT,40)}<div class="sc" id="lv-sc"></div></div>
    <div class="live-grid">
     <div><div class="card" style="padding:8px"><canvas id="lv-canvas"></canvas></div><div class="card" id="lv-stats"></div></div>
@@ -857,6 +1072,7 @@ function updateLive(){
   const [hT,aT]=liveTeams(),st=LM.st;
   const sc=document.getElementById('lv-score');if(!sc)return;
   sc.textContent=`${LM.hg} - ${LM.ag}`;
+  const ag=document.getElementById('lv-agg');if(ag&&LM.ko&&LM.ko.first)ag.textContent=` · Toplam ${LM.hg+LM.ko.first.h} - ${LM.ag+LM.ko.first.a}`;
   const scl=document.getElementById('lv-sc');if(scl){const rr={cards:LM.cards};scl.innerHTML=LM.ev.length||LM.st.red[0]||LM.st.red[1]?`<div>${scorerText(LM.ev,'h')}${cardText(rr,'h')}</div><div>${scorerText(LM.ev,'a')}${cardText(rr,'a')}</div>`:'';}
   document.getElementById('lv-min').textContent=LM.done?'MAÇ SONU':LM.min===45&&LM.hold>0?'DEVRE ARASI':minLabel(LM.min);
   const tp=st.poss[0]+st.poss[1],ph=tp?Math.round(st.poss[0]/tp*100):50;
@@ -870,7 +1086,7 @@ function updateLive(){
 function renderLiveCtrl(){
   if(!LM)return;const el=document.getElementById('lv-ctrl');if(!el)return;
   const u=userTeam(),side=LM.me;
-  if(LM.done){el.innerHTML=`<h3>Maç Bitti</h3><p class="big" style="margin:4px 0 10px">${LM.hg} - ${LM.ag}</p><button class="primary" data-act="liveFinish" style="width:100%">Hafta sonuçlarına geç ▶</button>`;return;}
+  if(LM.done){const pn=LM.result&&LM.result.pen;el.innerHTML=`<h3>Maç Bitti</h3><p class="big" style="margin:4px 0 10px">${LM.hg} - ${LM.ag}${pn?` <span class="muted" style="font-size:16px">(pen. ${pn[0]}-${pn[1]})</span>`:''}</p><button class="primary" data-act="liveFinish" style="width:100%">Hafta sonuçlarına geç ▶</button>`;return;}
   const seg=(k,arr)=>`<div class="seg">${arr.map((o,i)=>`<button class="small ${u.tactics[k]===i?'on':''}" data-act="liveTactic" data-k="${k}" data-v="${i}">${o.n}</button>`).join('')}</div>`;
   const slots=slotsOf(u.formation);
   const bench=benchOf(u).sort((a,b)=>POS_ORDER[a.pos]-POS_ORDER[b.pos]||b.ovr-a.ovr);
@@ -963,11 +1179,38 @@ function drawLive(){
 }
 
 /* ======================= KAYIT ======================= */
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s&&s.v===2&&s.userTeamId!=null)return s;}catch(e){}return null;}
+let saveWarned=false;
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){if(!saveWarned){saveWarned=true;setTimeout(()=>toast('⚠ Oyun kaydedilemedi: tarayıcı depolama alanı dolu.'),50);}}}
+function load(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s&&(s.v===2||s.v===3)&&s.userTeamId!=null)return s;}catch(e){}return null;}
+// v2 (tek ligli) kayıtları yeni yapıya çevirir: kupasız tek ligli dünya
+function upgradeV2(){
+  const k=S.league||'kurgu';
+  S.teams.forEach(t=>t.lg=k);
+  S.players.forEach(p=>{if(p.b==null)p.b=S.base||lgBase(k);});
+  S.lgs={[k]:{name:S.leagueName||leagueInfo(k).name,fixtures:S.fixtures||[],results:(S.results||[]).map(rs=>(rs||[]).map(r=>r.h===S.userTeamId||r.a===S.userTeamId?r:slimR(r))),rAt:[]}};
+  S.N=S.lgs[k].fixtures.length;S.lgs[k].rAt=spreadRounds(S.N,S.N);
+  S.world=k==='kurgu'?'kurgu':'real-eski';S.cups=null;S.cupHist=[];S.cal=buildCalendar(S.N,false);S.slot=S.week||0;
+  S.myRes=[];for(let w=S.slot-1;w>=0&&S.myRes.length<5;w--){const r=(S.lgs[k].results[w]||[]).find(x=>x.h===S.userTeamId||x.a===S.userTeamId);if(r)S.myRes.push({c:'L',label:(w+1)+'. Hafta',r});}
+  if(S.lastReport&&S.lastReport.week!=null){S.lastReport=null;}
+  if(S.fin&&S.fin.cup==null)S.fin.cup=0;
+  delete S.fixtures;delete S.results;delete S.week;S.v=3;
+  addNews('Kayıt yeni sürüme taşındı. Premier League, LaLiga ve Avrupa kupaları için yeni oyun başlatabilirsin.');
+}
 // Eski kayıtlarda gerçek oyuncuların gücünü yeni hesaplamaya (lig tabanı, yaş düzeltmesi, elle güçler) göre günceller.
+// Eski tek ligli gerçek kayda diğer ligleri ekler: oyuncuları hemen transfer edilebilir, ligleri ve Avrupa kupaları gelecek sezon başlar
+function addMissingLeagues(){
+  let id=Math.max(...S.teams.map(t=>t.id))+1,added=0;const names=new Set(S.teams.map(t=>t.name));
+  for(const l of leagueList()){if(l.key==='kurgu'||S.lgs[l.key])continue;
+    S.lgs[l.key]={name:l.name,fixtures:[],results:[],rAt:new Array(S.N).fill(-1)};
+    for(const d of DATA[l.key].teams){if(names.has(d.name))continue;const t=teamFromData(id++,d,l.key);t.expPos=0;added++;}
+    const pw=new Map(lgTeams(l.key).map(t=>[t.id,teamPower(t)]));lgTeams(l.key).sort((a,b)=>pw.get(b.id)-pw.get(a.id)).forEach((t,i)=>t.expPos=i+1);}
+  S.world='real';
+  if(added)addNews(`🌍 Premier League, LaLiga ve Avrupa Devleri dünyana eklendi (${added} kulüp). Bu takımlardan hemen transfer yapabilirsin; bu ligler ve Avrupa kupaları gelecek sezon başlıyor.`);
+}
 function migrateSave(){
   if(!S.diff)S.diff='normal';
+  if(S.v===2)upgradeV2();
+  if(S.world==='real-eski'){addMissingLeagues();save();}
   if(S.players.some(p=>!p.alt)){
     const src=DATA[S.league],map=new Map();if(src)src.teams.forEach(t=>t.players.forEach(pp=>map.set(pp.n,pp)));
     S.players.forEach(p=>{if(!p.alt)assignAlt(p,p.real?map.get(p.name):null);});
@@ -993,11 +1236,14 @@ function clearSave(){try{localStorage.removeItem(SAVE_KEY);}catch(e){}}
 function startGame(teamId){
   S.userTeamId=teamId;S.diff=UI.diff||'normal';
   {const u0=T(teamId);u0.budget=+(u0.budget*diffOf().budget).toFixed(1);}
-  S.fixtures=makeFixtures(S.teams.map(t=>t.id));
+  S.league=T(teamId).lg;S.leagueName=lgName(S.league);
   computeExpected();
+  const rank={};for(const k in S.lgs)rank[k]=lgTeams(k).sort((a,b)=>a.expPos-b.expPos).map(t=>t.id); // ilk sezon kupalara güç sırasıyla gidilir
+  setupSeason(rank);
   const u=userTeam();autoLineup(u);S.support=60;
   S.players.forEach(p=>p.ovr0=p.ovr);
   addNews(`${u.name} kulübünün başkanı seçildiniz! Yönetimin beklentisi: ${u.expPos}. sıra.`);
+  {const uc=cupOf(u.id);if(uc)addNews(`🌍 Bu sezon ${CUPS[uc].n}'nde oynayacağız! Katılım primi: ${money(CUPS[uc].prize.part)}.`);}
   UI.tab='overview';UI.modal=null;UI.tour=0;
   save();render();
 }
@@ -1007,13 +1253,14 @@ function createTeam(){
   if(name.length<3)return toast('Kulüp adı en az 3 karakter olmalı');
   if(short.length<2||short.length>3)return toast('Kısa ad 2-3 karakter olmalı');
   if(S.teams.some(t=>t.name.toLocaleLowerCase('tr')===name.toLocaleLowerCase('tr')))return toast('Bu isimde bir kulüp zaten var');
-  const diff=v('diff')||'normal',mode=v('mode')||'add';
-  const sorted=S.teams.slice().sort((a,b)=>b.mean-a.mean);
+  const diff=v('diff')||'normal',lg=UI.league,mode=v('mode')||(lgTeams(lg).length<20?'add':'');
+  if(!mode)return toast('Bu lig dolu: yerini alacağın kulübü seç');
+  const sorted=lgTeams(lg).sort((a,b)=>b.mean-a.mean);
   const ref=sorted[Math.min(sorted.length-1,Math.floor(sorted.length*({kolay:0.25,normal:0.55,zor:0.85}[diff])))];
   if(mode!=='add'){const rid=+mode;S.players.forEach(p=>{if(p.teamId===rid)p.teamId=null;});S.teams=S.teams.filter(t=>t.id!==rid);}
   const id=Math.max(...S.teams.map(t=>t.id))+1;
   const t=baseTeam(id,{name,short,city,c1:f.c1||'#7b1fa2',c2:f.c2||'#ffd54f',stadium,rep:ref.rep,capacity:Math.max(12000,Math.round(ref.capacity*0.8/1000)*1000)});
-  t.budget=+(ref.budget*({kolay:1.4,normal:1,zor:0.6}[diff])).toFixed(1);t.custom=true;t.formation=f.form||'4-3-3';
+  t.budget=+(ref.budget*({kolay:1.4,normal:1,zor:0.6}[diff])).toFixed(1);t.custom=true;t.formation=f.form||'4-3-3';t.lg=lg;
   t.coach=newCoach(clamp(ref.coach.rating-3,45,90));
   S.teams.push(t);
   fillSquad(t,ref.mean-2);finishTeamEconomy(t);
@@ -1021,11 +1268,12 @@ function createTeam(){
 }
 
 /* ======================= AKSİYONLAR ======================= */
+const MAX_SQUAD=35;
 const askingPrice=p=>p.teamId==null?0:+(p.value*1.3).toFixed(2);
 const signingFee=p=>p.teamId==null?+(p.value*0.25).toFixed(2):0;
 function buyPlayer(id){
   const p=P(id),u=userTeam(),cost=askingPrice(p)+signingFee(p);
-  if(teamPlayers(u.id).length>=30)return toast('Kadro dolu (en fazla 30 oyuncu)');
+  if(teamPlayers(u.id).length>=MAX_SQUAD)return toast(`Kadro dolu (en fazla ${MAX_SQUAD} oyuncu). Önce oyuncu sat.`);
   if(u.budget<cost)return toast('Bütçe yetersiz');
   if(p.teamId!=null){const s=T(p.teamId);if(teamPlayers(s.id).length<=18)return toast(`${s.name} kadrosu dar, oyuncuyu satmıyor`);s.budget+=cost;s.lineup=s.lineup.map(x=>x===p.id?null:x);}
   const avg=teamPlayers(u.id).reduce((s,x)=>s+x.ovr,0)/teamPlayers(u.id).length;
@@ -1038,7 +1286,7 @@ function startSale(id){
   const p=P(id),u=userTeam();
   if(teamPlayers(u.id).length<=16)return toast('Kadroda en az 16 oyuncu kalmalı');
   const offer=+(p.value*rnd(.8,1.1)).toFixed(2);
-  const buyers=S.teams.filter(t=>t.id!==u.id&&t.budget>=offer&&teamPlayers(t.id).length<30);
+  const buyers=S.teams.filter(t=>t.id!==u.id&&t.budget>=offer&&teamPlayers(t.id).length<MAX_SQUAD);
   if(!buyers.length)return toast('Bu oyuncu için şu an alıcı yok');
   UI.sale={id,offer,buyer:pick(buyers).id};render();
 }
@@ -1065,8 +1313,10 @@ const ACTIONS={
   tab:d=>{UI.tab=d.v;UI.sale=null;render();window.scrollTo(0,0);},
   play:d=>playWeek(d.quick==='1'),
   closeModal:()=>{UI.modal=null;render();},
-  startMenu:d=>{UI.start=d.v;if((d.v==='pick'||d.v==='create')&&(!S||S.userTeamId!=null||S.league!==UI.league))newLeague(UI.league||leagueList()[0].key);render();window.scrollTo(0,0);},
-  league:d=>{UI.league=d.v;newLeague(d.v);UI.form.mode='add';render();},
+  startMenu:d=>{UI.start=d.v;UI.league=UI.league||leagueList()[0].key;if((d.v==='pick'||d.v==='create')&&(!S||S.userTeamId!=null||S.world!==worldOf(UI.league)))newWorld(UI.league);render();window.scrollTo(0,0);},
+  league:d=>{UI.league=d.v;if(!S||S.world!==worldOf(d.v))newWorld(d.v);UI.form.mode='';render();},
+  lgView:d=>{UI.lgView=d.v;render();},
+  cupView:d=>{UI.cupView=d.v;render();},
   continue:()=>{S=UI.saved;migrateSave();UI.tab='overview';render();},
   pickTeam:d=>startGame(+d.id),
   create:()=>createTeam(),
@@ -1113,9 +1363,9 @@ const TOUR=[
  {tab:'tactics',icon:'📋',title:'1. Taktiğini kur',text:`<b>Taktik</b> sekmesinde diziliş seç, ilk 11'i belirle ve oyun anlayışı, pres ve tempoyu ayarla. Bunlar sonucu gerçekten etkiler. Güçlü rakibe karşı defansif oynamak puan getirebilir. Bazı oyuncuların yan mevkisi de vardır (ör. DEF/OS); orada da iyi oynarlar. Turuncu çerçeveli oyuncu o mevkide oynayamaz ve güç kaybeder. Sağdaki <b>Rakip Analizi</b> iki takımın gol beklentisini (xG) gösterir. <b>Teknik Direktör Yetkisi</b> kutusundan maç içi değişiklikleri ve maç öncesi ilk 11'i hocaya bırakabilirsin.`},
  {tab:'squad',icon:'👥',title:'2. Kadronu tanı',text:`<b>Kadro</b> sekmesinde her oyuncunun gücü, potansiyeli ve <b>kondisyonu</b> var. Her maçta oyunculara <b>maç puanı</b> verilir. İyi oynayanın gelişim çubuğu dolar ve <b>gücü artar</b>, sürekli kötü oynayanınki düşer. Gençler daha hızlı gelişir. Her maç oynayan oyuncu yorulur, yüksek pres ve hızlı tempo daha çok yorar. Kondisyonu düşenleri dinlendir. Maçlarda <b>sakatlık</b> olabilir: 🚑 işaretli oyuncu yazan hafta kadar oynayamaz. Oyuncu satmak için <b>Sat</b> butonunu kullan.`},
  {tab:'overview',icon:'📺',title:'3. Maçı canlı izle',text:`Hazır olunca üstteki <b>Haftayı Oyna ▶</b> butonuna bas. Maçını sahada canlı izlersin: anlatım, istatistik, gol anları. Maçta <b>frikik, serbest vuruş ve penaltı</b> anları, sakatlıklar ve kartlar olur. Kaleye yakın oynayan savunmacılar daha çok faul yapar, kaleciler çok nadir kart görür. İki sarı kart gören oyuncu <b>kırmızı kartla</b> atılır, takım eksik kalır ve oyuncu sonraki maçta cezalıdır. Duran topları takımın en iyi oyuncusu kullanır. Maç sırasında taktiği değiştirebilir ve <b>5 oyuncu değişikliği</b> yapabilirsin. Bir oyuncun sakatlanırsa maç durur, değişiklik yaparsın (ya da teknik direktöre bırakırsın). Hızı 1x-8x arası ayarlayabilir ya da <b>Sona atla</b> diyebilirsin. Maçı izlemek istemezsen <b>⏩</b> butonu sonucu direkt gösterir.`},
- {tab:'transfer',icon:'💸',title:'4. Transfer yap',text:`<b>Transfer</b> sekmesinde ligdeki diğer oyuncuları ve serbest oyuncuları alabilirsin. Mevki ve bedel filtresi var. Unutma: oyuncuların maaşı <b>her hafta</b> kasadan düşer. Yıldız transferi taraftarı coşturur.`},
+ {tab:'transfer',icon:'💸',title:'4. Transfer yap',text:`<b>Transfer</b> sekmesinde <b>bütün liglerden</b> (Süper Lig, Premier League, LaLiga, Avrupa devleri) ve serbest oyunculardan transfer yapabilirsin. Lig, mevki, bedel filtresi ve isim araması var. Unutma: oyuncuların maaşı <b>her hafta</b> kasadan düşer. Yıldız transferi taraftarı coşturur.`},
  {tab:'club',icon:'🏛',title:'5. Başkanlık kararları',text:`<b>Başkanlık</b> sekmesinde bilet fiyatını belirlersin. Pahalı bilet daha çok gelir getirir ama taraftarı küstürür. Ayrıca stadyumu büyütebilir, antrenman tesislerini geliştirebilir ve <b>teknik direktörü</b> değiştirebilirsin. Finans raporunda paranın nereye gittiğini görürsün.`},
- {tab:'overview',icon:'🗳',title:'6. Genel kurul',text:`Sezon sonunda <b>genel kurul</b> var. Üye desteğin taraftar memnuniyetine (%45), lig sıranın beklentiyle farkına (%35) ve mali duruma (%20) bağlı. Destek, seçtiğin <b>zorluk seviyesinin eşiğinin</b> altında kalırsa (Kolay %25, Normal %35, Zor %45, Efsane %52) koltuğu kaybedersin. Sezon bitince oyuncular yaşlanır ve altyapıdan gençler gelir. Hazırsan ilk haftayı oyna! Bu rehbere üstteki <b>?</b> butonuyla tekrar ulaşabilirsin.`},
+ {tab:'overview',icon:'🗳',title:'6. Genel kurul',text:`Lig sıralaman seni <b>Şampiyonlar Ligi, Avrupa Ligi ya da Konferans Ligi</b>'ne götürür; kupa maçları lig haftalarının arasında oynanır, <b>Avrupa</b> sekmesinde grupları ve eleme turlarını izlersin. Kupalar ciddi para ve taraftar coşkusu getirir. Sezon sonunda <b>genel kurul</b> var. Üye desteğin taraftar memnuniyetine (%45), lig sıranın beklentiyle farkına (%35) ve mali duruma (%20) bağlı. Destek, seçtiğin <b>zorluk seviyesinin eşiğinin</b> altında kalırsa (Kolay %25, Normal %35, Zor %45, Efsane %52) koltuğu kaybedersin. Sezon bitince oyuncular yaşlanır ve altyapıdan gençler gelir. Hazırsan ilk haftayı oyna! Bu rehbere üstteki <b>?</b> butonuyla tekrar ulaşabilirsin.`},
 ];
 function renderTour(){
   if(UI.tour==null)return'';const i=UI.tour,s=TOUR[i];
@@ -1126,7 +1376,7 @@ function renderTour(){
 }
 function renderGuidePage(){
   return `<div class="wrap" style="max-width:820px"><div class="row between"><h2>Nasıl Oynanır?</h2><button data-act="startMenu" data-v="menu">← Geri</button></div>
-   <div class="card"><div class="guide-step"><div class="n">0</div><div><b>Kulübünü seç ya da kur</b><p class="muted" style="margin:4px 0 0">Önce <b>zorluk seviyesini</b> seç (Kolay, Normal, Zor, Efsane): rakiplerin gücünü, bütçeni ve genel kurulda gereken desteği belirler. Sonra gerçek Süper Lig veya Avrupa devleri liginden bir kulübün başkanı ol. İstersen adı, renkleri ve stadyumu sana ait yeni bir kulüp kur ve lige katıl.</p></div></div></div>
+   <div class="card"><div class="guide-step"><div class="n">0</div><div><b>Kulübünü seç ya da kur</b><p class="muted" style="margin:4px 0 0">Önce <b>zorluk seviyesini</b> seç (Kolay, Normal, Zor, Efsane): rakiplerin gücünü, bütçeni ve genel kurulda gereken desteği belirler. Sonra Süper Lig, Premier League, LaLiga ya da Avrupa devleri liginden gerçek bir kulübün başkanı ol. Bütün ligler aynı anda oynanır ve Avrupa kupalarında karşılaşır. İstersen adı, renkleri ve stadyumu sana ait yeni bir kulüp kur ve lige katıl.</p></div></div></div>
    ${TOUR.slice(1).map((s,i)=>`<div class="card"><div class="guide-step"><div class="n">${i+1}</div><div><b>${s.icon} ${s.title.replace(/^\d+\.\s*/,'')}</b><p class="muted" style="margin:4px 0 0">${s.text}</p></div></div></div>`).join('')}
    <div class="row" style="justify-content:center"><button class="primary" data-act="startMenu" data-v="pick">Hadi başlayalım →</button></div></div>`;
 }
@@ -1146,15 +1396,15 @@ function render(){
   document.body.classList.toggle('touring',UI.tour!=null);
   if(!S||S.userTeamId==null){app.innerHTML=renderStart();if(UI.start==='create')updatePreview();return;}
   if(S.gameOver&&!UI.modal){app.innerHTML=renderGameOver();return;}
-  const views={overview:vOverview,squad:vSquad,tactics:vTactics,league:vLeague,fixtures:vFixtures,transfer:vTransfer,club:vClub};
+  const views={overview:vOverview,squad:vSquad,tactics:vTactics,league:vLeague,fixtures:vFixtures,europe:vEurope,transfer:vTransfer,club:vClub};
   app.innerHTML=renderHeader()+`<div class="wrap main">${(views[UI.tab]||vOverview)()}</div>`+renderModal()+renderTour();
 }
 function renderHeader(){
-  const u=userTeam(),n=S.fixtures.length,done=S.week>=n;
-  const tabs=[['overview','Genel'],['tactics','Taktik'],['squad','Kadro'],['league','Puan Durumu'],['fixtures','Fikstür'],['transfer','Transfer'],['club','Başkanlık']];
+  const u=userTeam(),cs=curSlot(),done=cs>=S.cal.length,uc=cupOf(u.id);
+  const tabs=[['overview','Genel'],['tactics','Taktik'],['squad','Kadro'],['league','Puan Durumu'],['fixtures','Fikstür'],...(S.cups?[['europe','Avrupa']]:[]),['transfer','Transfer'],['club','Başkanlık']];
   return `<header class="top"><div class="wrap">
-    <img class="brand" src="${LOGO_SM}" alt="Başkan" title="Başkan Futbol" width="36" height="36">${crest(u,38)}<div><div class="club-name">${esc(u.name)}</div><div class="muted" style="font-size:12px">${esc(S.leagueName)} · ${diffOf().n} · Sezon ${S.season} · Hafta ${Math.min(S.week+1,n)}/${n}</div></div>
-    <div class="chips"><span class="chip">💰 ${money(u.budget)}</span><span class="chip">📣 Taraftar ${pct(u.fanSat)}</span><span class="chip">🗳 Destek ${pct(S.support)}</span><span class="chip">🏆 ${posOf(u.id)}. sıra</span></div>
+    <img class="brand" src="${LOGO_SM}" alt="Başkan" title="Başkan Futbol" width="36" height="36">${crest(u,38)}<div><div class="club-name">${esc(u.name)}</div><div class="muted" style="font-size:12px">${esc(lgName(u.lg))} · ${diffOf().n} · Sezon ${S.season} · ${slotLabel(cs)}</div></div>
+    <div class="chips"><span class="chip">💰 ${money(u.budget)}</span><span class="chip">📣 Taraftar ${pct(u.fanSat)}</span><span class="chip">🗳 Destek ${pct(S.support)}</span><span class="chip">🏆 ${posOf(u.id)}. sıra</span>${uc?`<span class="chip">🌍 ${CUPS[uc].s} · ${cupStage(uc,u.id)}</span>`:''}</div>
     <div class="row" style="gap:6px"><button class="small" data-act="tour" data-v="0" title="Nasıl oynanır?">?</button>
     ${done?`<button class="primary" data-act="play" ${S.gameOver?'disabled':''}>Sezonu Bitir 🏁</button>`:`<button class="primary" data-act="play" ${S.gameOver?'disabled':''}>Haftayı Oyna ▶</button><button data-act="play" data-quick="1" title="Maçı izlemeden sonucu göster" ${S.gameOver?'disabled':''}>⏩</button>`}</div>
   </div><nav class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-v="${k}" class="${UI.tab===k?'on':''}">${l}</button>`).join('')}</nav></header>`;
@@ -1163,10 +1413,10 @@ function vOverview(){
   const u=userTeam(),nm=nextMatch(u.id),sp=supportParts();
   let next='<p class="muted">Bu sezon başka maç kalmadı. Üstteki butonla sezonu bitir.</p>';
   if(nm){const home=nm.h===u.id,o=T(home?nm.a:nm.h);
-    next=`<div class="row" style="gap:14px">${crest(u,44)}<div class="big">vs</div>${crest(o,44)}<div><b>${esc(o.name)}</b><div class="muted">${home?'İç saha · '+esc(u.stadium):'Deplasman · '+esc(o.stadium)} · Hafta ${nm.w+1}</div>
-    <div class="muted">Rakip sırası: ${posOf(o.id)}. · Form: ${formHtml(o.st.form)||'-'}</div></div></div>
+    next=`<div style="margin-bottom:8px">${compChip(nm)} <span class="muted" style="font-size:13px">${esc(stageLabel(nm))}</span></div><div class="row" style="gap:14px">${crest(u,44)}<div class="big">vs</div>${crest(o,44)}<div><b>${esc(o.name)}</b><div class="muted">${nm.neutral?'Tarafsız saha (final)':home?'İç saha · '+esc(u.stadium):'Deplasman · '+esc(o.stadium)}</div>
+    <div class="muted">${esc(lgName(o.lg))}: ${posOf(o.id)}. sıra · Form: ${formHtml(o.st.form)||'-'}</div></div></div>
     <div class="row" style="margin-top:10px"><button data-act="tab" data-v="tactics">Taktiği Hazırla</button><button class="primary" data-act="play">Maçı Canlı İzle ▶</button></div>`;}
-  const last=[];for(let w=S.week-1;w>=0&&last.length<5;w--){const r=(S.results[w]||[]).find(x=>x.h===u.id||x.a===u.id);if(r)last.push({w,r});}
+  const last=(S.myRes||[]).slice(0,5);
   return `<div class="grid g2">
    <div class="card"><h3>Sıradaki Maç</h3>${next}</div>
    <div class="card"><h3>Başkanlık Durumu</h3>
@@ -1180,10 +1430,10 @@ function vOverview(){
    </div>
   </div>
   <div class="grid g2">
-   <div class="card"><h3>Son Maçlar</h3>${last.length?last.map(({r})=>{const h=T(r.h),a=T(r.a);return `<div class="fixture me"><span class="h">${esc(h.name)}</span><span class="r">${r.hg}-${r.ag}</span><span>${esc(a.name)}</span></div>${scorerRow(r)}`;}).join(''):'<p class="muted">Henüz maç oynanmadı.</p>'}</div>
+   <div class="card"><h3>Son Maçlar</h3>${last.length?last.map(({r,c,label})=>{const h=T(r.h),a=T(r.a);return `<div class="muted" style="font-size:11px;margin-top:6px">${c==='L'?esc(label):`<span class="cup-chip" style="background:${CUPS[c].c}">${CUPS[c].s}</span> ${esc(label.split(' · ').slice(1).join(' · '))}`}${r.pen?` · pen. ${r.pen[0]}-${r.pen[1]}`:''}</div><div class="fixture me"><span class="h">${esc(h.name)}</span><span class="r">${r.hg}-${r.ag}</span><span>${esc(a.name)}</span></div>${scorerRow(r)}`;}).join(''):'<p class="muted">Henüz maç oynanmadı.</p>'}</div>
    <div class="card"><h3>Kulüp Haberleri</h3><ul class="news">${S.news.slice(0,8).map(n=>`<li>${esc(n.t)}</li>`).join('')}</ul></div>
   </div>
-  ${S.history.length?`<div class="card"><h3>Geçmiş Sezonlar</h3><div class="tbl-wrap"><table><tr><th>Sezon</th><th>Şampiyon</th><th>Sıramız</th><th>Beklenti</th><th class="num">Puan</th><th class="num">Destek</th></tr>${S.history.map(h=>`<tr><td>${h.season}</td><td>${esc(h.champ)}</td><td>${h.pos}.</td><td>${h.exp}.</td><td class="num">${h.pts}</td><td class="num">${pct(h.support)}</td></tr>`).join('')}</table></div></div>`:''}`;
+  ${S.history.length?`<div class="card"><h3>Geçmiş Sezonlar</h3><div class="tbl-wrap"><table><tr><th>Sezon</th><th>Şampiyon</th><th>Sıramız</th><th>Beklenti</th><th class="num">Puan</th><th>Avrupa</th><th class="num">Destek</th></tr>${S.history.map(h=>`<tr><td>${h.season}</td><td>${esc(h.champ)}</td><td>${h.pos}.</td><td>${h.exp}.</td><td class="num">${h.pts}</td><td>${esc(h.cup||'-')}</td><td class="num">${pct(h.support)}</td></tr>`).join('')}</table></div></div>`:''}`;
 }
 function slotCoords(formation){
   const slots=slotsOf(formation),[d,m,f]=FORMATIONS[formation],out=[];
@@ -1208,7 +1458,7 @@ function vTactics(){
   const s=teamStrength(u,false);
   const nm=nextMatch(u.id);let vs='';
   if(nm){const home=nm.h===u.id,o=T(home?nm.a:nm.h);ensureLineup(o);
-    const us=teamStrength(u,home),os=teamStrength(o,!home);const [x1,x2]=home?expectedGoals(us,os):expectedGoals(os,us);
+    const nt=!!nm.neutral,us=teamStrength(u,home&&!nt),os=teamStrength(o,!home&&!nt);const [x1,x2]=home?expectedGoals(us,os,nt):expectedGoals(os,us,nt);
     const my=home?x1:x2,their=home?x2:x1;
     vs=`<div class="card"><h3>Rakip Analizi · ${esc(o.name)}</h3>
       <div class="grid g4"><div class="stat"><div class="k">Bizim Hücum / Savunma</div><div class="v">${Math.round(us.att)} / ${Math.round(us.dfn)}</div></div>
@@ -1264,48 +1514,83 @@ function progBar(p){
   const v=clamp(p.prog||0,-1,1),w=Math.abs(v)*50;
   return `<div title="Gelişim: ${Math.round(v*100)}%" style="position:relative;width:64px;height:7px;background:#0b1310;border-radius:9px;overflow:hidden"><i style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line)"></i><i style="position:absolute;top:0;bottom:0;${v>=0?'left:50%':'right:50%'};width:${w}%;background:${v>=0?'var(--accent)':'var(--bad)'}"></i></div>`;
 }
+const compChip=m=>m.c==='L'?`<span class="cup-chip" style="background:#24342c">${esc(lgName(m.lg))}</span>`:`<span class="cup-chip" style="background:${CUPS[m.c].c}">${esc(CUPS[m.c].n)}</span>`;
+const lgSeg=(cur,act)=>`<div class="seg" style="margin-bottom:12px">${Object.keys(S.lgs).map(k=>`<button class="small ${cur===k?'on':''}" data-act="${act}" data-v="${k}">${esc(S.lgs[k].name.replace(/ 20\d\d-\d\d$/,''))}</button>`).join('')}</div>`;
 function vLeague(){
-  const u=userTeam(),scorers=S.players.filter(p=>p.goals>0).sort((a,b)=>b.goals-a.goals||(b.asts||0)-(a.asts||0)).slice(0,10);
-  const minApps=Math.max(3,Math.floor(S.week*0.4));
-  const best=S.players.filter(p=>p.teamId!=null&&(p.rn||0)>=minApps).sort((a,b)=>avgRating(b)-avgRating(a)).slice(0,10);
-  return `<div class="card"><h3>${esc(S.leagueName)} · Puan Durumu</h3><div class="tbl-wrap"><table>
+  const u=userTeam(),lg=S.lgs[UI.lgView]?UI.lgView:u.lg,ids=new Set(lgTeams(lg).map(t=>t.id));
+  const scorers=S.players.filter(p=>p.goals>0&&ids.has(p.teamId)).sort((a,b)=>b.goals-a.goals||(b.asts||0)-(a.asts||0)).slice(0,10);
+  const played=Math.max(0,...lgTeams(lg).map(t=>t.st.p)),minApps=Math.max(3,Math.floor(played*0.4));
+  const best=S.players.filter(p=>ids.has(p.teamId)&&(p.rn||0)>=minApps).sort((a,b)=>avgRating(b)-avgRating(a)).slice(0,10);
+  // kupa kontenjanı renk şeridi
+  const zone=i=>{if(!S.cups&&S.world!=='real')return '';for(const ck in ALLOC){const r=ALLOC[ck][lg];if(r&&i+1>=r[0]&&i+1<=r[1])return CUPS[ck].c;}return '';};
+  return `${Object.keys(S.lgs).length>1?lgSeg(lg,'lgView'):''}<div class="card"><h3>${esc(lgName(lg))} · Puan Durumu</h3><div class="tbl-wrap"><table>
    <tr><th>#</th><th>Kulüp</th><th class="num">O</th><th class="num">G</th><th class="num">B</th><th class="num">M</th><th class="num">AG</th><th class="num">YG</th><th class="num">Av</th><th class="num">P</th><th>Form</th></tr>
-   ${standings().map((t,i)=>`<tr class="${t.id===u.id?'me':''}"><td>${i+1}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap">${crest(t,20)}${esc(t.name)}</div></td><td class="num">${t.st.p}</td><td class="num">${t.st.w}</td><td class="num">${t.st.d}</td><td class="num">${t.st.l}</td><td class="num">${t.st.gf}</td><td class="num">${t.st.ga}</td><td class="num">${t.st.gf-t.st.ga}</td><td class="num"><b>${t.st.pts}</b></td><td>${formHtml(t.st.form)}</td></tr>`).join('')}
-  </table></div></div>
+   ${standings(lg).map((t,i)=>{const z=zone(i);return `<tr class="${t.id===u.id?'me':''}"><td style="${z?`box-shadow:inset 3px 0 0 ${z}`:''}">${i+1}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap">${crest(t,20)}${esc(t.name)}</div></td><td class="num">${t.st.p}</td><td class="num">${t.st.w}</td><td class="num">${t.st.d}</td><td class="num">${t.st.l}</td><td class="num">${t.st.gf}</td><td class="num">${t.st.ga}</td><td class="num">${t.st.gf-t.st.ga}</td><td class="num"><b>${t.st.pts}</b></td><td>${formHtml(t.st.form)}</td></tr>`;}).join('')}
+  </table></div>${S.cups?`<p class="muted" style="font-size:12px;margin:8px 0 0">Sezon sonu sırası gelecek sezonun Avrupa kupalarını belirler: ${Object.keys(CUPS).map(ck=>`<span class="cup-chip" style="background:${CUPS[ck].c}">${CUPS[ck].n}</span>`).join(' ')}</p>`:''}</div>
   <div class="grid g2">
-  <div class="card"><h3>Gol Krallığı</h3>${scorers.length?`<div class="tbl-wrap"><table><tr><th>#</th><th>Oyuncu</th><th>Kulüp</th><th class="num">Gol</th><th class="num">Asist</th></tr>${scorers.map((p,i)=>`<tr class="${p.teamId===u.id?'me':''}"><td>${i+1}</td><td>${esc(p.name)}</td><td>${p.teamId!=null?esc(T(p.teamId).short):'-'}</td><td class="num"><b>${p.goals}</b></td><td class="num">${p.asts||0}</td></tr>`).join('')}</table></div>`:'<p class="muted">Henüz gol atılmadı.</p>'}</div>
+  <div class="card"><h3>Gol Krallığı</h3>${scorers.length?`<div class="tbl-wrap"><table><tr><th>#</th><th>Oyuncu</th><th>Kulüp</th><th class="num">Gol</th><th class="num">Asist</th></tr>${scorers.map((p,i)=>`<tr class="${p.teamId===u.id?'me':''}"><td>${i+1}</td><td>${esc(p.name)}</td><td>${esc(T(p.teamId).short)}</td><td class="num"><b>${p.goals}</b></td><td class="num">${p.asts||0}</td></tr>`).join('')}</table></div>${S.cups?'<p class="muted" style="font-size:11px;margin:6px 0 0">Goller tüm kulvarlardan (lig + Avrupa).</p>':''}`:'<p class="muted">Henüz gol atılmadı.</p>'}</div>
   <div class="card"><h3>En Yüksek Puan Ortalaması</h3>${best.length?`<div class="tbl-wrap"><table><tr><th>#</th><th>Oyuncu</th><th>Kulüp</th><th class="num">Maç</th><th class="num">Güç</th><th class="num">Ort.</th></tr>${best.map((p,i)=>`<tr class="${p.teamId===u.id?'me':''}"><td>${i+1}</td><td>${esc(p.name)}</td><td>${esc(T(p.teamId).short)}</td><td class="num">${p.rn}</td><td class="num">${p.ovr}</td><td class="num">${rBadge(avgRating(p))}</td></tr>`).join('')}</table></div>`:`<p class="muted">En az ${minApps} maç oynayan oyuncular burada listelenir.</p>`}</div>
   </div>`;
 }
 function vFixtures(){
-  const u=userTeam();
-  return `<div class="grid g3">${S.fixtures.map((round,w)=>{const res=S.results[w];
-    return `<div class="card" style="${w===S.week?'border-color:var(--accent)':''}"><h3>${w+1}. Hafta ${w===S.week?'<span class="good">· sıradaki</span>':''}</h3>
+  const u=userTeam(),L=S.lgs[u.lg],cs=curSlot(),nextL=S.cal.slice(S.slot).find(x=>x.t==='L'),nextR=nextL?L.rAt[nextL.n]:-1;
+  const lbl=r=>(r+1)+'. Hafta';
+  return `<div class="grid g3">${L.fixtures.map((round,w)=>{const res=L.results[w];
+    return `<div class="card" style="${w===nextR?'border-color:var(--accent)':''}"><h3>${lbl(w)} ${w===nextR?'<span class="good">· sıradaki</span>':''}</h3>
     ${round.map(([h,a])=>{const r=res&&res.find(x=>x.h===h&&x.a===a);const me=h===u.id||a===u.id;
       return `<div class="fixture ${me?'me':''}"><span class="h">${esc(T(h).short)}</span><span class="r">${r?r.hg+'-'+r.ag:'–'}</span><span>${esc(T(a).short)}</span></div>${r&&me?scorerRow(r):''}`;}).join('')}
-    ${S.teams.length%2&&!round.some(m=>m.includes(u.id))?'<div class="muted" style="font-size:12px">Bu hafta bay geçiyorsun</div>':''}</div>`;}).join('')}</div>`;
+    ${lgTeams(u.lg).length%2&&!round.some(m=>m.includes(u.id))?'<div class="muted" style="font-size:12px">Bu hafta bay geçiyorsun</div>':''}</div>`;}).join('')}</div>`;
+}
+function tieHtml(x,ko,uid){
+  if(!x)return '';const A=T(x.a),B=T(x.b);
+  const legs=[x.r0?`${x.r0.hg}-${x.r0.ag}`:'–',x.r1?`${x.r1.hg}-${x.r1.ag}`:'–'];
+  const agg=x.r1?[x.r0.ag+x.r1.hg,x.r0.hg+x.r1.ag]:null,pen=x.r1&&x.r1.pen;
+  const nm=t=>`<span class="${x.w===t.id?'w':''} ${t.id===uid?'me':''}">${esc(t.name)}</span>`;
+  return `<div class="tie"><div class="row between" style="flex-wrap:nowrap">${nm(B)}<span class="muted">${legs[0]}</span></div><div class="row between" style="flex-wrap:nowrap">${nm(A)}<span class="muted">${legs[1]}</span></div>${agg?`<div class="muted" style="font-size:11px;margin-top:3px">Toplam ${A.short} ${agg[0]}-${agg[1]} ${B.short}${pen?`, pen. ${pen[0]}-${pen[1]}`:''}</div>`:`<div class="muted" style="font-size:11px;margin-top:3px">İlk maç ${esc(B.short)} evinde, rövanş ${esc(A.short)} evinde</div>`}</div>`;
+}
+function vEurope(){
+  if(!S.cups)return '<div class="card"><p class="muted">Bu oyunda Avrupa kupaları yok. Kupalar için yeni oyunda gerçek liglerden bir takım seç.</p></div>';
+  const u=userTeam(),ck=S.cups[UI.cupView]?UI.cupView:(cupOf(u.id)||'ucl'),C=S.cups[ck],cf=CUPS[ck];
+  const seg=`<div class="seg" style="margin-bottom:12px">${Object.keys(S.cups).map(k=>`<button class="small ${k===ck?'on':''}" data-act="cupView" data-v="${k}">${CUPS[k].n}${cupOf(u.id)===k?' ★':''}</button>`).join('')}</div>`;
+  const groups=C.groups.map((g,gi)=>{const tb=sortSt(C.gst,g);return `<div class="card"><h3>Grup ${'ABCD'[gi]}</h3><div class="tbl-wrap"><table><tr><th>#</th><th>Kulüp</th><th class="num">O</th><th class="num">G</th><th class="num">B</th><th class="num">M</th><th class="num">Av</th><th class="num">P</th></tr>
+    ${tb.map((id,i)=>{const t=T(id),st=C.gst[id];return `<tr class="${id===u.id?'me':''}"><td style="${i<2?'box-shadow:inset 3px 0 0 var(--accent)':''}">${i+1}</td><td><div class="row" style="gap:6px;flex-wrap:nowrap">${crest(t,18)}${esc(t.name)} <span class="muted" style="font-size:10px">${esc(lgName(t.lg).replace(/ 20\d\d-\d\d$/,'').replace('Trendyol ',''))}</span></div></td><td class="num">${st.p}</td><td class="num">${st.w}</td><td class="num">${st.d}</td><td class="num">${st.l}</td><td class="num">${st.gf-st.ga}</td><td class="num"><b>${st.pts}</b></td></tr>`;}).join('')}</table></div></div>`;}).join('');
+  const fin=C.fin?`<div class="tie"><div class="row between" style="flex-wrap:nowrap"><span class="${C.fin.w===C.fin.a?'w':''}">${esc(T(C.fin.a).name)}</span><span>${C.fin.r?C.fin.r.hg:'–'}</span></div><div class="row between" style="flex-wrap:nowrap"><span class="${C.fin.w===C.fin.b?'w':''}">${esc(T(C.fin.b).name)}</span><span>${C.fin.r?C.fin.r.ag:'–'}</span></div>${C.fin.r&&C.fin.r.pen?`<div class="muted" style="font-size:11px">pen. ${C.fin.r.pen[0]}-${C.fin.r.pen[1]}</div>`:''}</div>`:'<p class="muted">Yarı finaller bitince belli olacak.</p>';
+  const nextC=S.cal.slice(S.slot).find(x=>x.t==='C');
+  return `${seg}<div class="card" style="border-color:${cf.c}"><div class="row between"><h3 style="margin:0">${cf.n}</h3><span class="muted" style="font-size:13px">${C.winner!=null?`🏆 Şampiyon: <b>${esc(T(C.winner).name)}</b>`:nextC?'Sıradaki tur: '+(nextC.k==='g'?`Grup ${nextC.md+1}. maç`:nextC.k==='f'?'Final':STAGE[nextC.k]+(nextC.leg?' rövanş':' ilk maç')):''}</span></div>
+    <p class="muted" style="font-size:12px;margin:6px 0 0">Ödüller: katılım ${money(cf.prize.part)}, galibiyet ${money(cf.prize.w)}, beraberlik ${money(cf.prize.d)}, çeyrek final ${money(cf.prize.qf)}, yarı final ${money(cf.prize.sf)}, final ${money(cf.prize.f)}, şampiyonluk +${money(cf.prize.win)}. Gruplardan ilk iki çıkar; çeyrek ve yarı final çift maç (eşitlikte penaltılar), final tarafsız sahada tek maç.</p></div>
+   <div class="card"><h3>Eleme Turları</h3><div class="ko"><div><div class="muted" style="margin-bottom:6px">Çeyrek final</div>${C.qf?C.qf.map(x=>tieHtml(x,C,u.id)).join(''):'<p class="muted">Gruplar bitince belli olacak.</p>'}</div>
+    <div><div class="muted" style="margin-bottom:6px">Yarı final</div>${C.sf?C.sf.map(x=>tieHtml(x,C,u.id)).join(''):'<p class="muted">Çeyrek finaller bitince belli olacak.</p>'}</div>
+    <div><div class="muted" style="margin-bottom:6px">Final</div>${fin}</div></div></div>
+   <div class="grid g2">${groups}</div>
+   ${S.cupHist&&S.cupHist.length?`<div class="card"><h3>Geçmiş Şampiyonlar</h3><div class="tbl-wrap"><table><tr><th>Sezon</th>${Object.keys(CUPS).map(k=>`<th>${CUPS[k].n}</th>`).join('')}</tr>${S.cupHist.map(h=>`<tr><td>${h.season}</td>${h.w.map(w=>`<td>${esc(w)}</td>`).join('')}</tr>`).join('')}</table></div></div>`:''}`;
 }
 function vTransfer(){
   const u=userTeam(),m=UI.mkt,max=parseFloat(m.max);
-  let list=S.players.filter(p=>p.teamId!==u.id&&(!m.pos||canPlay(p,m.pos))&&(!m.free||p.teamId==null));
+  const q=String(m.q||'').trim().toLocaleLowerCase('tr'),lgOf=p=>p.teamId!=null?T(p.teamId).lg:null;
+  let list=S.players.filter(p=>p.teamId!==u.id&&(!m.pos||canPlay(p,m.pos))&&(!m.lg||(m.lg==='free'?p.teamId==null:lgOf(p)===m.lg))&&(!q||p.name.toLocaleLowerCase('tr').includes(q)||(p.teamId!=null&&T(p.teamId).name.toLocaleLowerCase('tr').includes(q))));
   if(!isNaN(max))list=list.filter(p=>askingPrice(p)+signingFee(p)<=max);
-  list=list.sort((a,b)=>b.ovr-a.ovr).slice(0,60);
+  if(!m.all)list=list.filter(p=>askingPrice(p)+signingFee(p)<=u.budget); // varsayılan: sadece bütçenin yettiği oyuncular
+  const total=list.length;
+  list=list.sort((a,b)=>b.ovr-a.ovr).slice(0,80);
   const size=teamPlayers(u.id).length;
-  return `<div class="card"><div class="row between"><h3 style="margin:0">Transfer Piyasası</h3><span class="muted">Bütçe: <b>${money(u.budget)}</b> · Kadro ${size}/30</span></div>
+  return `<div class="card"><div class="row between"><h3 style="margin:0">Transfer Piyasası</h3><span class="muted">Bütçe: <b>${money(u.budget)}</b> · Kadro ${size}/${MAX_SQUAD}</span></div>
    <div class="row" style="margin:10px 0">
     <select data-mkt="pos"><option value="">Tüm mevkiler</option>${Object.keys(POS_NAME).map(k=>`<option value="${k}" ${m.pos===k?'selected':''}>${POS_NAME[k]}</option>`).join('')}</select>
     <input data-mkt="max" type="number" min="0" step="0.5" placeholder="Maks. bedel (M€)" value="${esc(m.max)}" style="width:170px">
-    <label class="row" style="gap:6px"><input type="checkbox" data-mkt="free" ${m.free?'checked':''}> Sadece serbest oyuncular</label>
+    ${Object.keys(S.lgs).length>1?`<select data-mkt="lg"><option value="">Tüm ligler</option>${Object.keys(S.lgs).map(k=>`<option value="${k}" ${m.lg===k?'selected':''}>${esc(S.lgs[k].name)}</option>`).join('')}<option value="free" ${m.lg==='free'?'selected':''}>Serbest oyuncular</option></select>`:`<select data-mkt="lg"><option value="">Tüm oyuncular</option><option value="free" ${m.lg==='free'?'selected':''}>Serbest oyuncular</option></select>`}
+    <input data-mkt="q" type="search" placeholder="Oyuncu ya da kulüp ara…" value="${esc(m.q||'')}" style="width:190px">
+    <label class="row" style="gap:6px"><input type="checkbox" data-mkt="all" ${m.all?'checked':''}> Bütçemi aşanları da göster</label>
    </div>
-   <div class="tbl-wrap"><table><tr><th>Mevki</th><th>Oyuncu</th><th class="num">Yaş</th><th class="num">Güç</th><th class="num">Pot.</th><th>Kulübü</th><th class="num">Bedel</th><th class="num">Maaş/hf</th><th></th></tr>
+   <div class="tbl-wrap"><table><tr><th>Mevki</th><th>Oyuncu</th><th class="num">Yaş</th><th class="num">Güç</th><th class="num">Pot.</th><th>Kulübü</th><th>Lig</th><th class="num">Bedel</th><th class="num">Maaş/hf</th><th></th></tr>
    ${list.map(p=>{const cost=askingPrice(p)+signingFee(p),t=p.teamId!=null?T(p.teamId):null;
-     return `<tr><td style="white-space:nowrap">${posTags(p)}</td><td>${esc(p.name)}${isOut(p)?` <span class="bad" style="font-size:11px">${outTag(p)}</span>`:''}</td><td class="num">${p.age}</td><td class="num"><b>${p.ovr}</b></td><td class="num muted">${p.pot}</td><td>${t?`<div class="row" style="gap:6px;flex-wrap:nowrap">${crest(t,18)}${esc(t.short)}</div>`:'<span class="muted">Serbest</span>'}</td><td class="num">${money(cost)}${p.teamId==null?' <span class="muted" style="font-size:11px">(imza)</span>':''}</td><td class="num">${money(wageOf(p.value)/1000)}</td><td><button class="small" data-act="buy" data-id="${p.id}" ${cost>u.budget||size>=30?'disabled':''}>Al</button></td></tr>`;}).join('')}
+     return `<tr><td style="white-space:nowrap">${posTags(p)}</td><td>${esc(p.name)}${isOut(p)?` <span class="bad" style="font-size:11px">${outTag(p)}</span>`:''}</td><td class="num">${p.age}</td><td class="num"><b>${p.ovr}</b></td><td class="num muted">${p.pot}</td><td>${t?`<div class="row" style="gap:6px;flex-wrap:nowrap">${crest(t,18)}${esc(t.short)}</div>`:'<span class="muted">Serbest</span>'}</td><td class="muted" style="font-size:12px;white-space:nowrap">${t?esc(lgName(t.lg).replace(/ 20dd-dd$/,'').replace('Trendyol ','')):'-'}</td><td class="num">${money(cost)}${p.teamId==null?' <span class="muted" style="font-size:11px">(imza)</span>':''}</td><td class="num">${money(wageOf(p.value)/1000)}</td><td>${cost>u.budget?'<span class="muted" style="font-size:11px;white-space:nowrap">Bütçe yetmez</span>':size>=MAX_SQUAD?'<span class="muted" style="font-size:11px">Kadro dolu</span>':`<button class="small primary" data-act="buy" data-id="${p.id}">Al</button>`}</td></tr>`;}).join('')}
    </table></div>
-   <p class="muted" style="font-size:12px">Oyuncu satmak için Kadro sekmesini kullan. Maaşlar her hafta bütçeden düşer.</p></div>`;
+   ${!list.length?`<p class="warn">Filtrelere uyan${m.all?'':' ve bütçenin (${money(u.budget)}) yettiği'} oyuncu yok. Filtreleri gevşet${m.all?'':' ya da oyuncu satarak bütçe yarat'}.</p>`:''}
+   <p class="muted" style="font-size:12px">${total>80?`${total} oyuncudan en güçlü 80'i gösteriliyor; filtreyle daralt. `:''}Bütün liglerden ve serbest oyunculardan transfer yapabilirsin. Oyuncu satmak için Kadro sekmesini kullan. Maaşlar her hafta bütçeden düşer.</p></div>`;
 }
 function vClub(){
   const u=userTeam(),sp=supportParts(),att=attendance(u),f=S.fin,rp=refPrice(u);
-  const income=f.tv+f.gate+f.prize+f.sales,expense=f.wages+f.buys+f.invest+f.coach;
+  const income=f.tv+f.gate+f.prize+(f.cup||0)+f.sales,expense=f.wages+f.buys+f.invest+f.coach;
   return `<div class="grid g2">
    <div class="card"><h3>Kongre & Üye Desteği</h3>
     <div class="big ${sp.total<minSupport()?'bad':sp.total<minSupport()+15?'warn':'good'}">${pct(sp.total)}</div>${bar(sp.total)}
@@ -1334,7 +1619,7 @@ function vClub(){
    <div class="card"><h3>Sezon Finans Raporu</h3>
     <table><tr><th>Gelir</th><th class="num"></th></tr>
      <tr><td>Yayın & sponsor</td><td class="num">${money(f.tv)}</td></tr><tr><td>Bilet</td><td class="num">${money(f.gate)}</td></tr>
-     <tr><td>Oyuncu satışı</td><td class="num">${money(f.sales)}</td></tr><tr><td>Ödül</td><td class="num">${money(f.prize)}</td></tr>
+     <tr><td>Oyuncu satışı</td><td class="num">${money(f.sales)}</td></tr><tr><td>Lig ödülü</td><td class="num">${money(f.prize)}</td></tr>${S.cups||f.cup?`<tr><td>Avrupa kupası primleri</td><td class="num">${money(f.cup||0)}</td></tr>`:''}
      <tr><th>Gider</th><th></th></tr>
      <tr><td>Maaşlar</td><td class="num">${money(f.wages)}</td></tr><tr><td>Transfer</td><td class="num">${money(f.buys)}</td></tr>
      <tr><td>Yatırım (stadyum/tesis)</td><td class="num">${money(f.invest)}</td></tr><tr><td>Teknik direktör ücret/tazminat</td><td class="num">${money(f.coach)}</td></tr>
@@ -1348,11 +1633,11 @@ function renderModal(){
   let body='';
   if(m.type==='report'){
     const rep=S.lastReport,u=userTeam();
-    if(!rep.my||rep.my.bye)body=`<h2>${rep.week}. Hafta</h2><p>Bu hafta maçın yoktu (bay haftası). Oyuncular dinlendi.</p>`;
+    if(!rep.my||rep.my.bye)body=`<h2>${esc(rep.label)}</h2><p>${rep.label==='Milli ara'?'Ligde bu hafta maç yok (milli ara). Diğer liglerde maçlar oynandı.':'Bu hafta maçın yoktu (bay haftası).'} Oyuncular dinlendi.</p>`;
     else{const r=rep.my.r,h=T(r.h),a=T(r.a),win=(rep.my.home?r.hg-r.ag:r.ag-r.hg);
-      body=`<h2>${rep.week}. Hafta · <span class="${win>0?'good':win<0?'bad':''}">${win>0?'Galibiyet!':win<0?'Mağlubiyet':'Beraberlik'}</span></h2>
+      body=`<div style="margin-bottom:4px">${compChip(rep.my.m)}</div><h2>${esc(rep.label.split(' · ').slice(rep.my.m.c==='L'?0:1).join(' · '))} · <span class="${win>0?'good':win<0?'bad':''}">${win>0?'Galibiyet!':win<0?'Mağlubiyet':'Beraberlik'}</span></h2>
       <div class="score"><div>${crest(h,46)}<div><b>${esc(h.name)}</b></div></div><div class="sc">${r.hg} - ${r.ag}</div><div>${crest(a,46)}<div><b>${esc(a.name)}</b></div></div></div>
-      <div class="ev"><div>${scorerText(r.ev,'h')||'<span class="muted">—</span>'}${cardText(r,'h')}${injText(r,'h')}</div><div>${scorerText(r.ev,'a')||'<span class="muted">—</span>'}${cardText(r,'a')}${injText(r,'a')}</div></div><p class="muted" style="font-size:12px;margin:4px 0 0">(P) penaltı · (F) frikik golü</p>
+      <div class="ev"><div>${scorerText(r.ev,'h')||'<span class="muted">—</span>'}${cardText(r,'h')}${injText(r,'h')}</div><div>${scorerText(r.ev,'a')||'<span class="muted">—</span>'}${cardText(r,'a')}${injText(r,'a')}</div></div><p class="muted" style="font-size:12px;margin:4px 0 0">(P) penaltı · (F) frikik golü</p>${r.note?`<p style="margin:8px 0 0"><b>${esc(r.note)}</b></p>`:''}
       <table style="margin-top:14px"><tr><th class="num">${esc(h.short)}</th><th style="text-align:center"></th><th>${esc(a.short)}</th></tr>
        ${r.live?`<tr><td class="num">%${r.live.poss}</td><td style="text-align:center" class="muted">Topa sahip olma</td><td>%${100-r.live.poss}</td></tr>
        <tr><td class="num">${r.live.shots[0]} (${r.live.on[0]})</td><td style="text-align:center" class="muted">Şut (isabetli)</td><td>${r.live.shots[1]} (${r.live.on[1]})</td></tr>
@@ -1365,20 +1650,21 @@ function renderModal(){
       ${r.motm?`<p>⭐ Maçın oyuncusu: <b>${esc(r.motm.name)}</b> (${esc(r.motm.team)}) · ${rBadge(r.motm.r)}</p>`:''}
       ${r.rt?`<h3 style="margin-top:12px">Oyuncu Puanları</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 14px;font-size:13px">${r.rt.map(x=>`<div class="row between" style="flex-wrap:nowrap"><span>${posTag(x.pos)} ${esc(x.n)}</span>${rBadge(x.r)}</div>`).join('')}</div>`:''}
       ${r.chg&&r.chg.length?`<h3 style="margin-top:12px">Güç Değişimleri</h3>${r.chg.map(c=>`<div>${c.to>c.from?'📈':'📉'} ${esc(c.name)}: ${c.from} → <b class="${c.to>c.from?'good':'bad'}">${c.to}</b></div>`).join('')}`:''}`;}
-    const others=(S.results[rep.week-1]||[]).filter(r=>r.h!==u.id&&r.a!==u.id);
-    body+=`<h3 style="margin-top:14px">Diğer Maçlar</h3>${others.map(r=>`<div class="fixture"><span class="h">${esc(T(r.h).name)}</span><span class="r">${r.hg}-${r.ag}</span><span>${esc(T(r.a).name)}</span></div>`).join('')}
-      ${rep.my?`<p class="muted" style="margin-top:12px">Haftalık: gelir ${money(rep.my.fin.tv+rep.my.fin.gate)} · maaş gideri ${money(rep.my.fin.wages)} · Sıralama: ${posOf(u.id)}.</p>`:''}`;
+    const others=rep.others||[];
+    body+=`${others.length?`<h3 style="margin-top:14px">Diğer Maçlar${rep.isL?'':' · '+esc(CUPS[rep.my.m.c].n)}</h3>`:''}${others.map(r=>`<div class="fixture"><span class="h">${esc(T(r.h).name)}</span><span class="r">${r.hg}-${r.ag}${r.pen?` <span class="muted" style="font-size:11px">(p ${r.pen[0]}-${r.pen[1]})</span>`:''}</span><span>${esc(T(r.a).name)}</span></div>`).join('')}
+      ${rep.my?(rep.isL?`<p class="muted" style="margin-top:12px">Haftalık: gelir ${money(rep.my.fin.tv+rep.my.fin.gate)} · maaş gideri ${money(rep.my.fin.wages)} · Lig sıralaması: ${posOf(u.id)}.</p>`:`<p class="muted" style="margin-top:12px">Avrupa gecesi: bilet geliri ${money(rep.my.fin.gate)} · maç primi kasaya eklendi.</p>`):''}`;
   }else if(m.type==='season'){
     const ls=S.lastSeason;
     body=`<h2>${ls.season}. Sezon Sona Erdi</h2>
      <div class="row" style="gap:12px;margin-bottom:10px">${crest(ls.champ,46)}<div><div class="muted">Şampiyon</div><b style="font-size:18px">${esc(ls.champ.name)}</b></div></div>
-     <p>Takımın <b>${ls.upos}.</b> oldu (yönetim beklentisi: ${ls.exp}.). Ödül: <b>${money(ls.prize)}</b>.</p>
+     <p>Takımın <b>${ls.upos}.</b> oldu (yönetim beklentisi: ${ls.exp}.). Ödül: <b>${money(ls.prize)}</b>.${ls.cupTxt?` Avrupa: <b>${esc(ls.cupTxt)}</b>.`:''}</p>
+     ${ls.champs&&ls.champs.length>1?`<div class="muted" style="font-size:13px">${ls.champs.map(c=>`🏆 ${esc(c.lg)}: <b>${esc(c.name)}</b>`).join('<br>')}${(ls.cupW||[]).map(c=>`<br>🌍 ${esc(c.n)}: <b>${esc(c.w)}</b>`).join('')}</div>`:''}
      <h3>Olağan Genel Kurul</h3>
      <p>Üye desteği: <b class="${ls.reelected?'good':'bad'}">${pct(ls.support)}</b> (taraftar ${pct(ls.parts.fan)}, lig ${pct(ls.parts.pos)}, mali ${pct(ls.parts.fin)})</p>
      ${ls.reelected?`<p class="good"><b>Güvenoyu aldın! Başkanlığın devam ediyor.</b></p>
        ${ls.retired.length?`<p class="muted">Futbolu bırakanlar: ${ls.retired.map(esc).join(', ')}</p>`:''}
        ${ls.youth.length?`<p>Altyapıdan A takıma çıkanlar: ${ls.youth.map(p=>`${esc(p.name)} (${p.pos}, ${p.ovr}/${p.pot})`).join(', ')}</p>`:''}
-       <p class="muted">Oyuncular bir yaş büyüdü; gençler gelişti, yaşlılar düştü. Yeni sezonda beklenti: <b>${userTeam().expPos}.</b> sıra.</p>`
+       <p class="muted">Oyuncular bir yaş büyüdü; gençler gelişti, yaşlılar düştü. Yeni sezonda beklenti: <b>${userTeam().expPos}.</b> sıra.${cupOf(userTeam().id)?` Yeni sezonda <b>${CUPS[cupOf(userTeam().id)].n}</b>'nde oynayacağız!`:''}</p>`
       :`<p class="bad"><b>Genel kurul seni düşürdü. Başkanlığın sona erdi.</b></p>`}`;
   }else if(m.type==='reset'){
     return `<div class="modal-bg"><div class="modal"><h2>Yeni oyun?</h2><p>Mevcut kayıt silinecek ve bu geri alınamaz.</p><div class="row"><button class="danger" data-act="newGame">Evet, sil ve baştan başla</button><button data-act="closeModal">Vazgeç</button></div></div></div>`;
@@ -1392,7 +1678,7 @@ function renderGameOver(){
    <div class="row" style="margin-top:12px"><button class="primary" data-act="newGame">Yeni Oyun</button></div></div></div>`;
 }
 function leagueTabs(){
-  return `<div class="seg" style="margin:10px 0 14px">${leagueList().map(l=>`<button class="${S.league===l.key?'on':''}" data-act="league" data-v="${l.key}">${esc(l.name)}</button>`).join('')}</div>`;
+  return `<div class="seg" style="margin:10px 0 14px">${leagueList().map(l=>`<button class="${UI.league===l.key?'on':''}" data-act="league" data-v="${l.key}">${esc(l.name)}</button>`).join('')}</div>`;
 }
 function diffPicker(){
   const k=UI.diff||'normal';
@@ -1402,13 +1688,13 @@ function diffPicker(){
 function renderStart(){
   if(UI.start==='guide')return renderGuidePage();
   if(UI.start==='pick'){
-    const ts=S.teams.slice().sort((a,b)=>b.mean-a.mean);
+    const ts=lgTeams(UI.league).sort((a,b)=>b.mean-a.mean),cupNote=S.world==='real'?'<p class="muted" style="font-size:12px;margin:-4px 0 10px">Bütün ligler aynı anda oynanır: hangi takımı seçersen seç diğer liglerden transfer yapabilir, sezon sonu sıralamana göre Şampiyonlar Ligi, Avrupa Ligi ya da Konferans Ligi\'nde oynayabilirsin. İlk sezon kupaya katılım takım gücüne göre belirlenir.</p>':'';
     return `<div class="wrap"><div class="row between"><h2>Takımını Seç</h2><button data-act="startMenu" data-v="menu">← Geri</button></div>${leagueTabs()}
-     ${diffPicker()}${DATA[S.league]&&DATA[S.league].not?`<p class="muted" style="font-size:12px;margin-top:-6px">${esc(DATA[S.league].not)}</p>`:''}
+     ${cupNote}${diffPicker()}${DATA[UI.league]&&DATA[UI.league].not?`<p class="muted" style="font-size:12px;margin-top:-6px">${esc(DATA[UI.league].not)}</p>`:''}
      <div class="grid g3">${ts.map(t=>`<div class="card teamcard" data-act="pickTeam" data-id="${t.id}">${crest(t,48)}<div style="min-width:0"><b>${esc(t.name)}</b><div class="muted" style="font-size:12px">${esc(t.city)} · ${esc(t.stadium)}</div>${stars(t.rep)}<div class="muted" style="font-size:12px">Kadro ${money(squadValue(t.id))} · Bütçe ${money(t.budget*diffOf().budget)} · Beklenti ${t.expPos}.</div></div></div>`).join('')}</div></div>`;
   }
   if(UI.start==='create'){
-    const f=UI.form,ts=S.teams.slice().sort((a,b)=>a.mean-b.mean),val=k=>esc(f[k]??'');
+    const f=UI.form,ts=lgTeams(UI.league).sort((a,b)=>a.mean-b.mean),val=k=>esc(f[k]??''),canAdd=ts.length<20;
     return `<div class="wrap"><div class="row between"><h2>Kendi Kulübünü Kur</h2><button data-act="startMenu" data-v="menu">← Geri</button></div>
      <div class="muted" style="font-size:13px">Hangi ligde oynayacaksın?</div>${leagueTabs()}${diffPicker()}
      <div class="grid g2"><div class="card"><div class="grid" style="gap:10px">
@@ -1418,16 +1704,16 @@ function renderStart(){
       <div class="row"><label class="f" style="flex:1">Şehir<input data-form="city" maxlength="20" placeholder="Şehir" value="${val('city')}"></label><label class="f" style="flex:1">Stadyum<input data-form="stadium" maxlength="28" placeholder="Stadyum adı" value="${val('stadium')}"></label></div>
       <div class="row"><label class="f" style="flex:1">Başlangıç dizilişi<select data-form="form">${Object.keys(FORMATIONS).map(x=>`<option ${(f.form||'4-3-3')===x?'selected':''}>${x}</option>`).join('')}</select></label>
        <label class="f" style="flex:1">Kadro gücü<select data-form="diff">${[['kolay','Kolay: güçlü kadro, bol bütçe'],['normal','Normal: orta kadro'],['zor','Zor: zayıf kadro, az bütçe']].map(([k,l])=>`<option value="${k}" ${(f.diff||'normal')===k?'selected':''}>${l}</option>`).join('')}</select></label></div>
-      <label class="f">Lige giriş<select data-form="mode"><option value="add">${S.teams.length+1}. takım olarak lige katıl${S.teams.length%2===0?' (her hafta bir takım bay geçer)':''}</option>${ts.map(t=>`<option value="${t.id}" ${String(f.mode)===String(t.id)?'selected':''}>${esc(t.name)} yerine ligde yer al</option>`).join('')}</select></label>
+      <label class="f">Lige giriş<select data-form="mode">${canAdd?`<option value="add">${ts.length+1}. takım olarak lige katıl${ts.length%2===0?' (her hafta bir takım bay geçer)':''}</option>`:'<option value="">Lig dolu (20 takım): yerini alacağın kulübü seç</option>'}${ts.map(t=>`<option value="${t.id}" ${String(f.mode)===String(t.id)?'selected':''}>${esc(t.name)} yerine ligde yer al</option>`).join('')}</select></label>
       <button class="primary" data-act="create">Kulübü Kur ve Başla</button></div></div>
       <div class="card" style="display:grid;place-items:center;text-align:center"><div id="preview"></div></div></div></div>`;
   }
   const sv=UI.saved,su=sv?sv.teams.find(t=>t.id===sv.userTeamId):null;
   return `<div class="wrap"><div class="hero"><img class="logo" src="${LOGO_BIG}" alt="Başkan logosu" width="230" height="230"><h1>BAŞKAN <span style="color:var(--gold)">FUTBOL</span></h1><p class="muted">Kulübünü yönet, taktiğini kur, maçları canlı izle, genel kuruldan güvenoyu al.</p></div>
    <div class="grid g2" style="max-width:820px;margin:0 auto">
-    ${su?`<div class="card teamcard" data-act="continue">${crest(su,48)}<div><b>Devam Et</b><div class="muted">${esc(su.name)} · ${esc(sv.leagueName)} · Sezon ${sv.season}, Hafta ${sv.week+1}</div></div></div>`:''}
+    ${su?`<div class="card teamcard" data-act="continue">${crest(su,48)}<div><b>Devam Et</b><div class="muted">${esc(su.name)} · ${esc(sv.lgs&&sv.lgs[su.lg]?sv.lgs[su.lg].name:sv.leagueName)} · Sezon ${sv.season}</div></div></div>`:''}
     <div class="card teamcard" data-act="startMenu" data-v="guide"><div class="big">📖</div><div><b>Nasıl Oynanır?</b><div class="muted">2 dakikada oyunun kuralları</div></div></div>
-    <div class="card teamcard" data-act="startMenu" data-v="pick"><div class="big">🏟</div><div><b>Gerçek Takımla Başla</b><div class="muted">Süper Lig ya da Avrupa devlerinden birinin başkanı ol</div></div></div>
+    <div class="card teamcard" data-act="startMenu" data-v="pick"><div class="big">🏟</div><div><b>Gerçek Takımla Başla</b><div class="muted">Süper Lig, Premier League, LaLiga ya da Avrupa devlerinden birinin başkanı ol</div></div></div>
     <div class="card teamcard" data-act="startMenu" data-v="create"><div class="big">✏️</div><div><b>Kendi Takımını Kur</b><div class="muted">Adı, renkleri, stadyumu sen seç ve lige katıl</div></div></div>
    </div>
    ${sv?'<p class="muted" style="text-align:center;font-size:12px">Yeni oyun başlatırsan mevcut kaydın üzerine yazılır.</p>':''}
@@ -1437,14 +1723,14 @@ function updatePreview(){
   const el=document.getElementById('preview');if(!el)return;
   const f=UI.form;
   const t={short:(f.short||'???').toLocaleUpperCase('tr'),c1:f.c1||'#7b1fa2',c2:f.c2||'#ffd54f'};
-  el.innerHTML=`${crest(t,110)}<div style="margin-top:12px;font-size:20px;font-weight:800">${esc(f.name||'Kulübün')}</div><div class="muted">${esc(f.city||'Şehir')} · ${esc(f.stadium||'Stadyum')}</div><div class="muted" style="font-size:12px;margin-top:6px">${esc(S.leagueName)}</div>`;
+  el.innerHTML=`${crest(t,110)}<div style="margin-top:12px;font-size:20px;font-weight:800">${esc(f.name||'Kulübün')}</div><div class="muted">${esc(f.city||'Şehir')} · ${esc(f.stadium||'Stadyum')}</div><div class="muted" style="font-size:12px;margin-top:6px">${esc(lgName(UI.league))}</div>`;
 }
 
 /* ======================= BAŞLAT ======================= */
 UI.saved=load();
 UI.league=leagueList()[0].key;
 render();
-window.Game={get S(){return S;},bookPlayer,startLive,closeLive,endSeason,DIFFS,ensureLineup,get UI(){return UI;},render:()=>render(),canPlay,get LM(){return LM;},simMatch,teamStrength,playWeek,finishWeek,standings,newLeague,startGame,autoLineup,T,P,teamPlayers,liveStep,skipLive,finishLive,leagueList,DATA};
+window.Game={get S(){return S;},bookPlayer,startLive,closeLive,endSeason,DIFFS,ensureLineup,get UI(){return UI;},render:()=>render(),canPlay,get LM(){return LM;},simMatch,teamStrength,playWeek,finishWeek,standings,newWorld,slotMatches,curSlot,setupSeason,startGame,autoLineup,T,P,teamPlayers,liveStep,skipLive,finishLive,leagueList,DATA};
 </script>
 </body>
 </html>
