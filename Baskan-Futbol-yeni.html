@@ -560,7 +560,7 @@ function buildCalendar(N,cups){
 // Az haftalı ligler (ör. 18 takımlı Süper Lig) maçlarını sezona yayar; aradaki boş haftalar milli ara gibidir
 function spreadRounds(R,N){const a=new Array(N).fill(-1);for(let r=0;r<R;r++)a[R>1?Math.round(r*(N-1)/(R-1)):0]=r;return a;}
 function setupSeason(rank){
-  S.watch={};S.myLog={};
+  S.watch={};S.myLog={};S.offers=[];
   for(const k in S.lgs){const L=S.lgs[k];L.fixtures=L.pool?[]:makeFixtures(lgTeams(k).map(t=>t.id));L.results=[];}
   S.N=Math.max(...Object.values(S.lgs).map(L=>L.fixtures.length));
   for(const k in S.lgs)S.lgs[k].rAt=spreadRounds(S.lgs[k].fixtures.length,S.N);
@@ -990,6 +990,9 @@ function finishWeek(liveR,silent,quiet){
   cupAdvance(sl);
   const label=my&&my.m?(my.m.c==='L'?stageLabel(my.m):`${CUPS[my.m.c].n} · ${stageLabel(my.m)}`):isL?(myRound(sl.n)>=0?`${myRound(sl.n)+1}. Hafta`:'Milli ara'):'Avrupa gecesi';
   S.slot++;
+  if(S.slot===Math.floor(S.cal.length/2)){aiWindow('kis');makeOffers(rint(1,2));}   // devre arası transfer dönemi
+  else if(isL&&Math.random()<0.05)makeOffers(1);                                       // sezon içinde ara sıra teklif
+  if(S.offers&&S.offers.length)S.offers=S.offers.filter(o=>o.exp>S.slot&&P(o.pid)&&P(o.pid).teamId===S.userTeamId);
   S.support=supportParts().total;
   if(silent)return;
   if(my&&my.r){const r=my.r,u=userTeam(),o=T(my.home?r.a:r.h),gf=my.home?r.hg:r.ag,ga=my.home?r.ag:r.hg;
@@ -1050,6 +1053,7 @@ function endSeason(){
   const med=medianMean();
   for(let i=0;i<12;i++)S.players.push(newPlayer(pick(['KL','DEF','DEF','OS','OS','FV']),med-7,null));
   S.coachPool=S.coachPool.slice(0,6);while(S.coachPool.length<8)S.coachPool.push(newCoach(rint(clamp(Math.round(med)-15,45,80),clamp(Math.round(med)+8,55,92))));
+  aiWindow('yaz'); // yaz transfer dönemi
   S.teams.forEach(t=>{t.st={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0,form:[]};t.fanSat=clamp(t.fanSat,30,90);ensureLineup(t);});
   S.teams.forEach(t=>{if(t.nextLg&&S.lgs[t.nextLg]){t.lg=t.nextLg;if(!t.quietMove)addNews(`🔀 ${t.name} bu sezondan itibaren şu ligde: ${lgShort(t.lg)}.`);}delete t.nextLg;delete t.quietMove;});
   for(const k in S.lgs)if(!lgTeams(k).length){delete S.lgs[k];addNews(`🌍 ${k==='avrupa'?'Avrupa Devleri Ligi':'Bir lig'} kaldırıldı: kulüpleri artık kendi liglerinde.`);}
@@ -1057,6 +1061,7 @@ function endSeason(){
   S.season++;S.fin=emptyFin();S.myRes=[];
   computeExpected();
   setupSeason(rank); // kupalara geçen sezonun final sıralamasıyla gidilir
+  makeOffers(rint(1,3));
   addNews(`${S.season}. sezon başladı. Yönetimin beklentisi: ${u.expPos}. sıra.`);
   UI.modal={type:'season'};save();render();
 }
@@ -1571,13 +1576,99 @@ function savePlayer(){
 }
 const askingPrice=p=>p.teamId==null?0:+(p.value*1.3).toFixed(2);
 const signingFee=p=>p.teamId==null?+(p.value*0.25).toFixed(2):0;
+/* ---- Yapay zekâ transferleri ve gelen teklifler ---- */
+function tlog(p,from,to,fee){(S.tlog=S.tlog||[]).unshift({s:S.season,n:p.name,pos:p.pos,o:p.ovr,a:p.age,f:from,t:to,fee:+fee.toFixed(2)});if(S.tlog.length>150)S.tlog.length=150;}
+function movePlayer(p,to,fee){
+  const from=p.teamId;
+  if(from!=null){const s=T(from);s.budget=+(s.budget+fee).toFixed(3);s.lineup=s.lineup.map(x=>x===p.id?null:x);}
+  if(to!=null){const b=T(to);b.budget=+(b.budget-fee).toFixed(3);}
+  p.teamId=to;p.wage=wageOf(p.value);if(to!=null||from!=null)tlog(p,from,to,fee);
+}
+// satan kulüp: kadrosu dar değilse, yıldızını kendinden küçük kulübe kolay kolay vermez
+function sellerOk(s,b,p){
+  if(s.id===S.userTeamId)return false;const sq=teamPlayers(s.id);if(sq.length<=19)return false;
+  const top=sq.map(x=>x.ovr).sort((a,c)=>c-a)[2]??0;if(p.ovr>=top&&b.rep<s.rep+4)return false;
+  return b.rep>=s.rep-4||Math.random()<0.15;
+}
+function aiWindow(kind){
+  const uid=S.userTeamId,deals=[],share=kind==='yaz'?0.6:0.3,byPos={KL:[],DEF:[],OS:[],FV:[]},need={KL:1,DEF:4,OS:4,FV:2};
+  for(const p of S.players){if(p.teamId===uid||p.retired||p.age>33)continue;byPos[p.pos].push(p);}
+  for(const k in byPos)byPos[k].sort((a,b)=>b.ovr-a.ovr);
+  const moved=new Set();
+  for(const t of shuffle(S.teams.filter(t=>t.id!==uid))){
+    if(Math.random()>share||teamPlayers(t.id).length>=30)continue;
+    let spend=t.budget*0.6;
+    for(let k=0,n=kind==='yaz'?rint(1,3):1;k<n&&spend>0.2;k++){
+      // ihtiyaç: her mevkide ilk 11'e girecek en zayıf oyuncu
+      const weak=Object.keys(need).map(pos=>[pos,teamPlayers(t.id).filter(p=>p.pos===pos).map(p=>p.ovr).sort((a,b)=>b-a)[need[pos]-1]??30]).sort((a,b)=>a[1]-b[1]);
+      const [pos,cur]=Math.random()<0.7?weak[0]:pick(weak);
+      const c=byPos[pos].filter(p=>p.teamId!==t.id&&!moved.has(p.id)&&p.ovr>=cur+2&&p.ovr<=cur+12&&askingPrice(p)+signingFee(p)<=spend&&(p.teamId==null||sellerOk(T(p.teamId),t,p)));
+      if(!c.length)continue;
+      const p=pick(c.slice(0,6)),fee=askingPrice(p)+signingFee(p),from=p.teamId;
+      movePlayer(p,t.id,fee);moved.add(p.id);spend-=fee;deals.push({p,from,to:t.id,fee});
+    }
+    // kadro şiştiyse en az işe yarayan serbest bırakılır
+    while(teamPlayers(t.id).length>28){const w=teamPlayers(t.id).filter(p=>!moved.has(p.id)).sort((a,b)=>(a.ovr-a.age*0.3)-(b.ovr-b.age*0.3))[0];if(!w)break;movePlayer(w,null,0);}
+  }
+  S.teams.forEach(t=>{if(t.id!==uid&&teamPlayers(t.id).length<20)fillSquad(t,t.mean-6,20,true);if(t.id!==uid)ensureLineup(t);t.mean=teamMeanOf(t);});
+  // serbest oyuncu havuzu şişmesin
+  const free=S.players.filter(p=>p.teamId==null).sort((a,b)=>b.ovr-a.ovr);if(free.length>250){const drop=new Set(free.slice(250).map(p=>p.id));S.players=S.players.filter(p=>!drop.has(p.id));}
+  const u=userTeam(),myLg=u.lg,big=deals.filter(d=>d.p.ovr>=80||d.fee>=25||(T(d.to).lg===myLg&&d.p.ovr>=u.mean)).sort((a,b)=>b.fee-a.fee).slice(0,5);
+  addNews(`🔁 ${kind==='yaz'?'Yaz':'Devre arası'} transfer dönemi: kulüpler ${deals.length} transfer yaptı. Tamamı Transfer sekmesinde.`);
+  big.reverse().forEach(d=>addNews(`🔁 ${d.p.name} (${d.p.ovr}) → ${T(d.to).name}${d.from!=null?`, ${T(d.from).short} kulübünden ${money(d.fee)}`:' (serbest)'}`));
+  return deals;
+}
+// diğer kulüplerden kullanıcının oyuncularına teklif
+function makeOffers(n){
+  const u=userTeam();if(!u||teamPlayers(u.id).length<=17)return;S.offers=S.offers||[];
+  for(let i=0;i<n;i++){
+    const c=teamPlayers(u.id).filter(p=>!S.offers.some(o=>o.pid===p.id)&&p.value>=0.3).map(p=>({p,w:p.value*(1+Math.max(-0.3,((formOf(p)||6.5)-6.5)*0.3))})).sort((a,b)=>b.w-a.w).slice(0,8);
+    if(!c.length)return;const p=pick(c).p,fee=+(p.value*rnd(0.9,1.45)).toFixed(2);
+    const b=S.teams.filter(t=>t.id!==u.id&&t.budget>=fee&&teamPlayers(t.id).length<30&&t.rep>=u.rep-12);if(!b.length)continue;
+    const buyer=pick(b);S.offers.push({pid:p.id,b:buyer.id,fee,exp:S.slot+6});
+    addNews(`📨 ${buyer.name}, ${p.name} için ${money(fee)} teklif etti. Transfer sekmesinden yanıt ver.`);
+  }
+}
+function offerAt(i){const o=(S.offers||[])[i];if(!o)return null;const p=P(o.pid),b=T(o.b);if(!p||!b||p.teamId!==S.userTeamId){S.offers.splice(i,1);return null;}return {o,p,b};}
+function offerAccept(i){
+  const x=offerAt(+i);if(!x)return render();const {o,p,b}=x,u=userTeam();
+  if(teamPlayers(u.id).length<=16)return toast('Kadroda en az 16 oyuncu kalmalı');
+  if(b.budget<o.fee){S.offers.splice(+i,1);save();render();return toast(`${b.name} artık bu parayı ödeyemiyor, teklif geri çekildi`);}
+  const avg=teamPlayers(u.id).reduce((a,q)=>a+q.ovr,0)/teamPlayers(u.id).length;
+  movePlayer(p,b.id,o.fee);S.fin.sales+=o.fee;ensureLineup(u);
+  if(p.ovr>=avg+6)u.fanSat=clamp(u.fanSat-4,0,100);
+  S.offers=S.offers.filter(q=>q.pid!==p.id);
+  addNews(`💰 ${p.name}, ${money(o.fee)} bedelle ${b.name} kulübüne satıldı.`);toast('Satış tamamlandı');save();render();
+}
+function offerReject(i){const x=offerAt(+i);if(x){S.offers.splice(+i,1);addNews(`✋ ${x.b.name} kulübünün ${x.p.name} teklifi reddedildi.`);}save();render();}
+function offerHaggle(i){
+  const x=offerAt(+i);if(!x)return render();const {o,p,b}=x;
+  if(o.hg)return toast(`${b.short} son teklifini yaptı`);
+  if(Math.random()<0.55&&b.budget>=o.fee*1.1){o.fee=+(Math.min(b.budget,o.fee*rnd(1.08,1.22))).toFixed(2);o.hg=1;toast(`${b.short} teklifini ${money(o.fee)}'a çıkardı`);}
+  else{S.offers.splice(+i,1);toast(`${b.short} pazarlıktan çekildi`);addNews(`✋ ${b.name}, ${p.name} pazarlığından çekildi.`);}
+  save();render();
+}
+function offersHtml(){
+  const L=(S.offers||[]).map((o,i)=>({o,i,p:P(o.pid),b:T(o.b)})).filter(x=>x.p&&x.b&&x.p.teamId===S.userTeamId);
+  if(!L.length)return '';
+  return `<div class="card" style="border-color:var(--gold)"><h3>📨 Gelen Teklifler</h3><div class="tbl-wrap"><table><tr><th>Oyuncu</th><th class="num">Güç</th><th class="num">Değer</th><th>Kulüp</th><th class="num">Teklif</th><th class="num">Süre</th><th></th></tr>
+   ${L.map(({o,i,p,b})=>`<tr><td>${posTags(p)} ${esc(p.name)}</td><td class="num">${p.ovr}</td><td class="num muted">${money(p.value)}</td><td><div class="row" style="gap:6px;flex-wrap:nowrap">${crest(b,18)}${esc(b.name)}</div></td><td class="num"><b>${money(o.fee)}</b></td><td class="num muted">${Math.max(1,o.exp-S.slot)} hf</td>
+     <td style="white-space:nowrap"><button class="small primary" data-act="offerAccept" data-i="${i}">Kabul et</button> <button class="small" data-act="offerHaggle" data-i="${i}" ${o.hg?'disabled':''}>Pazarlık</button> <button class="small" data-act="offerReject" data-i="${i}">Reddet</button></td></tr>`).join('')}
+   </table></div><p class="muted" style="font-size:12px;margin:6px 0 0">Pazarlıkta kulüp teklifini artırabilir ya da masadan kalkabilir. Yanıt vermezsen teklif süresi dolunca geri çekilir.</p></div>`;
+}
+function tlogHtml(){
+  const f=UI.tlf||'all',u=userTeam(),L=(S.tlog||[]).filter(x=>f==='all'||(f==='lg'&&[x.f,x.t].some(id=>id!=null&&T(id)&&T(id).lg===u.lg))||(f==='me'&&(x.f===u.id||x.t===u.id))).slice(0,40);
+  const nm=id=>id==null?'<span class="muted">Serbest</span>':T(id)?`<div class="row" style="gap:6px;flex-wrap:nowrap">${crest(T(id),16)}${esc(T(id).short)}</div>`:'?';
+  return `<div class="card"><div class="row between"><h3 style="margin:0">🔁 Son Transferler</h3><div class="seg">${[['all','Tümü'],['lg','Benim ligim'],['me','Benim kulübüm']].map(([k,l])=>`<button class="small ${f===k?'on':''}" data-act="tlf" data-v="${k}">${l}</button>`).join('')}</div></div>
+   ${L.length?`<div class="tbl-wrap" style="margin-top:8px"><table><tr><th>Sezon</th><th>Oyuncu</th><th class="num">Yaş</th><th class="num">Güç</th><th>Nereden</th><th>Nereye</th><th class="num">Bedel</th></tr>${L.map(x=>`<tr><td class="muted">${x.s}</td><td>${esc(x.n)} <span class="muted" style="font-size:11px">${x.pos}</span></td><td class="num">${x.a}</td><td class="num">${x.o}</td><td>${nm(x.f)}</td><td>${nm(x.t)}</td><td class="num">${x.fee?money(x.fee):'-'}</td></tr>`).join('')}</table></div>`:'<p class="muted" style="margin:8px 0 0">Henüz transfer yok. Kulüpler yaz ve devre arası transfer dönemlerinde alım yapar.</p>'}</div>`;
+}
 function buyPlayer(id){
   const p=P(id),u=userTeam(),cost=askingPrice(p)+signingFee(p);
   if(teamPlayers(u.id).length>=MAX_SQUAD)return toast(`Kadro dolu (en fazla ${MAX_SQUAD} oyuncu). Önce oyuncu sat.`);
   if(u.budget<cost)return toast('Bütçe yetersiz');
   if(p.teamId!=null){const s=T(p.teamId);if(teamPlayers(s.id).length<=18)return toast(`${s.name} kadrosu dar, oyuncuyu satmıyor`);s.budget+=cost;s.lineup=s.lineup.map(x=>x===p.id?null:x);}
   const avg=teamPlayers(u.id).reduce((s,x)=>s+x.ovr,0)/teamPlayers(u.id).length;
-  u.budget=+(u.budget-cost).toFixed(3);S.fin.buys+=cost;p.teamId=u.id;p.wage=wageOf(p.value);
+  tlog(p,p.teamId,u.id,cost);u.budget=+(u.budget-cost).toFixed(3);S.fin.buys+=cost;p.teamId=u.id;p.wage=wageOf(p.value);
   if(p.ovr>=avg+5){u.fanSat=clamp(u.fanSat+3,0,100);addNews(`Yıldız transfer! ${p.name} (${p.ovr}) ${money(cost)} karşılığında kadroda. Taraftar coştu.`);}
   else addNews(`${p.name} (${p.pos}, ${p.ovr}) ${money(cost)} karşılığında transfer edildi.`);
   toast(`${p.name} kadroya katıldı`);save();render();
@@ -1592,7 +1683,7 @@ function startSale(id){
 }
 function confirmSale(){
   const s=UI.sale;if(!s)return;const p=P(s.id),u=userTeam(),b=T(s.buyer);
-  p.teamId=b.id;b.budget-=s.offer;u.budget=+(u.budget+s.offer).toFixed(3);S.fin.sales+=s.offer;
+  tlog(p,u.id,b.id,s.offer);p.teamId=b.id;b.budget-=s.offer;u.budget=+(u.budget+s.offer).toFixed(3);S.fin.sales+=s.offer;
   u.lineup=u.lineup.map(x=>x===p.id?null:x);ensureLineup(u);
   const avg=teamPlayers(u.id).reduce((a,x)=>a+x.ovr,0)/teamPlayers(u.id).length;
   if(p.ovr>=avg+6)u.fanSat=clamp(u.fanSat-4,0,100);
@@ -1639,6 +1730,8 @@ const ACTIONS={
   tactic:d=>{userTeam().tactics[d.k]=+d.v;save();render();},
   bestXI:()=>{autoLineup(userTeam());save();render();},
   buy:d=>buyPlayer(+d.id),
+  offerAccept:d=>offerAccept(d.i),offerReject:d=>offerReject(d.i),offerHaggle:d=>offerHaggle(d.i),
+  tlf:d=>{UI.tlf=d.v;render();},
   sell:d=>startSale(+d.id),
   confirmSale:()=>confirmSale(),
   cancelSale:()=>{UI.sale=null;render();},
@@ -1721,7 +1814,7 @@ function renderHeader(){
   const tabs=[['overview','Genel'],['tactics','Taktik'],['squad','Kadro'],['calendar','Takvim'],['league','Puan Durumu'],['fixtures','Fikstür'],...(S.cups?[['europe','Avrupa']]:[]),['transfer','Transfer'],['club','Başkanlık'],['settings','⚙ Ayarlar']];
   return `<header class="top"><div class="wrap">
     <img class="brand" src="${LOGO_SM}" alt="Başkan" title="Başkan Futbol" width="36" height="36">${crest(u,38)}<div><div class="club-name">${esc(u.name)}</div><div class="muted" style="font-size:12px">${esc(lgName(u.lg))} · ${diffOf().n} · Sezon ${S.season} · ${slotLabel(cs)}</div></div>
-    <div class="chips"><span class="chip">💰 ${money(u.budget)}</span><span class="chip">📣 Taraftar ${pct(u.fanSat)}</span><span class="chip">🗳 Destek ${pct(S.support)}</span><span class="chip">🏆 ${posOf(u.id)}. sıra</span>${uc?`<span class="chip">🌍 ${CUPS[uc].s} · ${cupStage(uc,u.id)}</span>`:''}</div>
+    <div class="chips"><span class="chip">💰 ${money(u.budget)}</span><span class="chip">📣 Taraftar ${pct(u.fanSat)}</span><span class="chip">🗳 Destek ${pct(S.support)}</span><span class="chip">🏆 ${posOf(u.id)}. sıra</span>${(S.offers||[]).length?`<span class="chip" data-act="tab" data-v="transfer" style="cursor:pointer;border-color:var(--gold)">📨 ${S.offers.length} teklif</span>`:''}${uc?`<span class="chip">🌍 ${CUPS[uc].s} · ${cupStage(uc,u.id)}</span>`:''}</div>
     <div class="row" style="gap:6px"><button class="small" data-act="tour" data-v="0" title="Nasıl oynanır?">?</button>
     ${done?`<button class="primary" data-act="play" ${S.gameOver?'disabled':''}>Sezonu Bitir 🏁</button>`:(()=>{const mm=myMatchIn(cs),w=mm&&wantWatch(cs),dis=S.gameOver?'disabled':'';
       return `<button class="primary" data-act="play" ${dis}>${!mm?'Haftayı Oyna ⏩':w?'Maçı İzle ▶':'Haftayı Oyna ⏩'}</button>${mm?(w?`<button data-act="play" data-quick="quick" title="Bu maçı izlemeden sonucu göster" ${dis}>⏩</button>`:`<button data-act="play" data-quick="watch" title="Bu maçı canlı izle" ${dis}>📺</button>`):''}${!w?`<button data-act="simNext" title="Canlı izlemek istediğin bir sonraki maça kadar bütün maçları izlemeden geç" ${dis}>⏭ İzlenecek maça geç</button>`:''}`;})()}</div>
@@ -1738,7 +1831,7 @@ function vOverview(){
     if(tired.length)next+=`<p class="warn" style="font-size:13px;margin:10px 0 0">⚠ İlk 11'de yorgun oyuncular var: ${tired.slice(0,4).map(p=>`${esc(surname(p.name))} %${Math.round(p.fit)}`).join(', ')}${tired.length>4?' …':''}. Yorgun oyuncu çok daha kötü oynar. Taktik sekmesinden dinlendir ya da ilk 11'i teknik direktöre bırak.</p>`;}
   const last=(S.myRes||[]).slice(0,5);
   return `<div class="grid g2">
-   <div class="card"><h3>Sıradaki Maç</h3>${next}</div>
+   ${offersHtml()}<div class="card"><h3>Sıradaki Maç</h3>${next}</div>
    <div class="card"><h3>Başkanlık Durumu</h3>
      <div class="grid g4">
       <div class="stat"><div class="k">Bütçe</div><div class="v ${u.budget<0?'bad':''}">${money(u.budget)}</div></div>
@@ -1914,7 +2007,7 @@ function vTransfer(){
   const total=list.length;
   list=list.sort((a,b)=>b.ovr-a.ovr).slice(0,80);
   const size=teamPlayers(u.id).length;
-  return `<div class="card"><div class="row between"><h3 style="margin:0">Transfer Piyasası</h3><span class="muted">Bütçe: <b>${money(u.budget)}</b> · Kadro ${size}/${MAX_SQUAD}</span></div>
+  return `${offersHtml()}<div class="card"><div class="row between"><h3 style="margin:0">Transfer Piyasası</h3><span class="muted">Bütçe: <b>${money(u.budget)}</b> · Kadro ${size}/${MAX_SQUAD}</span></div>
    <div class="row" style="margin:10px 0">
     <select data-mkt="pos"><option value="">Tüm mevkiler</option>${Object.keys(POS_NAME).map(k=>`<option value="${k}" ${m.pos===k?'selected':''}>${POS_NAME[k]}</option>`).join('')}</select>
     <input data-mkt="max" type="number" min="0" step="0.5" placeholder="Maks. bedel (M€)" value="${esc(m.max)}" style="width:170px">
@@ -1927,7 +2020,7 @@ function vTransfer(){
      return `<tr><td style="white-space:nowrap">${posTags(p)}</td><td>${esc(p.name)}${isOut(p)?` <span class="bad" style="font-size:11px">${outTag(p)}</span>`:''}</td><td class="num">${p.age}</td><td class="num"><b>${p.ovr}</b></td><td class="num muted">${p.pot}</td><td>${t?`<div class="row" style="gap:6px;flex-wrap:nowrap">${crest(t,18)}${esc(t.short)}</div>`:'<span class="muted">Serbest</span>'}</td><td class="muted" style="font-size:12px;white-space:nowrap">${t?esc(lgName(t.lg).replace(/ 20dd-dd$/,'').replace('Trendyol ','')):'-'}</td><td class="num">${money(cost)}${p.teamId==null?' <span class="muted" style="font-size:11px">(imza)</span>':''}</td><td class="num">${money(wageOf(p.value)/1000)}</td><td>${cost>u.budget?'<span class="muted" style="font-size:11px;white-space:nowrap">Bütçe yetmez</span>':size>=MAX_SQUAD?'<span class="muted" style="font-size:11px">Kadro dolu</span>':`<button class="small primary" data-act="buy" data-id="${p.id}">Al</button>`}</td></tr>`;}).join('')}
    </table></div>
    ${!list.length?`<p class="warn">Filtrelere uyan${m.all?'':' ve bütçenin (${money(u.budget)}) yettiği'} oyuncu yok. Filtreleri gevşet${m.all?'':' ya da oyuncu satarak bütçe yarat'}.</p>`:''}
-   <p class="muted" style="font-size:12px">${total>80?`${total} oyuncudan en güçlü 80'i gösteriliyor; filtreyle daralt. `:''}Bütün liglerden ve serbest oyunculardan transfer yapabilirsin. Oyuncu satmak için Kadro sekmesini kullan. Maaşlar her hafta bütçeden düşer.</p></div>`;
+   <p class="muted" style="font-size:12px">${total>80?`${total} oyuncudan en güçlü 80'i gösteriliyor; filtreyle daralt. `:''}Bütün liglerden ve serbest oyunculardan transfer yapabilirsin. Oyuncu satmak için Kadro sekmesini kullan. Maaşlar her hafta bütçeden düşer. Diğer kulüpler de yaz ve devre arası transfer dönemlerinde alım yapar.</p></div>${tlogHtml()}`;
 }
 function vClub(){
   const u=userTeam(),sp=supportParts(),att=attendance(u),f=S.fin,rp=refPrice(u);
