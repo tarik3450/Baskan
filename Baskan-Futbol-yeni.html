@@ -139,11 +139,12 @@ body.touring .main{padding-bottom:260px}
  * "v" = tahmini piyasa değeri (milyon €). Oyundaki güç puanı bu değerden ve yaştan hesaplanır.
  * g = elle verilen güç puanı (varsa piyasa değeri yerine bu kullanılır). taban = ligin değer→güç taban puanı.
  * p2 = yan mevki(ler), ör. ["OS"]; [] = sadece ana mevki. Yoksa oyun isimden sabit bir yan mevki türetir.
+ * pt = elle verilen potansiyel (varsa kesin tavan).
  * p: KL kaleci, DEF defans, OS orta saha, FV forvet · a: yaş
  * Bu dosyayı düzenleyerek oyuncu ekleyip çıkarabilir, takım ekleyebilirsin.
  */
 window.LEAGUES={"superlig":{"ad":"Trendyol Süper Lig 2026-27","isimler":"tr","taban":66,"teams":[
-{"name":"Galatasaray","short":"GS","city":"İstanbul","c1":"#A90432","c2":"#FDB912","stadium":"Rams Park","capacity":53387,"coach":"Okan Buruk","players":[{"n":"Uğurcan Çakır","p":"KL","a":30,"v":14.9,"g":81},{"n":"Günay Güvenç","p":"KL","a":35,"v":0.4,"g":70},{"n":"Jankat Yılmaz","p":"KL","a":22,"v":1.6},{"n":"Abdülkerim Bardakcı","p":"DEF","a":32,"v":2.5,"g":77,"p2":[]},{"n":"Arda Ünyay","p":"DEF","a":19,"v":1.6},{"n":"Davinson Sánchez","p":"DEF","a":30,"v":15.5,"g":81,"p2":[]},{"n":"Chadaille Bitshiabu","p":"DEF","a":21,"v":20.8},{"n":"Roland Sallai","p":"DEF","a":29,"v":11.3,"g":78,"p2":["OS","FV"]},{"n":"Wilfried Singo","p":"DEF","a":25,"v":22.6,"g":80,"p2":[]},{"n":"Kazımcan Karataş","p":"DEF","a":23,"v":1.8},{"n":"Eren Elmalı","p":"DEF","a":26,"v":4.2,"g":75,"p2":[]},{"n":"Ismail Jakobs","p":"DEF","a":27,"v":4.8,"g":76,"p2":["OS"]},{"n":"Kaan Ayhan","p":"DEF","a":32,"v":0.8,"g":74,"p2":["OS"]},{"n":"Lesley Ugochukwu","p":"OS","a":22,"v":24.2,"g":77,"p2":["DEF"]},{"n":"Gabriel Sara","p":"OS","a":27,"v":25.1,"g":80,"p2":["FV"]},{"n":"Lucas Torreira","p":"OS","a":30,"v":6.3,"g":81,"p2":["DEF"]},{"n":"Renato Nhaga","p":"OS","a":19,"v":8.5},{"n":"İlkay Gündoğan","p":"OS","a":36,"v":0.9,"g":80,"p2":["FV"]},{"n":"Eyüp Aydın","p":"OS","a":22,"v":0.8},{"n":"Aleksey Batrakov","p":"OS","a":21,"v":33.6,"g":78,"p2":["FV"]},{"n":"Mario Lemina","p":"OS","a":33,"v":2.1,"g":78,"p2":["DEF"]},{"n":"Berat Luş","p":"OS","a":19,"v":1.9},{"n":"Deniz Gül","p":"FV","a":22,"v":12.5},{"n":"Victor Osimhen","p":"FV","a":27,"v":66.3,"g":86,"p2":[]},{"n":"Leroy Sané","p":"FV","a":30,"v":11.3,"g":82,"p2":["OS"]},{"n":"Yunus Akgün","p":"FV","a":26,"v":19.2,"g":77,"p2":["OS"]},{"n":"Barış Alper Yılmaz","p":"FV","a":26,"v":29,"g":80,"p2":["OS"]},{"n":"Rafael Leão","p":"FV","a":27,"v":40.1,"g":84,"p2":["OS"]}],"kupa":"ucl"},
+{"name":"Galatasaray","short":"GS","city":"İstanbul","c1":"#A90432","c2":"#FDB912","stadium":"Rams Park","capacity":53387,"coach":"Okan Buruk","players":[{"n":"Uğurcan Çakır","p":"KL","a":30,"v":14.9,"g":81},{"n":"Günay Güvenç","p":"KL","a":35,"v":0.4,"g":70},{"n":"Jankat Yılmaz","p":"KL","a":22,"v":1.6},{"n":"Abdülkerim Bardakcı","p":"DEF","a":32,"v":2.5,"g":77,"p2":[]},{"n":"Arda Ünyay","p":"DEF","a":19,"v":1.6},{"n":"Davinson Sánchez","p":"DEF","a":30,"v":15.5,"g":81,"p2":[]},{"n":"Chadaille Bitshiabu","p":"DEF","a":21,"v":20.8},{"n":"Roland Sallai","p":"DEF","a":29,"v":11.3,"g":78,"p2":["OS","FV"]},{"n":"Wilfried Singo","p":"DEF","a":25,"v":22.6,"g":80,"p2":[]},{"n":"Kazımcan Karataş","p":"DEF","a":23,"v":1.8},{"n":"Eren Elmalı","p":"DEF","a":26,"v":4.2,"g":75,"p2":[]},{"n":"Ismail Jakobs","p":"DEF","a":27,"v":4.8,"g":76,"p2":["OS"]},{"n":"Kaan Ayhan","p":"DEF","a":32,"v":0.8,"g":74,"p2":["OS"]},{"n":"Lesley Ugochukwu","p":"OS","a":22,"v":24.2,"g":77,"p2":["DEF"]},{"n":"Gabriel Sara","p":"OS","a":27,"v":25.1,"g":80,"p2":["FV"]},{"n":"Lucas Torreira","p":"OS","a":30,"v":6.3,"g":81,"p2":["DEF"]},{"n":"Renato Nhaga","p":"OS","a":19,"v":8.5},{"n":"İlkay Gündoğan","p":"OS","a":36,"v":0.9,"g":80,"p2":["FV"]},{"n":"Eyüp Aydın","p":"OS","a":22,"v":0.8},{"n":"Aleksey Batrakov","p":"OS","a":21,"v":33.6,"g":78,"p2":["FV"]},{"n":"Mario Lemina","p":"OS","a":33,"v":2.1,"g":78,"p2":["DEF"]},{"n":"Berat Luş","p":"OS","a":19,"v":1.9},{"n":"Deniz Gül","p":"FV","a":22,"v":12.5},{"n":"Victor Osimhen","p":"FV","a":27,"v":66.3,"g":86,"p2":[],"pt":89},{"n":"Leroy Sané","p":"FV","a":30,"v":11.3,"g":82,"p2":["OS"]},{"n":"Yunus Akgün","p":"FV","a":26,"v":19.2,"g":77,"p2":["OS"]},{"n":"Barış Alper Yılmaz","p":"FV","a":26,"v":29,"g":80,"p2":["OS"]},{"n":"Rafael Leão","p":"FV","a":27,"v":40.1,"g":84,"p2":["OS"]}],"kupa":"ucl"},
 {"name":"Fenerbahçe","short":"FB","city":"İstanbul","c1":"#002D72","c2":"#FFED00","stadium":"Şükrü Saracoğlu Stadium","capacity":47911,"coach":"Emre Belözoğlu","players":[{"n":"Ederson","p":"KL","a":33,"v":5.7,"g":85},{"n":"Mert Günok","p":"KL","a":37,"v":0.4,"g":74},{"n":"Tarık Çetin","p":"KL","a":29,"v":0.5},{"n":"Kojo Peprah Oppong","p":"DEF","a":22,"v":15.5,"g":76,"p2":[]},{"n":"Levent Mercan","p":"DEF","a":25,"v":4.4},{"n":"Milan Škriniar","p":"DEF","a":31,"v":5.4,"g":82,"p2":[]},{"n":"Nathan Aké","p":"DEF","a":31,"v":7.7,"g":80,"p2":[]},{"n":"Yiğit Efe Demir","p":"DEF","a":22,"v":4.4},{"n":"Archie Brown","p":"DEF","a":24,"v":17.4,"g":77,"p2":["OS"]},{"n":"Nélson Semedo","p":"DEF","a":33,"v":2.1,"g":77,"p2":[]},{"n":"Ognjen Mimović","p":"DEF","a":22,"v":2.3},{"n":"Mert Müldür","p":"DEF","a":27,"v":3.8,"g":75,"p2":[]},{"n":"Jayden Oosterwolde","p":"DEF","a":25,"v":14.5,"g":77,"p2":[]},{"n":"Marco Asensio","p":"OS","a":30,"v":9.2,"g":80,"p2":["FV"]},{"n":"Mattéo Guendouzi","p":"OS","a":27,"v":24.9,"g":80,"p2":[]},{"n":"N'Golo Kanté","p":"OS","a":35,"v":2.1,"g":80,"p2":["DEF"]},{"n":"İrfan Can Kahveci","p":"OS","a":31,"v":1.7,"g":75,"p2":["FV"]},{"n":"Bartuğ Elmaz","p":"OS","a":23,"v":2.3},{"n":"İsmail Yüksek","p":"OS","a":27,"v":13.6,"g":76,"p2":["DEF"]},{"n":"Mert Hakan Yandaş","p":"OS","a":32,"v":0.2},{"n":"Amara Diouf","p":"FV","a":18,"v":1.4},{"n":"Vedat Muriqi","p":"FV","a":32,"v":5.3,"g":76,"p2":[]},{"n":"Dorgeles Nene","p":"FV","a":23,"v":24,"g":77,"p2":["OS"]},{"n":"Mason Greenwood","p":"FV","a":25,"v":41.1,"g":82,"p2":["OS"]},{"n":"Kerem Aktürkoğlu","p":"FV","a":28,"v":18.4,"g":80,"p2":["OS"]},{"n":"Oğuz Aydın","p":"FV","a":26,"v":9.7,"g":76,"p2":["OS"]},{"n":"Romelu Lukaku","p":"FV","a":33,"v":2.3,"g":78,"p2":[]}],"kupa":"ucl"},
 {"name":"Beşiktaş","short":"BJK","city":"İstanbul","c1":"#000000","c2":"#FFFFFF","stadium":"Beşiktaş Stadium","capacity":42684,"coach":"Vincenzo Italiano","players":[{"n":"Alexander Nübel","p":"KL","a":30,"v":9.2,"g":79},{"n":"Doğan Alemdar","p":"KL","a":24,"v":1.7},{"n":"Emir Yaşar","p":"KL","a":20,"v":0.2},{"n":"Emirhan Topçu","p":"DEF","a":26,"v":9.7,"g":75,"p2":[]},{"n":"Emmanuel Agbadou","p":"DEF","a":29,"v":14.7,"g":78,"p2":[]},{"n":"Kassoum Ouattara","p":"DEF","a":22,"v":15.5,"g":76,"p2":[]},{"n":"Tiago Djaló","p":"DEF","a":26,"v":7.4,"g":76,"p2":[]},{"n":"Ümit Akdağ","p":"DEF","a":23,"v":10},{"n":"Yasin Özcan","p":"DEF","a":20,"v":7.5},{"n":"Amir Murillo","p":"DEF","a":30,"v":4.8,"g":76,"p2":["OS"]},{"n":"Taylan Bulut","p":"DEF","a":20,"v":7.1},{"n":"Rıdvan Yılmaz","p":"DEF","a":25,"v":6.6,"g":75,"p2":["OS"]},{"n":"Kartal Yılmaz","p":"OS","a":26,"v":1.4},{"n":"Wilfred Ndidi","p":"OS","a":29,"v":3.9,"g":79,"p2":["DEF"]},{"n":"Fabio Miretti","p":"OS","a":23,"v":16.1,"g":77,"p2":[]},{"n":"Junior Olaitan","p":"OS","a":24,"v":14.3},{"n":"Orkun Kökçü","p":"OS","a":25,"v":31.4,"g":81,"p2":[]},{"n":"Salih Özcan","p":"OS","a":28,"v":4.7,"g":76,"p2":["DEF"]},{"n":"Leandro Trossard","p":"OS","a":32,"v":15.4,"g":82,"p2":["FV"]},{"n":"Václav Černý","p":"OS","a":29,"v":5.5,"g":77,"p2":["FV"]},{"n":"Dušan Vlahović","p":"FV","a":26,"v":36.4,"g":82,"p2":[]},{"n":"İlhan Fakılı","p":"FV","a":20,"v":2},{"n":"Mustafa Hekimoğlu","p":"FV","a":19,"v":8.3},{"n":"Oh Hyeon-gyu","p":"FV","a":25,"v":16.6,"g":76,"p2":[]},{"n":"Can Keleş","p":"FV","a":25,"v":0.9},{"n":"Milot Rashica","p":"FV","a":30,"v":1.3,"g":75,"p2":["OS"]},{"n":"Semih Kılıçsoy","p":"FV","a":21,"v":11},{"n":"Ernest Poku","p":"FV","a":22,"v":24.2,"g":77,"p2":["OS"]}],"kupa":"uel"},
 {"name":"Trabzonspor","short":"TS","city":"Trabzon","c1":"#6E1E3A","c2":"#3FA9F5","stadium":"Papara Park","capacity":41131,"coach":"Thomas Reis","players":[{"n":"Ahmet Doğan Yıldırım","p":"KL","a":20,"v":0.9},{"n":"Erol Can Çolak","p":"KL","a":20,"v":null},{"n":"André Onana","p":"KL","a":30,"v":5.6,"g":81},{"n":"Cenk Özkacar","p":"DEF","a":26,"v":2.2},{"n":"Chibuike Nwaiwu","p":"DEF","a":23,"v":10},{"n":"Samet Akaydin","p":"DEF","a":32,"v":0.7},{"n":"Sidny Lopes Cabral","p":"DEF","a":24,"v":12.6},{"n":"Wagner Pina","p":"DEF","a":24,"v":15.3,"g":76,"p2":["OS"]},{"n":"Stefan Savić","p":"DEF","a":35,"v":0.5,"g":75,"p2":[]},{"n":"Arseniy Batagov","p":"DEF","a":24,"v":10.9,"g":75,"p2":[]},{"n":"Mustafa Eskihellaç","p":"OS","a":29,"v":2.4,"g":73,"p2":["DEF"]},{"n":"Benjamin Bouchouari","p":"OS","a":25,"v":2.5,"g":74,"p2":[]},{"n":"Fabinho","p":"OS","a":33,"v":5.2,"g":79,"p2":["DEF"]},{"n":"Ruslan Malinovskyi","p":"OS","a":33,"v":1.6,"g":76,"p2":["FV"]},{"n":"Tim Jabol-Folcarelli","p":"OS","a":26,"v":6.4,"g":76,"p2":["DEF"]},{"n":"Ernest Muçi","p":"OS","a":25,"v":11.1,"g":76,"p2":["FV"]},{"n":"Batista Mendy","p":"OS","a":26,"v":2.3,"g":74,"p2":["DEF"]},{"n":"Melih Kabasakal","p":"OS","a":30,"v":0.8},{"n":"Okay Yokuşlu","p":"OS","a":32,"v":0.3,"g":72,"p2":["DEF"]},{"n":"Ozan Tufan","p":"OS","a":31,"v":0.8,"g":72,"p2":["FV"]},{"n":"Cihan Çanak","p":"OS","a":21,"v":1.3},{"n":"Metehan Mimaroğlu","p":"OS","a":32,"v":0.3},{"n":"Noah Saviolo","p":"FV","a":22,"v":14},{"n":"Paul Onuachu","p":"FV","a":32,"v":3.9,"g":77,"p2":[]},{"n":"Franculino","p":"FV","a":22,"v":24.1,"g":76,"p2":[]},{"n":"Umut Nayir","p":"FV","a":33,"v":0.3},{"n":"Mohamed Salah","p":"FV","a":34,"v":11,"g":86,"p2":["OS"]},{"n":"Aral Şimşir","p":"FV","a":24,"v":17.5},{"n":"Ali Habeşoğlu","p":"FV","a":22,"v":2}],"kupa":"uecl"},
@@ -418,6 +419,8 @@ function emptyFin(){return {tv:0,gate:0,prize:0,cup:0,sales:0,wages:0,buys:0,inv
 /* ======================= DEĞER / GÜÇ ======================= */
 // Piyasa değeri (M€) ile güç (ovr) birbirine çevrilebilir. Gençlerin değeri potansiyelden şişer, yaşlılarınki düşer.
 // Tecrübeli oyuncunun değeri yaşla hızla düşer ama gücü o kadar düşmez: 27 yaş üstüne güç bonusu (en fazla +9).
+// 84 üstü potansiyel sıkıştırılır: 90+ birkaç yıldıza kalır
+const softPot=x=>x<=84?x:84+(x-84)*0.4;
 const ageAdj=a=>a<22?-(22-a)*1.2:a>27?Math.min(9,(a-27)*1.3):0;
 const baseOf=()=>(S&&S.base)||62; // lig tabanı: Süper Lig değerleri Avrupa'ya göre düşük kaldığı için daha yüksek taban
 // Her oyuncu geldiği ligin tabanını (p.b) taşır; transferde değişmez, böylece değer ↔ güç dönüşümü tutarlı kalır.
@@ -440,7 +443,7 @@ function genName(set){const n=NAMES[set||S.names]||NAMES.tr;return pick(n.f)+' '
 function newPlayer(pos,mean,teamId,ageMin=18,ageMax=33){
   const age=rint(ageMin,ageMax);
   const ovr=Math.round(clamp(mean+gauss()*5-(age<21?4:0),38,90));
-  const pot=Math.round(clamp(ovr+(age<22?rint(4,16):age<26?rint(0,7):0),ovr,94));
+  const pot=Math.round(clamp(softPot(ovr+(age<22?rint(6,20):age<26?rint(0,7):0)),ovr,94));
   const t=teamId!=null?T(teamId):null,lg=t&&t.lg;
   const names=lg&&DATA[lg]?DATA[lg].isimler:(lg==null&&S.world==='real'?pick(['tr','int']):S.names);
   const p={id:S.nextId++,name:genName(names),pos,age,ovr,pot,teamId,fit:100,goals:0,apps:0,b:lg?lgBase(lg):(S.base||62)};
@@ -500,7 +503,8 @@ function teamFromData(id,d,lg){
     const a=Number.isFinite(pp.a)?pp.a:25,v=(typeof pp.v==='number'&&pp.v>0)?pp.v:med*0.5;
     const g=Number.isFinite(pp.g)?Math.round(clamp(pp.g,40,95)):null; // elle verilmiş güç varsa onu kullan
     const p={id:S.nextId++,name:pp.n,pos:validPos(pp.p),age:a,ovr:g??ovrFromValue(v,a,b),teamId:id,fit:100,goals:0,apps:0,real:true,b};
-    p.pot=Math.round(clamp(p.ovr+(a<=21?(23-a)*2+rint(0,5):a<=24?rint(0,4):0),p.ovr,94));
+    p.pot=Math.round(clamp(softPot(p.ovr+(a<=21?(23-a)*2+rint(0,5):a<=24?rint(0,4):0)),p.ovr,94));
+    if(Number.isFinite(pp.pt)){p.cap=pp.pt;p.pot=Math.max(p.ovr,pp.pt);} // elle verilen potansiyel: kesin tavan
     assignAlt(p,pp);p.value=+v.toFixed(2);p.wage=wageOf(p.value);S.players.push(p);
   }
   S.teams.push(t);
@@ -857,6 +861,9 @@ function rateTeam(t,gf,ga,xgF,xgA,ev,side,mins){
   }
   return out;
 }
+// olağanüstü sezon eşiği: en az 20 maç ve mevkiye göre ortalama maç puanı
+const GREAT={KL:7,DEF:7,OS:7.3,FV:8};
+const greatSeason=p=>(p.rn||0)>=20&&p.rs/p.rn>=GREAT[p.pos]+Math.max(0,p.pot-89)*0.08; // 90'dan sonra her artış daha zor
 function develop(p,r){
   p.rt=p.rt||[];p.rt.push(r);if(p.rt.length>5)p.rt.shift();
   p.rs=(p.rs||0)+r;p.rn=(p.rn||0)+1;
@@ -866,7 +873,6 @@ function develop(p,r){
   const before=p.ovr;
   if(p.prog>=1){
     if(p.ovr<p.pot){p.ovr++;p.prog-=1;}
-    else if(formOf(p)>=7.3&&Math.random()<0.5&&p.pot<94){p.pot++;p.ovr++;p.prog-=1;} // potansiyelini aşan çıkış
     else p.prog=1;
   }else if(p.prog<=-1){p.ovr=Math.max(35,p.ovr-1);p.prog+=1;}
   if(p.ovr!==before)p.value=playerValue(p);
@@ -1026,26 +1032,28 @@ function endSeason(){
   const cupW=S.cups?Object.keys(S.cups).map(ck=>({c:ck,n:CUPS[ck].n,w:S.cups[ck].winner!=null?T(S.cups[ck].winner).name:'-'})):[];
   if(cupW.length)S.cupHist.push({season:S.season,w:cupW.map(x=>x.w)});
   S.history.push({season:S.season,champ:champ.name,pos:upos,pts:u.st.pts,exp:u.expPos,support:S.support,cup:cupTxt});
-  const ls={season:S.season,champ:{name:champ.name,short:champ.short,c1:champ.c1,c2:champ.c2},upos,exp:u.expPos,prize,support:S.support,parts,reelected,retired:[],youth:[],champs,cupW,cupTxt};
+  const ls={season:S.season,champ:{name:champ.name,short:champ.short,c1:champ.c1,c2:champ.c2},upos,exp:u.expPos,prize,support:S.support,parts,reelected,retired:[],youth:[],great:[],champs,cupW,cupTxt};
   S.lastSeason=ls;
   if(!reelected){S.gameOver=true;UI.modal={type:'season'};save();render();return;}
   for(const p of S.players){
+    const gr=greatSeason(p)&&p.pot<94,gavg=gr?p.rs/p.rn:0;if(gr){p.pot++;if(p.cap)p.cap=Math.max(p.cap,p.pot);}
     p.age++;
     const t=p.teamId!=null?T(p.teamId):null;
     const bonus=t?((t.coach&&t.coach.rating>75?1:0)+(t.facility-1)*0.5):0;
     // sezon içinde performansla gelişim olduğu için yaz dönemi gelişimi daha küçük
-    if(p.age<=23)p.ovr=Math.min(p.pot,p.ovr+rint(0,2)+Math.round(Math.random()*bonus));
-    else if(p.age<=29)p.ovr=clamp(p.ovr+rint(-1,1),35,Math.max(p.pot,p.ovr));
-    else if(p.age<=32)p.ovr-=rint(0,3);else p.ovr-=rint(1,4);
-    p.ovr=clamp(p.ovr,35,94);if(p.pot<p.ovr)p.pot=p.ovr;
+    if(p.age<=23)p.ovr=Math.min(p.pot,p.ovr+rint(1,3)+Math.round(Math.random()*bonus));
+    else if(p.age<=29)p.ovr=clamp(p.ovr+rint(-1,1)+(p.pot-p.ovr>=3?1:0),35,Math.max(p.pot,p.ovr));
+    else if(p.age<=32)p.ovr-=rint(0,2);else p.ovr-=rint(1,3);
+    p.ovr=clamp(p.ovr,35,94);if(p.pot<p.ovr||p.age>=30)p.pot=Math.min(94,p.ovr+(gr&&p.age>=30?1:0)); // 30'dan sonra eski zirveye dönüş yok, olağanüstü sezon +1 pay bırakır
     if(p.age>=37||(p.age>=35&&Math.random()<.45)||(p.teamId==null&&p.age>=33)){p.retired=true;if(p.teamId===u.id)ls.retired.push(p.name);}
-    else{p.value=playerValue(p);p.wage=wageOf(p.value);p.goals=0;p.apps=0;p.asts=0;p.rs=0;p.rn=0;p.rt=[];p.fit=100;p.ovr0=p.ovr;p.inj=0;p.ban=0;}
+    else{if(gr&&p.teamId===u.id)ls.great.push({n:p.name,o:p.ovr,p:p.pot,r:+gavg.toFixed(2)});
+      p.value=playerValue(p);p.wage=wageOf(p.value);p.goals=0;p.apps=0;p.asts=0;p.rs=0;p.rn=0;p.rt=[];p.fit=100;p.ovr0=p.ovr;p.inj=0;p.ban=0;}
   }
   S.players=S.players.filter(p=>!p.retired);
   for(const t of S.teams){
     if(t.id===u.id){
       const yMean=t.mean-14+t.facility*2;
-      for(let i=0;i<1+Math.ceil(t.facility/2);i++){const p=newPlayer(pick(['DEF','OS','OS','FV','KL']),yMean,t.id,17,18);p.pot=clamp(p.pot+t.facility*2,p.ovr,94);p.value=playerValue(p);p.wage=wageOf(p.value);S.players.push(p);ls.youth.push(p);}
+      for(let i=0;i<1+Math.ceil(t.facility/2);i++){const p=newPlayer(pick(['DEF','OS','OS','FV','KL']),yMean,t.id,17,18);p.pot=Math.round(clamp(softPot(p.pot+t.facility*2),p.ovr,94));p.value=playerValue(p);p.wage=wageOf(p.value);S.players.push(p);ls.youth.push(p);}
       fillSquad(t,yMean,18,true).forEach(p=>ls.youth.push(p));
     }else fillSquad(t,t.mean-6,22,true);
     t.mean=teamMeanOf(t);
@@ -1062,6 +1070,7 @@ function endSeason(){
   computeExpected();
   setupSeason(rank); // kupalara geçen sezonun final sıralamasıyla gidilir
   makeOffers(rint(1,3));
+  ls.great.forEach(x=>addNews(`🌟 ${x.n} olağanüstü bir sezon geçirdi (ortalama ${x.r.toFixed(2)}): potansiyeli 1 arttı, artık ${x.p}.`));
   addNews(`${S.season}. sezon başladı. Yönetimin beklentisi: ${u.expPos}. sıra.`);
   UI.modal={type:'season'};save();render();
 }
@@ -1457,6 +1466,32 @@ function addMissingLeagues(){
   if(added||moved.length)addNews(`🌍 Dünyana yeni kulüpler eklendi${newL.length?' ('+newL.filter(x=>x!=='Diğer Takımlar'||added>20).join(', ')+')':''}: ${added} yeni kulüp${moved.length?', '+moved.length+' kulüp kendi gerçek ligine '+(started?'gelecek sezon ':'')+'geçti':''}. Bu takımlardan hemen transfer yapabilirsin${started?'; yeni ligler'+((S.cupSize||16)===32?'':' ve 32 takımlı Avrupa kupaları')+' gelecek sezon başlıyor':''}.`);
   return !started;
 }
+function applyCaps(){
+  const caps={};for(const k in DATA)for(const d of (DATA[k].teams||[]))for(const q of (d.players||[]))if(Number.isFinite(q.pt))caps[q.n]=q.pt;
+  S.players.forEach(p=>{const c=caps[p.name];if(!c||!p.real||p.cap)return;p.cap=c;p.pot=c;if(p.ovr>c){p.ovr=c;p.value=playerValue(p);p.wage=wageOf(p.value);}});
+}
+// Eski sürümde şişmiş güçleri bir kez indirir: gerçek oyuncu başlangıç verisine ve yaşına, diğerleri sıkıştırılmış ölçeğe göre. Kimse güçlenmez.
+function fixInflation(){
+  if(S.devFix||S.userTeamId==null)return 0;S.devFix=1;if(S.season<=1&&!S.players.some(p=>p.ovr>=92))return 0;
+  const src={};for(const k in DATA)for(const d of (DATA[k].teams||[]))for(const q of (d.players||[]))(src[q.n]=src[q.n]||[]).push({q,b:lgBase(k)});
+  let n=0;
+  for(const p of S.players){
+    if(p.ovr>94||p.pot>94)continue; // sadece elle düzenlemeyle olabilir
+    const L=p.real&&src[p.name],m=L&&(L.find(x=>x.q.a+S.season-1===p.age)||L[0]);let top;
+    if(m){const a0=p.age-(S.season-1),g=Number.isFinite(m.q.g)?m.q.g:ovrFromValue(m.q.v||0.5,a0,m.b);
+      top=Number.isFinite(m.q.pt)?m.q.pt:Math.max(g,softPot(g+(a0<=21?(23-a0)*2+3:a0<=24?2:0)))+1;
+      for(let y=Math.max(30,a0+1);y<=p.age;y++)top-=y<=32?1:2;
+    }else top=p.ovr<=82?99:82+(p.ovr-82)*0.5;
+    top=Math.round(Math.max(40,top));
+    if(p.ovr>top){p.ovr=top;n++;}
+    p.pot=p.age>=30?p.ovr:Math.max(p.ovr,Math.min(p.pot,m?top:Math.round(softPot(p.pot))));
+    p.cap=m&&Number.isFinite(m.q.pt)?m.q.pt:Math.min(94,p.pot+1);p.prog=Math.min(p.prog||0,0.5);
+    p.value=playerValue(p);p.wage=wageOf(p.value);p.ovr0=Math.min(p.ovr0??p.ovr,p.ovr);
+  }
+  S.teams.forEach(t=>t.mean=teamMeanOf(t));S.offers=[];
+  if(n)addNews(`⚖️ Oyuncu gelişimi dengelendi: aşırı yükselen ${n} oyuncunun gücü gerçekçi seviyeye çekildi.`);
+  return n;
+}
 function migrateSave(){
   if(!S.diff)S.diff='normal';
   if(!S.axDef&&S.userTeamId!=null){S.axDef=1;const u=T(S.userTeamId);if(u&&!u.autoXI){u.autoXI=true;u.autoSubs=true;S.news=S.news||[];S.news.unshift({s:S.season,w:S.slot||0,t:`📋 Teknik direktör artık her maçtan önce ilk 11'i kondisyona göre seçiyor ve maç içinde oyuncu değişikliği yapıyor. Kendin yönetmek istersen Taktik sekmesinden kapatabilirsin.`});}}
@@ -1494,7 +1529,7 @@ function startGame(teamId){
   computeExpected();
   const rank={};for(const k in S.lgs)rank[k]=lgTeams(k).sort((a,b)=>a.expPos-b.expPos).map(t=>t.id); // ilk sezon kupalara güç sırasıyla gidilir
   setupSeason(rank);
-  const u=userTeam();u.autoXI=true;u.autoSubs=true;autoLineup(u);S.support=60;S.axDef=1;
+  const u=userTeam();u.autoXI=true;u.autoSubs=true;autoLineup(u);S.support=60;S.axDef=1;S.devFix=1;
   S.players.forEach(p=>p.ovr0=p.ovr);
   addNews(`${u.name} kulübünün başkanı seçildiniz! Yönetimin beklentisi: ${u.expPos}. sıra.`);
   {const uc=cupOf(u.id);if(uc)addNews(`🌍 Bu sezon ${CUPS[uc].n}'nde oynayacağız! Katılım primi: ${money(CUPS[uc].prize.part)}.`);}
@@ -1564,7 +1599,7 @@ function savePlayer(){
     if(nt!=null&&teamPlayers(nt).length>=40)return toast(`${T(nt).name} kadrosu dolu (40)`);
   }
   const alt=[...document.querySelectorAll('[data-edalt]:checked')].map(x=>x.dataset.edalt).filter(x=>x!==pos&&pos!=='KL');
-  Object.assign(p,{name,pos,age,ovr,pot:Math.max(ovr,Number.isFinite(pot)?clamp(pot,30,99):ovr),alt});
+  const pot0=p.pot;Object.assign(p,{name,pos,age,ovr,pot:Math.max(ovr,Number.isFinite(pot)?clamp(pot,30,99):ovr),alt});if(p.cap||p.pot!==pot0)p.cap=p.pot;
   p.value=playerValue(p);p.wage=wageOf(p.value);p.inj=0;p.ban=0;
   if(nt!==old){p.teamId=nt;
     if(old!=null){const o=T(old);o.lineup=o.lineup.map(x=>x===p.id?null:x);ensureLineup(o);o.mean=teamMeanOf(o);}
@@ -1722,7 +1757,7 @@ const ACTIONS={
   league:d=>{UI.league=d.v;if(!S||S.world!==worldOf(d.v))newWorld(d.v);UI.form.mode='';render();},
   lgView:d=>{UI.lgView=d.v;render();},
   cupView:d=>{UI.cupView=d.v;render();},
-  continue:()=>{S=UI.saved;migrateSave();UI.tab='overview';render();},
+  continue:()=>{S=UI.saved;migrateSave();fixInflation();applyCaps();save();UI.tab='overview';render();},
   pickTeam:d=>startGame(+d.id),
   create:()=>createTeam(),
   newGame:()=>{clearSave();UI.saved=null;S=null;UI.start='menu';UI.modal=null;UI.tour=null;render();},
@@ -1771,7 +1806,7 @@ function toast(t){const el=document.getElementById('toast');el.innerHTML=`<div c
 const TOUR=[
  {tab:'overview',icon:'👋',title:'Hoş geldin Başkan!',text:`Artık kulübün senin. Amacın yönetimin <b>beklentisini</b> karşılamak, taraftarı mutlu etmek ve kasayı batırmamak. Bu kısa turda oyunun nasıl oynandığını göstereceğim. Üstteki çubukta bütçeni, taraftar memnuniyetini, üye desteğini ve lig sıranı her zaman görürsün.`},
  {tab:'tactics',icon:'📋',title:'1. Taktiğini kur',text:`<b>Taktik</b> sekmesinde diziliş seç, ilk 11'i belirle ve oyun anlayışı, pres ve tempoyu ayarla. Bunlar sonucu gerçekten etkiler. Güçlü rakibe karşı defansif oynamak puan getirebilir. Bazı oyuncuların yan mevkisi de vardır (ör. DEF/OS); orada da iyi oynarlar. Turuncu çerçeveli oyuncu o mevkide oynayamaz ve güç kaybeder. Sağdaki <b>Rakip Analizi</b> iki takımın gol beklentisini (xG) gösterir. <b>Teknik Direktör Yetkisi</b> kutusundan maç içi değişiklikleri ve maç öncesi ilk 11'i hocaya bırakabilirsin.`},
- {tab:'squad',icon:'👥',title:'2. Kadronu tanı',text:`<b>Kadro</b> sekmesinde her oyuncunun gücü, potansiyeli ve <b>kondisyonu</b> var. Her maçta oyunculara <b>maç puanı</b> verilir. İyi oynayanın gelişim çubuğu dolar ve <b>gücü artar</b>, sürekli kötü oynayanınki düşer. Gençler daha hızlı gelişir. Her maç oynayan oyuncu yorulur, yüksek pres ve hızlı tempo daha çok yorar. Kondisyonu düşenleri dinlendir. Maçlarda <b>sakatlık</b> olabilir: 🚑 işaretli oyuncu yazan hafta kadar oynayamaz. Oyuncu satmak için <b>Sat</b> butonunu kullan.`},
+ {tab:'squad',icon:'👥',title:'2. Kadronu tanı',text:`<b>Kadro</b> sekmesinde her oyuncunun gücü, potansiyeli ve <b>kondisyonu</b> var. Her maçta oyunculara <b>maç puanı</b> verilir. İyi oynayanın gelişim çubuğu dolar ve <b>gücü artar</b>, sürekli kötü oynayanınki düşer. Gençler daha hızlı gelişir. Bir sezonu olağanüstü geçen oyuncunun (en az 20 maç, çok yüksek puan ortalaması) potansiyeli sezon sonunda 1 artar. Her maç oynayan oyuncu yorulur, yüksek pres ve hızlı tempo daha çok yorar. Kondisyonu düşenleri dinlendir. Maçlarda <b>sakatlık</b> olabilir: 🚑 işaretli oyuncu yazan hafta kadar oynayamaz. Oyuncu satmak için <b>Sat</b> butonunu kullan.`},
  {tab:'overview',icon:'📺',title:'3. Maçı canlı izle',text:`Hazır olunca üstteki <b>Maçı İzle ▶</b> butonuna bas. Maçını sahada canlı izlersin: anlatım, istatistik, gol anları. Maçta <b>frikik, serbest vuruş ve penaltı</b> anları, sakatlıklar ve kartlar olur. Kaleye yakın oynayan savunmacılar daha çok faul yapar, kaleciler çok nadir kart görür. İki sarı kart gören oyuncu <b>kırmızı kartla</b> atılır, takım eksik kalır ve oyuncu sonraki maçta cezalıdır. Duran topları takımın en iyi oyuncusu kullanır. Maç sırasında taktiği değiştirebilir ve <b>5 oyuncu değişikliği</b> yapabilirsin. Bir oyuncun sakatlanırsa maç durur, değişiklik yaparsın (ya da teknik direktöre bırakırsın). Hızı 1x-8x arası ayarlayabilir ya da <b>Sona atla</b> diyebilirsin. Maçı izlemek istemezsen <b>⏩</b> butonu sonucu direkt gösterir. <b>Takvim</b> sekmesinde hangi maçları canlı izleyeceğini işaretleyebilir, <b>⏭ İzlenecek maça geç</b> ya da <b>Buraya kadar geç</b> ile aradaki maçları izlemeden oynayabilirsin. <b>⚙ Ayarlar</b>'da izleme tercihini, takımların liglerini ve oyuncuları düzenleyebilirsin.`},
  {tab:'transfer',icon:'💸',title:'4. Transfer yap',text:`<b>Transfer</b> sekmesinde <b>bütün liglerden</b> (Süper Lig, Premier League, LaLiga, Serie A, Bundesliga, Ligue 1 ve Diğer Takımlar) ve serbest oyunculardan transfer yapabilirsin. Lig, mevki, bedel filtresi ve isim araması var. Unutma: oyuncuların maaşı <b>her hafta</b> kasadan düşer. Yıldız transferi taraftarı coşturur.`},
  {tab:'club',icon:'🏛',title:'5. Başkanlık kararları',text:`<b>Başkanlık</b> sekmesinde bilet fiyatını belirlersin. Pahalı bilet daha çok gelir getirir ama taraftarı küstürür. Ayrıca stadyumu büyütebilir, antrenman tesislerini geliştirebilir ve <b>teknik direktörü</b> değiştirebilirsin. Finans raporunda paranın nereye gittiğini görürsün.`},
@@ -2187,6 +2222,7 @@ function renderModal(){
      <p>Üye desteği: <b class="${ls.reelected?'good':'bad'}">${pct(ls.support)}</b> (taraftar ${pct(ls.parts.fan)}, lig ${pct(ls.parts.pos)}, mali ${pct(ls.parts.fin)})</p>
      ${ls.reelected?`<p class="good"><b>Güvenoyu aldın! Başkanlığın devam ediyor.</b></p>
        ${ls.retired.length?`<p class="muted">Futbolu bırakanlar: ${ls.retired.map(esc).join(', ')}</p>`:''}
+       ${(ls.great||[]).length?`<p>🌟 Olağanüstü sezon, potansiyeli 1 artanlar: ${ls.great.map(x=>`<b>${esc(x.n)}</b> (ortalama ${x.r.toFixed(2)}, ${x.o}/${x.p})`).join(', ')}</p>`:''}
        ${ls.youth.length?`<p>Altyapıdan A takıma çıkanlar: ${ls.youth.map(p=>`${esc(p.name)} (${p.pos}, ${p.ovr}/${p.pot})`).join(', ')}</p>`:''}
        <p class="muted">Oyuncular bir yaş büyüdü; gençler gelişti, yaşlılar düştü. Yeni sezonda beklenti: <b>${userTeam().expPos}.</b> sıra.${cupOf(userTeam().id)?` Yeni sezonda <b>${CUPS[cupOf(userTeam().id)].n}</b>'nde oynayacağız!`:''}</p>`
       :`<p class="bad"><b>Genel kurul seni düşürdü. Başkanlığın sona erdi.</b></p>`}`;
@@ -2261,7 +2297,7 @@ function updatePreview(){
 UI.saved=load();
 UI.league=leagueList()[0].key;
 render();
-window.Game={get S(){return S;},bookPlayer,startLive,closeLive,endSeason,DIFFS,ensureLineup,get UI(){return UI;},render:()=>render(),canPlay,get LM(){return LM;},simMatch,teamStrength,playWeek,finishWeek,standings,newWorld,simTo,moveTeam,slotMatches,curSlot,setupSeason,startGame,autoLineup,T,P,teamPlayers,liveStep,skipLive,finishLive,leagueList,DATA};
+window.Game={fixInflation,load:s=>{S=s;},get S(){return S;},bookPlayer,startLive,closeLive,endSeason,DIFFS,ensureLineup,get UI(){return UI;},render:()=>render(),canPlay,get LM(){return LM;},simMatch,teamStrength,playWeek,finishWeek,standings,newWorld,simTo,moveTeam,slotMatches,curSlot,setupSeason,startGame,autoLineup,T,P,teamPlayers,liveStep,skipLive,finishLive,leagueList,DATA};
 </script>
 </body>
 </html>
