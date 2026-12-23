@@ -100,6 +100,10 @@ body.touring .main{padding-bottom:260px}
 .guide-step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
 .guide-step .n{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:900;font-size:18px}
 /* canlı maç */
+.mom{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(600px,calc(100% - 24px));z-index:40;background:var(--panel);border:2px solid var(--gold);border-radius:14px;padding:14px;box-shadow:0 14px 44px rgba(0,0,0,.65)}
+.mom-m{display:none}@media (max-width:820px){.mom-m{display:block}}
+.mom-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px}
+.mom-o button{display:grid;gap:2px;text-align:left;padding:10px 12px}.mom-o button span.muted{font-size:12px}
 #live:empty{display:none}
 .live-bg{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto}
 .sb{display:grid;grid-template-columns:auto 1fr auto 1fr auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px}
@@ -810,7 +814,7 @@ function fillLineup(team,keep){
   if(keep)(team.lineup||[]).forEach((id,i)=>{if(i<slots.length&&id!=null&&ids.has(id)&&!used.has(id)){lineup[i]=id;used.add(id);}});
   const pri={KL:0,FV:1,DEF:2,OS:3};
   const order=slots.map((s,i)=>i).filter(i=>lineup[i]==null).sort((a,b)=>pri[slots[a]]-pri[slots[b]]);
-  for(const i of order){let best=null,bv=-1;for(const p of squad){if(used.has(p.id))continue;const v=effRating(p,slots[i]);if(v>bv){bv=v;best=p;}}if(best){lineup[i]=best.id;used.add(best.id);}}
+  for(const i of order){let best=null,bv=-1;for(const p of squad){if(used.has(p.id))continue;const v=effRating(p,slots[i])+(isMe(p)?selBonus():0);if(v>bv){bv=v;best=p;}}if(best){lineup[i]=best.id;used.add(best.id);}}
   team.lineup=lineup;
 }
 const autoLineup=t=>fillLineup(t,false);
@@ -835,7 +839,7 @@ function teamStrength(team,home,fitMap){
   const c=1+((team.coach?team.coach.rating:55)-65)/400;
   att*=me.a*pr.a*te.a*c;dfn*=me.d*pr.d*te.d*c;
   if(home){att*=1.04;dfn*=1.04;}
-  if(S&&S.userTeamId!=null&&team.id!==S.userTeamId){const k=diffOf().ai;att*=k;dfn*=k;} // zorluk: rakipler güçlenir/zayıflar
+  if(S&&S.userTeamId!=null&&team.id!==S.userTeamId&&!isFut()){const k=diffOf().ai;att*=k;dfn*=k;} // zorluk: rakipler güçlenir/zayıflar
   return {att,dfn,g:te.g,M:M*(0.85+0.05*m),fitPct:fitSum/slots.length*100,cond:cond/slots.length};
 }
 function expectedGoals(hs,as,neutral){const g=(hs.g+as.g)/2,kh=neutral?1.175:1.3,ka=neutral?1.175:1.05;return [clamp(kh*Math.pow(hs.att/as.dfn,2.4)*g,.1,5.5),clamp(ka*Math.pow(as.att/hs.dfn,2.4)*g,.1,5.5)];}
@@ -860,7 +864,7 @@ function setTaker(t){
 function pickAssist(t,scorer){
   if(Math.random()<.3)return null;
   const slots=slotsOf(t.formation),W={FV:2,OS:3,DEF:1};
-  const c=t.lineup.map((id,i)=>({p:P(id),s:slots[i]})).filter(x=>x.p&&x.s!=='KL'&&x.p.id!==scorer.id&&!injNow(x.p.id));
+  const c=t.lineup.map((id,i)=>({p:P(id),s:slots[i]})).filter(x=>x.p&&x.s!=='KL'&&x.p.id!==scorer.id&&!injNow(x.p.id)&&!(LM&&LM.nome&&x.p.id===S.meId));
   const ws=c.map(x=>W[x.s]),tot=ws.reduce((a,b)=>a+b,0);let r=Math.random()*tot;
   for(let i=0;i<c.length;i++){r-=ws[i];if(r<=0)return c[i].p;}return null;
 }
@@ -886,9 +890,11 @@ function simMatch(hT,aT,apply=true,neutral=false){
     const p=kind==='pen'||kind==='fk'?setTaker(t):pickShooter(t),as=kind==='pen'||kind==='fk'?null:pickAssist(t,p);
     p.goals++;if(as)as.asts=(as.asts||0)+1;ev.push({m:rint(1,90),side,name:p.name,pid:p.id,aid:as?as.id:null,k:kind});}
   ev.sort((x,y)=>x.m-y.m);
+  let mSub=null;if(isFut()&&S.me.plan&&S.me.plan.st==='sub'){const mt=hT.id===S.userTeamId?hT:aT.id===S.userTeamId?aT:null;if(mt&&!mt.lineup.includes(S.meId))mSub=simSub(mt,mt===hT?'h':'a',ev,S.me.plan.min);}
   const mins={};
   for(const t of [hT,aT]){const pr=PRESS[t.tactics.press],te=TEMPO[t.tactics.tempo];
     t.lineup.forEach(id=>{const p=P(id);if(!p)return;mins[id]=90;p.apps++;p.fit=Math.max(25,Math.round(p.fit-(15+pr.f+te.f+rnd(0,4))));});}
+  if(mSub){const q=meP();mins[mSub.out]=mSub.min;mins[q.id]=90-mSub.min;q.apps++;q.fit=Math.max(25,Math.round(q.fit-18*(90-mSub.min)/90));}
   const sm=s=>({att:Math.round(s.att),dfn:Math.round(s.dfn),fit:Math.round(s.fitPct)});
   const inj=[];
   for(const [t,side] of [[hT,'h'],[aT,'a']])if(Math.random()<0.135*injMult(t)){
@@ -942,6 +948,7 @@ function develop(p,r){
 function applyRatings(r,hT,aT,mins){
   const rh=rateTeam(hT,r.hg,r.ag,r.xh,r.xa,r.ev,'h',mins),ra=rateTeam(aT,r.ag,r.hg,r.xa,r.xh,r.ev,'a',mins);
   (r.cards||[]).forEach(c=>{const o=c.side==='h'?rh:ra;if(o[c.pid]!=null)o[c.pid]=Math.round(clamp(o[c.pid]-(c.k==='y'?0.3:1.5),3.5,10)*10)/10;});
+  if(isFut()&&mins[S.meId]){S.me.mn=mins[S.meId];const o=rh[S.meId]!=null?rh:ra;if(r.meB&&o[S.meId]!=null)o[S.meId]=Math.round(clamp(o[S.meId]+r.meB,3.5,10)*10)/10;}
   const all={...rh,...ra},uid=S.userTeamId,chg=[];let best=null;
   for(const id in all){if(!best||all[id]>best.r)best={id:+id,r:all[id]};}
   for(const id in all){const p=P(+id),d=develop(p,all[id]);if(d&&p.teamId===uid)chg.push({name:p.name,from:p.ovr-d,to:p.ovr});}
@@ -986,7 +993,7 @@ const posOf=id=>standings(T(id).lg).findIndex(t=>t.id===id)+1;
 function nextMatch(id){for(let k=S.slot;k<S.cal.length;k++){const m=slotMatches(k).find(x=>x.h===id||x.a===id);if(m)return {...m,k};}return null;}
 function updStats(st,gf,ga){st.p++;st.gf+=gf;st.ga+=ga;if(gf>ga){st.w++;st.pts+=3;st.form.push('G');}else if(gf===ga){st.d++;st.pts++;st.form.push('B');}else{st.l++;st.form.push('M');}if(st.form.length>5)st.form.shift();}
 
-function prepSlot(ms){for(const m of ms){if(m.h!==S.userTeamId)aiPrepare(T(m.h),T(m.a));if(m.a!==S.userTeamId)aiPrepare(T(m.a),T(m.h));}}
+function prepSlot(ms){const uid=isFut()?-1:S.userTeamId;for(const m of ms){if(m.h!==uid)aiPrepare(T(m.h),T(m.a));if(m.a!==uid)aiPrepare(T(m.a),T(m.h));}}
 /* ---- Canlı izleme planı: hangi maçların izleneceği Ayarlar'dan ve Takvim'den belirlenir ---- */
 const setOf=()=>Object.assign({watch:'all',speed:1,report:true},(S&&S.set)||{});
 const WATCH_MODES=[['all','Tüm maçlarım'],['big','Büyük maçlar'],['cup','Sadece Avrupa'],['none','Hiçbiri']];
@@ -1001,16 +1008,18 @@ function mayPlay(k){const sl=S.cal[k];if(!sl||sl.t!=='C'||!S.cups)return false;c
   for(let j=i-1;j>=0;j--)if(C[ord[j]])return inL(ord[j]);return true;}
 function wantWatch(k){const w=(S.watch||{})[k];if(w!=null)return w;const mode=setOf().watch;if(mode==='all')return true;if(mode==='none')return false;
   const m=myMatchIn(k);if(!m)return mode!=='none';return mode==='cup'?m.c!=='L':bigMatch(m);}
+const meMust=()=>{if(!isFut()||!S.me.must)return false;UI.tab='transfer';UI.modal=null;toast('Önce yeni sözleşmeni seçmelisin');render();return true;};
 function playWeek(force,quiet){
-  if(S.gameOver||LM)return;
+  if(S.gameOver||LM||meMust())return;
   // kullanıcının maçı olmayan Avrupa geceleri arka planda oynanır
   while(S.slot<S.cal.length&&skippable(S.slot)){prepSlot(slotMatches(S.slot));finishWeek(null,true);}
   if(S.slot>=S.cal.length){endSeason();return;}
   const ms=slotMatches(S.slot);prepSlot(ms);
   const um=ms.find(m=>m.h===S.userTeamId||m.a===S.userTeamId);
   if(um&&userTeam().autoXI)autoLineup(userTeam()); // teknik direktör ilk 11'i kondisyon ve sakatlıklara göre seçer
+  if(isFut()&&um)mePlan();
   UI.tour=null;
-  const quick=!um||force==='quick'||(force!=='watch'&&!wantWatch(S.slot));
+  const quick=!um||force==='quick'||(isFut()&&S.me.plan.st==='none'&&force!=='watch')||(force!=='watch'&&!wantWatch(S.slot));
   if(um&&!quick)return startLive(um);
   const noRep=quiet||(!setOf().report&&!force);
   finishWeek(null,false,noRep);
@@ -1018,7 +1027,7 @@ function playWeek(force,quiet){
 }
 // Maçları izlemeden ileri sar: hedef slota (ya da canlı izlenecek ilk maça) kadar
 function simTo(target,toWatch){
-  if(S.gameOver||LM)return;const from=S.slot;let g=0;const u=userTeam(),orig=u.autoXI?null:u.lineup.slice();
+  if(S.gameOver||LM||meMust())return;const from=S.slot;if(isFut()){const p=meP();S.me.bt={ap:p.apps||0,g:p.goals||0,a:p.asts||0,s:S.season};}let g=0;const u=userTeam(),orig=u.autoXI?null:u.lineup.slice();
   while(!S.gameOver&&g++<90){const c=curSlot();if(c>=S.cal.length||c>=target)break;if(toWatch&&myMatchIn(c)&&wantWatch(c))break;
     if(orig){u.lineup=orig.map(id=>{const p=P(id);return p&&p.teamId===u.id&&p.fit>=60?id:null;});fillLineup(u,true);} // teknik direktör yorulanları dinlendirir
     playWeek('quick',true);}
@@ -1057,10 +1066,11 @@ function finishWeek(liveR,silent,quiet){
   cupAdvance(sl);
   const label=my&&my.m?(my.m.c==='L'?stageLabel(my.m):`${CUPS[my.m.c].n} · ${stageLabel(my.m)}`):isL?(myRound(sl.n)>=0?`${myRound(sl.n)+1}. Hafta`:'Milli ara'):'Avrupa gecesi';
   S.slot++;
-  if(S.slot===Math.floor(S.cal.length/2)){aiWindow('kis');makeOffers(rint(1,2));}   // devre arası transfer dönemi
-  else if(isL&&Math.random()<0.05)makeOffers(1);                                       // sezon içinde ara sıra teklif
+  if(S.slot===Math.floor(S.cal.length/2)){aiWindow('kis');isFut()?meWindow('kis'):makeOffers(rint(1,2));}   // devre arası transfer dönemi
+  else if(isL&&!isFut()&&Math.random()<0.05)makeOffers(1);                                       // sezon içinde ara sıra teklif
   if(S.offers&&S.offers.length)S.offers=S.offers.filter(o=>o.exp>S.slot&&P(o.pid)&&P(o.pid).teamId===S.userTeamId);
   S.support=supportParts().total;
+  if(isFut())meWeek(my,isL,silent||quiet);
   if(silent)return;
   if(my&&my.r){const r=my.r,u=userTeam(),o=T(my.home?r.a:r.h),gf=my.home?r.hg:r.ag,ga=my.home?r.ag:r.hg;
     S.myRes.unshift({c:my.m.c,label,r});if(S.myRes.length>8)S.myRes.length=8;
@@ -1070,7 +1080,7 @@ function finishWeek(liveR,silent,quiet){
     (r.cards||[]).filter(c=>c.side===(my.home?'h':'a')&&c.k!=='y').forEach(c=>addNews(`🟥 ${c.name} kırmızı kart gördü, gelecek maç cezalı.`));
     (r.chg||[]).forEach(c=>addNews(c.to>c.from?`📈 ${c.name} formuyla gelişti: güç ${c.from} → ${c.to}`:`📉 ${c.name} kötü gidişatta: güç ${c.from} → ${c.to}`));}
   {const u=userTeam(),bad=u.lineup.map(P).filter(isOut);if(bad.length){ensureLineup(u);bad.forEach(p=>{if(!u.lineup.includes(p.id))addNews(p.inj>0?`🚑 ${p.name} sakat olduğu için ilk 11'den çıkarıldı (${p.inj} hafta).`:`🟥 ${p.name} cezalı olduğu için ilk 11'den çıkarıldı.`);});}}
-  if(userTeam().budget<0)addNews('⚠ Kulüp kasası ekside! Üye desteği düşüyor.');
+  if(userTeam().budget<0&&!isFut())addNews('⚠ Kulüp kasası ekside! Üye desteği düşüyor.');
   S.lastReport={label,my,others:oth,isL};
   if(quiet)return;
   UI.modal={type:'report'};UI.sale=null;
@@ -1093,12 +1103,12 @@ function endSeason(){
     const dn=A.slice(-x.n).filter(id=>!T(id).nextLg),upT=B.slice(0,dn.length).filter(id=>!T(id).nextLg);
     dn.slice(0,upT.length).forEach(id=>{const t=T(id);t.nextLg=x.down;t.quietMove=true;});upT.forEach(id=>{const t=T(id);t.nextLg=x.up;t.quietMove=true;});
     ud.push({up:lgShort(x.up),down:lgShort(x.down),dn:dn.slice(0,upT.length).map(id=>T(id).name),upT:upT.map(id=>T(id).name),me:dn.includes(u.id)?'dn':upT.includes(u.id)?'up':null});}
-  const reelected=S.support>=minSupport();
+  const reelected=isFut()||S.support>=minSupport(),meS=isFut()?meSeasonEnd(upos,champ):null;
   const uc=cupOf(u.id),cupTxt=uc?`${CUPS[uc].s}: ${cupStage(uc,u.id)}`:'';
   const cupW=S.cups?Object.keys(S.cups).map(ck=>({c:ck,n:CUPS[ck].n,w:S.cups[ck].winner!=null?T(S.cups[ck].winner).name:'-'})):[];
   if(cupW.length)S.cupHist.push({season:S.season,w:cupW.map(x=>x.w)});
-  S.history.push({season:S.season,champ:champ.name,pos:upos,pts:u.st.pts,exp:u.expPos,support:S.support,cup:cupTxt});
-  const ls={season:S.season,champ:{name:champ.name,short:champ.short,c1:champ.c1,c2:champ.c2},upos,exp:u.expPos,prize,support:S.support,parts,reelected,retired:[],youth:[],great:[],ud,champs,cupW,cupTxt};
+  if(!isFut())S.history.push({season:S.season,champ:champ.name,pos:upos,pts:u.st.pts,exp:u.expPos,support:S.support,cup:cupTxt});
+  const ls={season:S.season,champ:{name:champ.name,short:champ.short,c1:champ.c1,c2:champ.c2},upos,exp:u.expPos,prize,support:S.support,parts,reelected,retired:[],youth:[],great:[],ud,champs,cupW,cupTxt};if(meS)ls.me=meS;
   S.lastSeason=ls;
   if(!reelected){S.gameOver=true;UI.modal={type:'season'};save();render();return;}
   for(const p of S.players){
@@ -1111,16 +1121,14 @@ function endSeason(){
     else if(p.age<=29)p.ovr=clamp(p.ovr+rint(-1,1)+(p.pot-p.ovr>=3?1:0),35,Math.max(p.pot,p.ovr));
     else if(p.age<=32)p.ovr-=rint(0,2);else p.ovr-=rint(1,3);
     p.ovr=clamp(p.ovr,35,94);if(p.pot<p.ovr||p.age>=30)p.pot=Math.min(94,p.ovr+(gr&&p.age>=30?1:0)); // 30'dan sonra eski zirveye dönüş yok, olağanüstü sezon +1 pay bırakır
-    if(p.age>=37||(p.age>=35&&Math.random()<.45)||(p.teamId==null&&p.age>=33)){p.retired=true;if(p.teamId===u.id)ls.retired.push(p.name);}
+    if(!isMe(p)&&(p.age>=37||(p.age>=35&&Math.random()<.45)||(p.teamId==null&&p.age>=33))){p.retired=true;if(p.teamId===u.id)ls.retired.push(p.name);}
     else{if(gr&&p.teamId===u.id)ls.great.push({n:p.name,o:p.ovr,p:p.pot,r:+gavg.toFixed(2)});
       p.value=playerValue(p);p.wage=wageOf(p.value);p.goals=0;p.apps=0;p.asts=0;p.rs=0;p.rn=0;p.rt=[];p.fit=100;p.ovr0=p.ovr;p.inj=0;p.ban=0;}
   }
   S.players=S.players.filter(p=>!p.retired);
   for(const t of S.teams){
-    if(t.id===u.id){
-      const yMean=t.mean-14+t.facility*2;
-      for(let i=0;i<1+Math.ceil(t.facility/2);i++){const p=newPlayer(pick(['DEF','OS','OS','FV','KL']),yMean,t.id,17,18);p.pot=Math.round(clamp(softPot(p.pot+t.facility*2),p.ovr,94));p.value=playerValue(p);p.wage=wageOf(p.value);S.players.push(p);ls.youth.push(p);}
-      fillSquad(t,yMean,18,true).forEach(p=>ls.youth.push(p));
+    if(t.id===u.id&&!isFut()){ // gençler artık kendiliğinden kadroya girmez: başkan altyapıdan seçer, sadece zorunlu eksikler tamamlanır
+      const sl=p=>({name:p.name,pos:p.pos,ovr:p.ovr,pot:p.pot});S.academy=S.academy||[];ls.up=academyFill(t).map(sl);const y=academyYear(t);ls.youth=y.fresh.map(sl);ls.yLeft=y.left;
     }else fillSquad(t,t.mean-6,22,true);
     t.mean=teamMeanOf(t);
   }
@@ -1135,10 +1143,11 @@ function endSeason(){
   S.season++;S.fin=emptyFin();S.myRes=[];
   computeExpected();
   setupSeason(rank); // kupalara geçen sezonun final sıralamasıyla gidilir
-  makeOffers(rint(1,3));
+  if(!isFut())makeOffers(rint(1,3));
   ud.forEach(x=>{addNews(`⬇️ ${x.up}'den düşenler: ${x.dn.join(', ')}. ⬆️ ${x.down}'den çıkanlar: ${x.upT.join(', ')}.`);if(x.me==='dn')addNews(`😞 Küme düştük! Bu sezon ${x.down}'de oynuyoruz.`);if(x.me==='up')addNews(`🎉 ŞAMPİYONLUK GİBİ! ${x.up}'e yükseldik!`);});
   ls.great.forEach(x=>addNews(`🌟 ${x.n} olağanüstü bir sezon geçirdi (ortalama ${x.r.toFixed(2)}): potansiyeli 1 arttı, artık ${x.p}.`));
   addNews(`${S.season}. sezon başladı. Yönetimin beklentisi: ${u.expPos}. sıra.`);
+  if(isFut()){meNewSeason(ls);if(S.gameOver)return;}
   UI.modal={type:'season'};save();render();
 }
 
@@ -1160,6 +1169,7 @@ function startLive(m){
   [hT,aT].forEach(t=>teamPlayers(t.id).forEach(p=>LM.fit[p.id]=p.fit));
   feed(neutral?`Hakem düdüğü çaldı! ${CUPS[m.c].n} finali başladı: ${hT.name} - ${aT.name}.`:`Hakem düdüğü çaldı! ${hT.name} - ${aT.name} maçı ${hT.stadium}'da başladı.`,'info');
   if(ko&&ko.first)feed(`İlk maç ${aT.short} ${ko.first.a}-${ko.first.h} ${hT.short} bitmişti.`,'info');
+  if(isFut()){LM.meR=0;LM.mom=null;LM.auto=false;}
   openLive();
 }
 const minLabel=m=>m>90?`90+${m-90}'`:`${m}'`;
@@ -1171,8 +1181,8 @@ const scorerRow=r=>(r.hg||r.ag)?`<div class="fx-sc"><span class="h">${scorerText
 function feed(t,type='info'){if(!LM)return;LM.feed.unshift({m:LM.min,t,type});if(LM.feed.length>80)LM.feed.length=80;}
 function liveTeams(){return [T(LM.h),T(LM.a)];}
 function liveStep(){
-  if(!LM||LM.done)return;
-  LM.min++;
+  if(!LM||LM.done||LM.mom)return;
+  LM.min++;if(isFut())meLiveSub();
   const [hT,aT]=liveTeams();
   [hT,aT].forEach(t=>{const dr=(15+PRESS[t.tactics.press].f+TEMPO[t.tactics.tempo].f)*1.5/90;
     t.lineup.forEach(id=>{LM.fit[id]=Math.max(20,LM.fit[id]-dr);LM.mins[id]=(LM.mins[id]||0)+1;});});
@@ -1203,7 +1213,8 @@ function liveStep(){
     else if(r<0.34)feed(flavor(t),'info');
   }
   if(LM.min===45){feed(`Devre arası. Skor: ${hT.short} ${LM.hg} - ${LM.ag} ${aT.short}`,'info');[hT,aT].forEach(t=>t.lineup.forEach(id=>LM.fit[id]=Math.min(100,LM.fit[id]+4)));LM.hold=1800/LM.speed;LM.ball={...LM.ball,tx:50,ty:50,q:[]};}
-  if(LM.min>=90+LM.added&&!LM.pending)endLive(); // verilen penaltı oynanmadan maç bitmez
+  if(isFut())quietMom();
+  if(LM.min>=90+LM.added&&!LM.pending&&!LM.mom)endLive(); // verilen penaltı oynanmadan maç bitmez
   updateLive();
 }
 function flavor(t){
@@ -1224,6 +1235,7 @@ function scoreGoal(s,t,scorer,as,kind){
 }
 function resolveSetPiece(pd){
   const s=pd.s,[hT,aT]=liveTeams(),t=s?aT:hT,o=s?hT:aT,taker=setTaker(t),gk=P(o.lineup[0]),gn=gk?gk.name:'kaleci',goalX=s===0?100:0;
+  if(isFut()&&taker.id===S.meId&&!LM.auto&&meOn()){openMom({k:pd.k,s});return;}
   if(pd.k==='pen'){
     const pg=clamp(0.76+(taker.ovr-(gk?gk.ovr:70))*0.004,0.62,0.88);
     LM.st.shots[s]++;LM.st.xg[s]+=0.76;
@@ -1251,7 +1263,8 @@ function liveShot(s,t,o,kind){
       ballTo(s,s===0?rnd(70,77):rnd(23,30),rnd(35,65));LM.freeze=900;return;}
   }
   const shooter=pickShooter(t),gk=P(o.lineup[0]);
-  const xg=clamp(-Math.log(Math.random()||.01)*(kind==='hd'?0.09:0.11),0.02,0.75);
+  let xg=clamp(-Math.log(Math.random()||.01)*(kind==='hd'?0.09:0.11),0.02,0.75);
+  if(isFut()&&!LM.mom){xg=momentHook(s,t,o,kind,shooter,xg);if(xg===true)return;}
   LM.st.shots[s]++;LM.st.xg[s]+=xg;LM.poss=s;
   const goalX=s===0?100:0;
   if(Math.random()<xg){
@@ -1313,7 +1326,7 @@ function coachLive(side,isUser){
   const cr=t.coach?t.coach.rating:65,windows=isUser?[56,64,71,78,85]:[60,70,80],limit=isUser?84+(cr-65)*0.25:92;
   if(windows.includes(LM.min)&&LM.subs[side]<maxSubs){
     let worst=-1,wf=999;
-    t.lineup.forEach((id,i)=>{if(i===0||LM.inj[id]||LM.off[id])return;const v=LM.fit[id]-(isUser&&my<their&&slots[i]==='DEF'&&LM.min>=70?8:0);if(v<wf){wf=v;worst=i;}});
+    t.lineup.forEach((id,i)=>{if(i===0||LM.inj[id]||LM.off[id])return;const v=LM.fit[id]-(isUser&&my<their&&slots[i]==='DEF'&&LM.min>=70?8:0)+(S.meId===id&&isFut()?5+S.me.trust*.15:0);if(v<wf){wf=v;worst=i;}});
     if(worst>0&&wf<limit){const b=bestBench(t,slots[worst]);if(b){doSub(side,worst,b.id,note);changed=true;}}
   }
   if(changed&&isUser)renderLiveCtrl();
@@ -1343,6 +1356,7 @@ function endLive(){
 function finishLive(){
   if(!LM||!LM.done)return;
   const [hT,aT]=liveTeams(),r=LM.result;
+  if(isFut())r.meB=LM.meR;
   applyRatings(r,hT,aT,LM.mins); // oyuna giren/çıkan herkes oynadığı dakikaya göre puanlanır
   for(const id in LM.inj){const p=P(+id);if(p){p.inj=LM.inj[id];p.injFresh=true;}}
   for(const id in LM.off){const p=P(+id);if(p){p.ban=1;p.banFresh=true;}} // kırmızı kart: bir maç ceza
@@ -1354,7 +1368,7 @@ function finishLive(){
   }
   closeLive();finishWeek(r);
 }
-function skipLive(){if(!LM)return;LM.hold=0;let g=0;while(!LM.done&&g++<200)liveStepSilent();updateLive();}
+function skipLive(){if(!LM)return;LM.auto=true;if(LM.mom)momPick(0);LM.hold=0;let g=0;while(!LM.done&&g++<200)liveStepSilent();updateLive();}
 function liveStepSilent(){liveStep();}
 /* --- canlı maç görünümü --- */
 function hexRgb(h){h=String(h).replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16)||0;return [n>>16&255,n>>8&255,n&255];}
@@ -1374,7 +1388,7 @@ function openLive(){
    <div class="live-grid">
     <div><div class="card" style="padding:8px"><canvas id="lv-canvas"></canvas></div><div class="card" id="lv-stats"></div></div>
     <div><div class="card" id="lv-ctrl"></div><div class="card"><h3>Canlı Anlatım</h3><div class="feed" id="lv-feed"></div></div></div>
-   </div></div></div>`;
+   </div></div><div id="lv-mom"></div></div>`;
   renderLiveCtrl();updateLive();
   LM.last=0;LM.raf=requestAnimationFrame(liveLoop);
 }
@@ -1397,6 +1411,7 @@ function updateLive(){
 }
 function renderLiveCtrl(){
   if(!LM)return;const el=document.getElementById('lv-ctrl');if(!el)return;
+  if(isFut())return meLiveCtrl(el);
   const u=userTeam(),side=LM.me;
   if(LM.done){const pn=LM.result&&LM.result.pen;el.innerHTML=`<h3>Maç Bitti</h3><p class="big" style="margin:4px 0 10px">${LM.hg} - ${LM.ag}${pn?` <span class="muted" style="font-size:16px">(pen. ${pn[0]}-${pn[1]})</span>`:''}</p><button class="primary" data-act="liveFinish" style="width:100%">Hafta sonuçlarına geç ▶</button>`;return;}
   const seg=(k,arr)=>`<div class="seg">${arr.map((o,i)=>`<button class="small ${u.tactics[k]===i?'on':''}" data-act="liveTactic" data-k="${k}" data-v="${i}">${o.n}</button>`).join('')}</div>`;
@@ -1420,9 +1435,9 @@ function renderLiveCtrl(){
 function liveLoop(ts){
   if(!LM)return;
   const dt=LM.last?Math.min(100,ts-LM.last):16;LM.last=ts;LM.t+=dt;
-  if(!LM.done&&!LM.paused){
+  if(!LM.done&&!LM.paused&&!LM.mom){
     if(LM.hold>0)LM.hold-=dt;
-    else{LM.acc+=dt;const per=MS_PER_MIN/LM.speed;let n=0;while(LM.acc>=per&&!LM.done&&LM.hold<=0&&n++<10){LM.acc-=per;liveStep();}}
+    else{LM.acc+=dt;const per=MS_PER_MIN/LM.speed;let n=0;while(LM.acc>=per&&!LM.done&&!LM.mom&&LM.hold<=0&&n++<10){LM.acc-=per;liveStep();}}
   }
   animate(dt);drawLive();
   LM.raf=requestAnimationFrame(liveLoop);
@@ -1449,12 +1464,13 @@ function animate(dt){
   if(LM.freeze>0){LM.freeze-=dt;if(LM.freeze<=0&&LM.goalSide!=null){b.tx=50;b.ty=50;b.x=50;b.y=50;b.q=[];LM.goalSide=null;LM.poss=1-LM.poss;}}
   const k=1-Math.exp(-dt*0.004*(LM.paused?0:Math.max(1,LM.speed*0.7)));
   b.x+=(b.tx-b.x)*k;b.y+=(b.ty-b.y)*k;
-  if(!LM.paused&&Math.hypot(b.tx-b.x,b.ty-b.y)<2){if(b.q&&b.q.length){const n=b.q.shift();b.tx=n[0];b.ty=n[1];if(n[2]!=null)LM.poss=n[2];}else if(!LM.done&&LM.freeze<=0&&LM.hold<=0)wander(LM.poss);}
+  if(!LM.paused&&Math.hypot(b.tx-b.x,b.ty-b.y)<2){if(b.q&&b.q.length){const n=b.q.shift();b.tx=n[0];b.ty=n[1];if(n[2]!=null)LM.poss=n[2];}else if(!LM.done&&LM.freeze<=0&&LM.hold<=0&&!LM.mom)wander(LM.poss);}
   const teams=liveTeams();
   if(!LM.pl){LM.pl=[];teams.forEach((t,s)=>{const bp=basePositions(t,s);t.lineup.forEach((id,i)=>LM.pl.push({s,i,x:bp[i][0],y:bp[i][1],ph:Math.random()*6}));});}
   const bases=teams.map((t,s)=>basePositions(t,s));
   let chase=[null,null],cd=[1e9,1e9];
   LM.pl.forEach((p,j)=>{if(p.i===0)return;const d=Math.hypot(p.x-b.x,p.y-b.y);if(d<cd[p.s]){cd[p.s]=d;chase[p.s]=j;}});
+  if(isFut()&&LM.mom){const j=LM.pl.findIndex(p=>p.s===LM.me&&p.i!==0&&teams[p.s].lineup[p.i]===S.meId);if(j>=0)chase[LM.me]=j;} // karar anında topa kullanıcının oyuncusu koşar
   const kp=1-Math.exp(-dt*0.0025*(LM.paused?0:Math.max(1,LM.speed*0.7)));
   LM.pl.forEach((p,j)=>{
     const [bx,by]=bases[p.s][p.i];
@@ -1486,6 +1502,7 @@ function drawLive(){
     c.beginPath();c.arc(X(p.x),Y(p.y),r,0,Math.PI*2);
     c.fillStyle=p.i===0?(p.s===0?'#f5c542':'#9be7ff'):k.fill;c.fill();
     c.lineWidth=2;c.strokeStyle=p.i===0?'#111':k.stroke;c.stroke();
+    if(isFut()&&lt[p.s].lineup[p.i]===S.meId){c.beginPath();c.arc(X(p.x),Y(p.y),r*1.7,0,Math.PI*2);c.lineWidth=3;c.strokeStyle='#f5c542';c.stroke();c.fillStyle='#fff';c.font=`700 ${Math.round(r*1.5)}px system-ui,sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(surname(meP().name),X(p.x),Y(p.y)-r*2.3);}
   });
   const b=LM.ball;
   c.beginPath();c.arc(X(b.x)+1.5,Y(b.y)+1.5,r*0.55,0,Math.PI*2);c.fillStyle='rgba(0,0,0,.35)';c.fill();
@@ -1601,7 +1618,7 @@ function startGame(teamId){
   addNews(`${u.name} kulübünün başkanı seçildiniz! Yönetimin beklentisi: ${u.expPos}. sıra.`);
   {const uc=cupOf(u.id);if(uc)addNews(`🌍 Bu sezon ${CUPS[uc].n}'nde oynayacağız! Katılım primi: ${money(CUPS[uc].prize.part)}.`);}
   UI.tab='overview';UI.modal=null;UI.tour=0;
-  save();render();
+  ensureAcademy();save();render();
 }
 function createTeam(){
   const f=UI.form,v=k=>String(f[k]??'').trim();
@@ -1656,7 +1673,7 @@ function saveTeam(){
   UI.set.tid=null;toast('Kulüp güncellendi');save();render();
 }
 function savePlayer(){
-  const p=P(UI.set.pid);if(!p)return;const g=id=>document.getElementById(id).value.trim();
+  const isNew=UI.set.pid==='new',p=isNew?{teamId:null}:P(UI.set.pid);if(!p)return;const g=id=>document.getElementById(id).value.trim();
   const name=g('ed-name');if(name.length<2)return toast('İsim en az 2 karakter olmalı');
   const pos=validPos(g('ed-pos')),age=Math.round(+g('ed-age')),ovr=Math.round(+g('ed-ovr')),pot=Math.round(+g('ed-pot'));
   if(!(age>=15&&age<=45))return toast('Yaş 15-45 arası olmalı');if(!(ovr>=30&&ovr<=99))return toast('Güç 30-99 arası olmalı');
@@ -1666,15 +1683,16 @@ function savePlayer(){
     if(nt!=null&&teamPlayers(nt).length>=40)return toast(`${T(nt).name} kadrosu dolu (40)`);
   }
   const alt=[...document.querySelectorAll('[data-edalt]:checked')].map(x=>x.dataset.edalt).filter(x=>x!==pos&&pos!=='KL');
+  if(isNew){Object.assign(p,{id:S.nextId++,fit:100,goals:0,apps:0,asts:0,made:1,ovr0:ovr,b:nt!=null?lgBase(T(nt).lg):(S.base||62)});S.players.push(p);}
   const pot0=p.pot;Object.assign(p,{name,pos,age,ovr,pot:Math.max(ovr,Number.isFinite(pot)?clamp(pot,30,99):ovr),alt});if(p.cap||p.pot!==pot0)p.cap=p.pot;
   p.value=playerValue(p);p.wage=wageOf(p.value);p.inj=0;p.ban=0;
   if(nt!==old){p.teamId=nt;
     if(old!=null){const o=T(old);o.lineup=o.lineup.map(x=>x===p.id?null:x);ensureLineup(o);o.mean=teamMeanOf(o);}
     if(nt!=null){const n=T(nt);n.mean=teamMeanOf(n);}
-    addNews(`✏️ ${p.name} → ${nt!=null?T(nt).name:'serbest oyuncu'} (düzenleme)`);}
+    addNews(isNew?`➕ ${p.name} (${p.pos}, ${p.ovr}) ${nt!=null?T(nt).name+' kadrosuna':'serbest oyunculara'} eklendi.`:`✏️ ${p.name} → ${nt!=null?T(nt).name:'serbest oyuncu'} (düzenleme)`);}
   else if(p.teamId!=null)T(p.teamId).mean=teamMeanOf(T(p.teamId));
   if(p.teamId===S.userTeamId)ensureLineup(userTeam());
-  UI.set.pid=null;toast('Oyuncu güncellendi');save();render();
+  UI.set.pid=null;toast(isNew?`${p.name} eklendi`:'Oyuncu güncellendi');save();render();
 }
 const askingPrice=p=>p.teamId==null?0:+(p.value*1.3).toFixed(2);
 const signingFee=p=>p.teamId==null?+(p.value*0.25).toFixed(2):0;
@@ -1688,13 +1706,13 @@ function movePlayer(p,to,fee){
 }
 // satan kulüp: kadrosu dar değilse, yıldızını kendinden küçük kulübe kolay kolay vermez
 function sellerOk(s,b,p){
-  if(s.id===S.userTeamId)return false;const sq=teamPlayers(s.id);if(sq.length<=19)return false;
+  if(s.id===S.userTeamId&&!isFut())return false;const sq=teamPlayers(s.id);if(sq.length<=19)return false;
   const top=sq.map(x=>x.ovr).sort((a,c)=>c-a)[2]??0;if(p.ovr>=top&&b.rep<s.rep+4)return false;
   return b.rep>=s.rep-4||Math.random()<0.15;
 }
 function aiWindow(kind){
-  const uid=S.userTeamId,deals=[],share=kind==='yaz'?0.6:0.3,byPos={KL:[],DEF:[],OS:[],FV:[]},need={KL:1,DEF:4,OS:4,FV:2};
-  for(const p of S.players){if(p.teamId===uid||p.retired||p.age>33)continue;byPos[p.pos].push(p);}
+  const uid=isFut()?-1:S.userTeamId,deals=[],share=kind==='yaz'?0.6:0.3,byPos={KL:[],DEF:[],OS:[],FV:[]},need={KL:1,DEF:4,OS:4,FV:2};
+  for(const p of S.players){if(p.teamId===uid||p.retired||p.age>33||isMe(p))continue;byPos[p.pos].push(p);}
   for(const k in byPos)byPos[k].sort((a,b)=>b.ovr-a.ovr);
   const moved=new Set();
   for(const t of shuffle(S.teams.filter(t=>t.id!==uid))){
@@ -1710,7 +1728,7 @@ function aiWindow(kind){
       movePlayer(p,t.id,fee);moved.add(p.id);spend-=fee;deals.push({p,from,to:t.id,fee});
     }
     // kadro şiştiyse en az işe yarayan serbest bırakılır
-    while(teamPlayers(t.id).length>28){const w=teamPlayers(t.id).filter(p=>!moved.has(p.id)).sort((a,b)=>(a.ovr-a.age*0.3)-(b.ovr-b.age*0.3))[0];if(!w)break;movePlayer(w,null,0);}
+    while(teamPlayers(t.id).length>28){const w=teamPlayers(t.id).filter(p=>!moved.has(p.id)&&!isMe(p)).sort((a,b)=>(a.ovr-a.age*0.3)-(b.ovr-b.age*0.3))[0];if(!w)break;movePlayer(w,null,0);}
   }
   S.teams.forEach(t=>{if(t.id!==uid&&teamPlayers(t.id).length<20)fillSquad(t,t.mean-6,20,true);if(t.id!==uid)ensureLineup(t);t.mean=teamMeanOf(t);});
   // serbest oyuncu havuzu şişmesin
@@ -1803,7 +1821,7 @@ function hireCoach(i){
 const stadiumCost=t=>+(5+t.capacity/10000*1.5).toFixed(1);
 const facilityCost=t=>4*t.facility;
 const ACTIONS={
-  tab:d=>{UI.tab=d.v;UI.sale=null;render();window.scrollTo(0,0);},
+  tab:d=>{UI.tab=d.v;if(UI.set.pid==='new')UI.set.pid=null;UI.sale=null;render();window.scrollTo(0,0);},
   play:d=>playWeek(d.quick||undefined),
   simNext:()=>simTo(1e9,true),
   simTo:d=>simTo(+d.k,false),
@@ -1820,11 +1838,11 @@ const ACTIONS={
   saveTeam:()=>saveTeam(),
   cancelMove:d=>{const t=T(+d.id);delete t.nextLg;save();render();},
   closeModal:()=>{UI.modal=null;render();},
-  startMenu:d=>{UI.start=d.v;UI.league=UI.league||leagueList()[0].key;if((d.v==='pick'||d.v==='create')&&(!S||S.userTeamId!=null||S.world!==worldOf(UI.league)))newWorld(UI.league);render();window.scrollTo(0,0);},
+  startMenu:d=>{UI.start=d.v;UI.league=UI.league||leagueList()[0].key;if((d.v==='pick'||d.v==='create'||d.v==='player')&&(!S||S.userTeamId!=null||S.world!==worldOf(UI.league)))newWorld(UI.league);render();window.scrollTo(0,0);},
   league:d=>{UI.league=d.v;if(!S||S.world!==worldOf(d.v))newWorld(d.v);UI.form.mode='';render();},
   lgView:d=>{UI.lgView=d.v;render();},
   cupView:d=>{UI.cupView=d.v;render();},
-  continue:()=>{S=UI.saved;migrateSave();fixInflation();applyCaps();save();UI.tab='overview';render();},
+  continue:()=>{S=UI.saved;migrateSave();fixInflation();applyCaps();ensureAcademy();save();UI.tab='overview';render();},
   pickTeam:d=>startGame(+d.id),
   create:()=>createTeam(),
   newGame:()=>{clearSave();UI.saved=null;S=null;UI.start='menu';UI.modal=null;UI.tour=null;render();},
@@ -1863,7 +1881,7 @@ document.addEventListener('change',e=>{
   if(el.dataset.tlg){moveTeam(+el.dataset.tlg,el.value);}
   if(el.dataset.mkt){UI.mkt[el.dataset.mkt]=el.type==='checkbox'?el.checked:el.value;render();}
   if(el.dataset.livesel&&LM){if(el.dataset.livesel==='out')LM.selOut=el.value;else LM.selIn=el.value;}
-  if(el.dataset.form){UI.form[el.dataset.form]=el.value;updatePreview();}
+  if(el.dataset.form){UI.form[el.dataset.form]=el.value;updatePreview();if(el.dataset.re)render();}
 });
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset.form){UI.form[el.dataset.form]=el.value;updatePreview();}});
 let toastTimer;
@@ -1873,7 +1891,7 @@ function toast(t){const el=document.getElementById('toast');el.innerHTML=`<div c
 const TOUR=[
  {tab:'overview',icon:'👋',title:'Hoş geldin Başkan!',text:`Artık kulübün senin. Amacın yönetimin <b>beklentisini</b> karşılamak, taraftarı mutlu etmek ve kasayı batırmamak. Bu kısa turda oyunun nasıl oynandığını göstereceğim. Üstteki çubukta bütçeni, taraftar memnuniyetini, üye desteğini ve lig sıranı her zaman görürsün.`},
  {tab:'tactics',icon:'📋',title:'1. Taktiğini kur',text:`<b>Taktik</b> sekmesinde diziliş seç, ilk 11'i belirle ve oyun anlayışı, pres ve tempoyu ayarla. Bunlar sonucu gerçekten etkiler. Güçlü rakibe karşı defansif oynamak puan getirebilir. Bazı oyuncuların yan mevkisi de vardır (ör. DEF/OS); orada da iyi oynarlar. Turuncu çerçeveli oyuncu o mevkide oynayamaz ve güç kaybeder. Sağdaki <b>Rakip Analizi</b> iki takımın gol beklentisini (xG) gösterir. <b>Teknik Direktör Yetkisi</b> kutusundan maç içi değişiklikleri ve maç öncesi ilk 11'i hocaya bırakabilirsin.`},
- {tab:'squad',icon:'👥',title:'2. Kadronu tanı',text:`<b>Kadro</b> sekmesinde her oyuncunun gücü, potansiyeli ve <b>kondisyonu</b> var. Her maçta oyunculara <b>maç puanı</b> verilir. İyi oynayanın gelişim çubuğu dolar ve <b>gücü artar</b>, sürekli kötü oynayanınki düşer. Gençler daha hızlı gelişir. Bir sezonu olağanüstü geçen oyuncunun (en az 20 maç, çok yüksek puan ortalaması) potansiyeli sezon sonunda 1 artar. Her maç oynayan oyuncu yorulur, yüksek pres ve hızlı tempo daha çok yorar. Kondisyonu düşenleri dinlendir. Maçlarda <b>sakatlık</b> olabilir: 🚑 işaretli oyuncu yazan hafta kadar oynayamaz. Oyuncu satmak için <b>Sat</b> butonunu kullan.`},
+ {tab:'squad',icon:'👥',title:'2. Kadronu tanı',text:`<b>Kadro</b> sekmesinde her oyuncunun gücü, potansiyeli ve <b>kondisyonu</b> var. <b>🌱 Altyapı</b> bölümünde yetişen gençleri görür, kimin A takıma çıkacağını sen seçersin. Her maçta oyunculara <b>maç puanı</b> verilir. İyi oynayanın gelişim çubuğu dolar ve <b>gücü artar</b>, sürekli kötü oynayanınki düşer. Gençler daha hızlı gelişir. Bir sezonu olağanüstü geçen oyuncunun (en az 20 maç, çok yüksek puan ortalaması) potansiyeli sezon sonunda 1 artar. Her maç oynayan oyuncu yorulur, yüksek pres ve hızlı tempo daha çok yorar. Kondisyonu düşenleri dinlendir. Maçlarda <b>sakatlık</b> olabilir: 🚑 işaretli oyuncu yazan hafta kadar oynayamaz. Oyuncu satmak için <b>Sat</b> butonunu kullan.`},
  {tab:'overview',icon:'📺',title:'3. Maçı canlı izle',text:`Hazır olunca üstteki <b>Maçı İzle ▶</b> butonuna bas. Maçını sahada canlı izlersin: anlatım, istatistik, gol anları. Maçta <b>frikik, serbest vuruş ve penaltı</b> anları, sakatlıklar ve kartlar olur. Kaleye yakın oynayan savunmacılar daha çok faul yapar, kaleciler çok nadir kart görür. İki sarı kart gören oyuncu <b>kırmızı kartla</b> atılır, takım eksik kalır ve oyuncu sonraki maçta cezalıdır. Duran topları takımın en iyi oyuncusu kullanır. Maç sırasında taktiği değiştirebilir ve <b>5 oyuncu değişikliği</b> yapabilirsin. Bir oyuncun sakatlanırsa maç durur, değişiklik yaparsın (ya da teknik direktöre bırakırsın). Hızı 1x-8x arası ayarlayabilir ya da <b>Sona atla</b> diyebilirsin. Maçı izlemek istemezsen <b>⏩</b> butonu sonucu direkt gösterir. <b>Takvim</b> sekmesinde hangi maçları canlı izleyeceğini işaretleyebilir, <b>⏭ İzlenecek maça geç</b> ya da <b>Buraya kadar geç</b> ile aradaki maçları izlemeden oynayabilirsin. <b>⚙ Ayarlar</b>'da izleme tercihini, takımların liglerini ve oyuncuları düzenleyebilirsin.`},
  {tab:'transfer',icon:'💸',title:'4. Transfer yap',text:`<b>Transfer</b> sekmesinde <b>bütün liglerden</b> (Süper Lig, TFF 1. Lig, Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Portekiz, Belçika, Hollanda ve Diğer Takımlar) ve serbest oyunculardan transfer yapabilirsin. Lig, mevki, bedel filtresi ve isim araması var. Unutma: oyuncuların maaşı <b>her hafta</b> kasadan düşer. Yıldız transferi taraftarı coşturur.`},
  {tab:'club',icon:'🏛',title:'5. Başkanlık kararları',text:`<b>Başkanlık</b> sekmesinde bilet fiyatını belirlersin. Pahalı bilet daha çok gelir getirir ama taraftarı küstürür. Ayrıca stadyumu büyütebilir, antrenman tesislerini geliştirebilir ve <b>teknik direktörü</b> değiştirebilirsin. Finans raporunda paranın nereye gittiğini görürsün.`},
@@ -1890,6 +1908,7 @@ function renderGuidePage(){
   return `<div class="wrap" style="max-width:820px"><div class="row between"><h2>Nasıl Oynanır?</h2><button data-act="startMenu" data-v="menu">← Geri</button></div>
    <div class="card"><div class="guide-step"><div class="n">0</div><div><b>Kulübünü seç ya da kur</b><p class="muted" style="margin:4px 0 0">Önce <b>zorluk seviyesini</b> seç (Kolay, Normal, Zor, Efsane): rakiplerin gücünü, bütçeni ve genel kurulda gereken desteği belirler. Sonra Süper Lig, TFF 1. Lig, Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Portekiz, Belçika ya da Hollanda liginden gerçek bir kulübün başkanı ol. Süper Lig'in son 3'ü 1. Lig'e düşer, 1. Lig'in ilk 3'ü çıkar. Avrupa kupalarındaki diğer kulüpler de oyunda: lig oynamazlar ama kupalarda rakibin olurlar. Bütün ligler aynı anda oynanır ve Avrupa kupalarında karşılaşır. İstersen adı, renkleri ve stadyumu sana ait yeni bir kulüp kur ve lige katıl.</p></div></div></div>
    ${TOUR.slice(1).map((s,i)=>`<div class="card"><div class="guide-step"><div class="n">${i+1}</div><div><b>${s.icon} ${s.title.replace(/^\d+\.\s*/,'')}</b><p class="muted" style="margin:4px 0 0">${s.text}</p></div></div></div>`).join('')}
+   <div class="card"><div class="guide-step"><div class="n">⚽</div><div><b>Futbolcu modu</b><p class="muted" style="margin:4px 0 0">Ana menüden <b>Futbolcu Olarak Başla</b>'yı seçersen başkan değil, tek bir oyuncu olursun. Takımı teknik direktör yönetir. Maçta top sana geldiğinde oyun durur ve ne yapacağını seçersin. İyi oynadıkça hocanın güveni artar, antrenmanla gelişir, daha büyük kulüplerden teklif alırsın. Kariyerin bitince son kulübünün başkanı olarak devam edebilirsin.</p></div></div></div>
    <div class="row" style="justify-content:center"><button class="primary" data-act="startMenu" data-v="pick">Hadi başlayalım →</button></div></div>`;
 }
 
@@ -1907,7 +1926,9 @@ function render(){
   const app=document.getElementById('app');
   document.body.classList.toggle('touring',UI.tour!=null);
   if(!S||S.userTeamId==null){app.innerHTML=renderStart();if(UI.start==='create')updatePreview();return;}
-  if(S.gameOver&&!UI.modal){app.innerHTML=renderGameOver();return;}
+  if(S.gameOver&&!UI.modal){app.innerHTML=isFut()?careerOver():renderGameOver();return;}
+  if(isFut()){const V={overview:vMe,train:vTrain,squad:vMates,calendar:vCalendar,league:vLeague,fixtures:vFixtures,europe:vEurope,transfer:vMeOffers,career:vCareer,settings:setGeneral};
+    app.innerHTML=futHeader()+`<div class="wrap main">${(V[UI.tab]||vMe)()}</div>`+renderModal();return;}
   const views={overview:vOverview,squad:vSquad,tactics:vTactics,calendar:vCalendar,league:vLeague,fixtures:vFixtures,europe:vEurope,transfer:vTransfer,club:vClub,settings:vSettings};
   app.innerHTML=renderHeader()+`<div class="wrap main">${(views[UI.tab]||vOverview)()}</div>`+renderModal()+renderTour();
 }
@@ -2020,9 +2041,10 @@ function vTactics(){
 function vSquad(){
   const u=userTeam(),sq=teamPlayers(u.id).sort((a,b)=>POS_ORDER[a.pos]-POS_ORDER[b.pos]||b.ovr-a.ovr);
   const sale=UI.sale?`<div class="card" style="border-color:var(--gold)"><div class="row between"><div><b>${esc(P(UI.sale.id).name)}</b> için <b>${esc(T(UI.sale.buyer).name)}</b> teklif yaptı: <b class="gold">${money(UI.sale.offer)}</b></div><div class="row"><button class="primary" data-act="confirmSale">Kabul et</button><button data-act="cancelSale">Reddet</button></div></div></div>`:'';
-  return `${sale}<div class="card"><div class="row between"><h3 style="margin:0">Kadro (${sq.length})</h3><span class="muted">Kadro değeri ${money(squadValue(u.id))} · Haftalık maaş ${money(weeklyWages(u))}</span></div>
+  const top=squadSeg()+(UI.set.pid==='new'?playerForm(blankPlayer(),true):'');if(UI.sq==='y')return top+vAcademy();
+  return `${top}${sale}<div class="card"><div class="row between"><h3 style="margin:0">Kadro (${sq.length})</h3><span class="muted">Kadro değeri ${money(squadValue(u.id))} · Haftalık maaş ${money(weeklyWages(u))}</span></div>
   <div class="tbl-wrap"><table><tr><th></th><th>Mevki</th><th>Oyuncu</th><th class="num">Yaş</th><th class="num">Güç</th><th class="num">Pot.</th><th title="Dolunca güç +1, boşalırsa -1">Gelişim</th><th class="num" title="Son 5 maçın puan ortalaması">Form</th><th class="num" title="Sezon puan ortalaması">Ort.</th><th>Kondisyon</th><th class="num">Maç</th><th class="num">Gol</th><th class="num">Asist</th><th class="num">Değer</th><th class="num">Maaş/hf</th><th></th></tr>
-  ${sq.map(p=>{const d=p.ovr-(p.ovr0??p.ovr);return `<tr><td>${u.lineup.includes(p.id)?'<span class="good" title="İlk 11">●</span>':''}</td><td style="white-space:nowrap">${posTags(p)}</td><td>${esc(p.name)}${p.real?'':' <span class="muted" style="font-size:11px">(altyapı)</span>'}${isOut(p)?` <span class="bad" style="font-size:11px" title="${p.inj>0?'Sakat':'Kırmızı kart cezalısı'}">${outTag(p)}</span>`:''}</td><td class="num">${p.age}</td><td class="num"><b>${p.ovr}</b>${d?` <span class="${d>0?'good':'bad'}" style="font-size:11px">${d>0?'▲'+d:'▼'+(-d)}</span>`:''}</td><td class="num muted">${p.pot}</td><td>${progBar(p)}</td><td class="num">${rBadge(formOf(p))}</td><td class="num">${rBadge(avgRating(p))}</td><td><div class="row" style="gap:6px;flex-wrap:nowrap">${bar(p.fit)}<span class="muted" style="font-size:11px">${p.fit}</span></div></td><td class="num">${p.apps}</td><td class="num">${p.goals}</td><td class="num">${p.asts||0}</td><td class="num">${money(p.value)}</td><td class="num">${money(p.wage/1000)}</td><td><button class="small danger" data-act="sell" data-id="${p.id}">Sat</button></td></tr>`;}).join('')}
+  ${sq.map(p=>{const d=p.ovr-(p.ovr0??p.ovr);return `<tr><td>${u.lineup.includes(p.id)?'<span class="good" title="İlk 11">●</span>':''}</td><td style="white-space:nowrap">${posTags(p)}</td><td>${esc(p.name)}${p.real||p.made?'':' <span class="muted" style="font-size:11px">(altyapı)</span>'}${isOut(p)?` <span class="bad" style="font-size:11px" title="${p.inj>0?'Sakat':'Kırmızı kart cezalısı'}">${outTag(p)}</span>`:''}</td><td class="num">${p.age}</td><td class="num"><b>${p.ovr}</b>${d?` <span class="${d>0?'good':'bad'}" style="font-size:11px">${d>0?'▲'+d:'▼'+(-d)}</span>`:''}</td><td class="num muted">${p.pot}</td><td>${progBar(p)}</td><td class="num">${rBadge(formOf(p))}</td><td class="num">${rBadge(avgRating(p))}</td><td><div class="row" style="gap:6px;flex-wrap:nowrap">${bar(p.fit)}<span class="muted" style="font-size:11px">${p.fit}</span></div></td><td class="num">${p.apps}</td><td class="num">${p.goals}</td><td class="num">${p.asts||0}</td><td class="num">${money(p.value)}</td><td class="num">${money(p.wage/1000)}</td><td><button class="small danger" data-act="sell" data-id="${p.id}">Sat</button></td></tr>`;}).join('')}
   </table></div><p class="muted" style="font-size:12px;margin:8px 0 0">Maçlarda iyi puan alan oyuncunun gelişim çubuğu dolar, dolunca gücü +1 olur. Sürekli kötü oynayanın çubuğu kırmızıya döner ve gücü düşer. Gençler daha hızlı gelişir. ▲/▼ sezon başına göre değişim.</p></div>`;
 }
 function progBar(p){
@@ -2203,12 +2225,12 @@ function setGeneral(){
     <div class="muted" style="font-size:12px;margin:10px 0 4px">Canlı maçın başlangıç hızı</div>
     <div class="seg">${[1,2,4,8].map(v=>`<button class="small ${st.speed===v?'on':''}" data-act="setSpeed" data-v="${v}">${v}x</button>`).join('')}</div>
     <label class="row" style="gap:8px;margin-top:12px;cursor:pointer;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" data-act="setReport" ${st.report?'checked':''}> <span>İzlemeden oynanan maçtan sonra maç raporunu göster <span class="muted" style="font-size:11px">(kapalıysa sadece kısa bir bildirim çıkar)</span></span></label></div>
-   <div class="card"><h3>Teknik Direktör</h3>
+   <div class="card" ${isFut()?'hidden':''}><h3>Teknik Direktör</h3>
     <label class="row" style="gap:8px;cursor:pointer;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" data-act="autoSubs" ${u.autoSubs?'checked':''}> Maç içinde değişiklikleri teknik direktör yapsın</label>
     <label class="row" style="gap:8px;cursor:pointer;margin-top:6px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" data-act="autoXI" ${u.autoXI?'checked':''}> Her maçtan önce ilk 11'i teknik direktör seçsin</label>
     <p class="muted" style="font-size:12px">Çok maçı izlemeden geçiyorsan ilk 11'i hocaya bırakmak yorgun oyuncuların dinlenmesini sağlar.</p></div>
    <div class="card"><h3>Oyun</h3><p class="muted" style="font-size:12px">Zorluk: <b>${diffOf().n}</b> · Kayıt boyutu ≈ ${Math.round(JSON.stringify(S).length/1024)} KB (tarayıcıda saklanır)</p>
-    <div class="row"><button data-act="tour" data-v="0">📖 Rehberi göster</button><button class="danger" data-act="resetConfirm">Yeni Oyun</button></div></div></div>`;
+    <div class="row">${isFut()?'':'<button data-act="tour" data-v="0">📖 Rehberi göster</button>'}<button class="danger" data-act="resetConfirm">Yeni Oyun</button></div></div></div>`;
 }
 const lgShort=k=>lgName(k).replace(/ 20\d\d-\d\d$/,'').replace('Trendyol ','');
 function setTeams(){
@@ -2232,21 +2254,24 @@ function teamSelect(id,cur,withFree){
   const lgs=Object.keys(S.lgs);
   return `<select id="${id}">${withFree?`<option value="" ${cur==null?'selected':''}>Serbest oyuncu (takımsız)</option>`:''}${lgs.map(k=>`<optgroup label="${esc(S.lgs[k].name)}">${lgTeams(k).sort((a,b)=>a.name.localeCompare(b.name,'tr')).map(t=>`<option value="${t.id}" ${cur===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</optgroup>`).join('')}</select>`;
 }
-function setPlayers(){
-  const q=String(UI.set.q||'').trim().toLocaleLowerCase('tr'),tf=UI.set.team,lgs=Object.keys(S.lgs);
-  let list=S.players.filter(p=>(!tf||(tf==='free'?p.teamId==null:String(p.teamId)===tf))&&(!q||p.name.toLocaleLowerCase('tr').includes(q)));
-  const total=list.length;list=list.sort((a,b)=>tf?(POS_ORDER[a.pos]-POS_ORDER[b.pos]||b.ovr-a.ovr):b.ovr-a.ovr).slice(0,100);
-  const ep=UI.set.pid!=null?P(UI.set.pid):null;
-  const edit=ep?`<div class="card" style="border-color:var(--gold)"><h3>✏️ ${esc(ep.name)} düzenle</h3><div class="grid g2" style="gap:10px">
+function playerForm(ep,isNew){
+  return `<div class="card" style="border-color:var(--gold)"><h3>${isNew?'➕ Yeni oyuncu ekle':`✏️ ${esc(ep.name)} düzenle`}</h3><div class="grid g2" style="gap:10px">
      <label class="f">İsim<input id="ed-name" maxlength="32" value="${esc(ep.name)}"></label>
      <label class="f">Takım${teamSelect('ed-team',ep.teamId,true)}</label>
      <label class="f">Ana mevki<select id="ed-pos">${Object.keys(POS_NAME).map(k=>`<option value="${k}" ${ep.pos===k?'selected':''}>${POS_NAME[k]} (${k})</option>`).join('')}</select></label>
      <div class="f">Yan mevkiler<div class="row" style="gap:10px;margin-top:6px">${['DEF','OS','FV'].map(k=>`<label class="row" style="gap:4px"><input type="checkbox" data-edalt="${k}" ${(ep.alt||[]).includes(k)?'checked':''}> ${k}</label>`).join('')}</div></div>
      <label class="f">Yaş<input id="ed-age" type="number" min="15" max="45" value="${ep.age}"></label>
      <div class="row"><label class="f" style="flex:1">Güç<input id="ed-ovr" type="number" min="30" max="99" value="${ep.ovr}"></label><label class="f" style="flex:1">Potansiyel<input id="ed-pot" type="number" min="30" max="99" value="${ep.pot}"></label></div></div>
-     <p class="muted" style="font-size:12px">Değer ve maaş yeni güce ve yaşa göre yeniden hesaplanır. Takım değiştirmek bedelsizdir (transfer ücreti ödenmez).</p>
-     <div class="row"><button class="primary" data-act="savePlayer">Kaydet</button><button data-act="cancelEdit">Vazgeç</button></div></div>`:'';
-  return `${edit}<div class="card"><div class="row between"><h3 style="margin:0">Oyuncuları Yönet</h3><span class="muted" style="font-size:12px">${total} oyuncu${total>100?' · ilk 100 gösteriliyor':''}</span></div>
+     <p class="muted" style="font-size:12px">${isNew?'Değer ve maaş güce ve yaşa göre hesaplanır. Oyuncu seçtiğin takıma bedelsiz katılır; istersen başka bir takıma ya da serbest oyunculara da ekleyebilirsin.':'Değer ve maaş yeni güce ve yaşa göre yeniden hesaplanır. Takım değiştirmek bedelsizdir (transfer ücreti ödenmez).'}</p>
+     <div class="row"><button class="primary" data-act="savePlayer">${isNew?'Oyuncuyu ekle':'Kaydet'}</button><button data-act="cancelEdit">Vazgeç</button></div></div>`;
+}
+function setPlayers(){
+  const q=String(UI.set.q||'').trim().toLocaleLowerCase('tr'),tf=UI.set.team,lgs=Object.keys(S.lgs);
+  let list=S.players.filter(p=>(!tf||(tf==='free'?p.teamId==null:String(p.teamId)===tf))&&(!q||p.name.toLocaleLowerCase('tr').includes(q)));
+  const total=list.length;list=list.sort((a,b)=>tf?(POS_ORDER[a.pos]-POS_ORDER[b.pos]||b.ovr-a.ovr):b.ovr-a.ovr).slice(0,100);
+  const ep=UI.set.pid==='new'?blankPlayer():UI.set.pid!=null?P(UI.set.pid):null;
+  const edit=ep?playerForm(ep,UI.set.pid==='new'):'';
+  return `${edit}<div class="card"><div class="row between"><h3 style="margin:0">Oyuncuları Yönet</h3><button class="small primary" data-act="addPlayer">➕ Oyuncu Ekle</button><span class="muted" style="font-size:12px">${total} oyuncu${total>100?' · ilk 100 gösteriliyor':''}</span></div>
     <div class="row" style="margin:10px 0">
      <input data-sf="q" type="search" placeholder="Oyuncu adı ara…" value="${esc(UI.set.q||'')}" style="width:200px">
      <select data-sf="team"><option value="">Tüm takımlar</option><option value="free" ${tf==='free'?'selected':''}>Serbest oyuncular</option><option value="${S.userTeamId}" ${tf===String(S.userTeamId)?'selected':''}>★ ${esc(userTeam().name)}</option>${lgs.map(k=>`<optgroup label="${esc(S.lgs[k].name)}">${lgTeams(k).sort((a,b)=>a.name.localeCompare(b.name,'tr')).map(t=>`<option value="${t.id}" ${tf===String(t.id)?'selected':''}>${esc(t.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>
@@ -2255,7 +2280,8 @@ function setPlayers(){
     ${list.map(p=>{const t=p.teamId!=null?T(p.teamId):null;return `<tr class="${p.teamId===S.userTeamId?'me':''}"><td style="white-space:nowrap">${posTags(p)}</td><td>${esc(p.name)}</td><td>${t?`<div class="row" style="gap:6px;flex-wrap:nowrap">${crest(t,18)}${esc(t.short)}</div>`:'<span class="muted">Serbest</span>'}</td><td class="num">${p.age}</td><td class="num"><b>${p.ovr}</b></td><td class="num muted">${p.pot}</td><td class="num">${money(p.value)}</td><td><button class="small" data-act="editPlayer" data-id="${p.id}">✏️ Düzenle</button></td></tr>`;}).join('')}</table></div></div>`;
 }
 function renderModal(){
-  const m=UI.modal;if(!m)return'';
+  const m=UI.modal||(isFut()&&S.me.ev?{type:'mev'}:null);if(!m)return'';
+  if(isFut()&&['mev','retire','season'].includes(m.type))return meModal(m);
   let body='';
   if(m.type==='report'){
     const rep=S.lastReport,u=userTeam();
@@ -2276,9 +2302,10 @@ function renderModal(){
       ${r.motm?`<p>⭐ Maçın oyuncusu: <b>${esc(r.motm.name)}</b> (${esc(r.motm.team)}) · ${rBadge(r.motm.r)}</p>`:''}
       ${r.rt?`<h3 style="margin-top:12px">Oyuncu Puanları</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 14px;font-size:13px">${r.rt.map(x=>`<div class="row between" style="flex-wrap:nowrap"><span>${posTag(x.pos)} ${esc(x.n)}</span>${rBadge(x.r)}</div>`).join('')}</div>`:''}
       ${r.chg&&r.chg.length?`<h3 style="margin-top:12px">Güç Değişimleri</h3>${r.chg.map(c=>`<div>${c.to>c.from?'📈':'📉'} ${esc(c.name)}: ${c.from} → <b class="${c.to>c.from?'good':'bad'}">${c.to}</b></div>`).join('')}`:''}`;}
+    if(isFut()&&rep.my&&!rep.my.bye)body=body.replace('</h2>','</h2>'+meReportTop());
     const others=rep.others||[];
     body+=`${others.length?`<h3 style="margin-top:14px">Diğer Maçlar${rep.isL?'':' · '+esc(CUPS[rep.my.m.c].n)}</h3>`:''}${others.map(r=>`<div class="fixture"><span class="h">${esc(T(r.h).name)}</span><span class="r">${r.hg}-${r.ag}${r.pen?` <span class="muted" style="font-size:11px">(p ${r.pen[0]}-${r.pen[1]})</span>`:''}</span><span>${esc(T(r.a).name)}</span></div>`).join('')}
-      ${rep.my?(rep.isL?`<p class="muted" style="margin-top:12px">Haftalık: gelir ${money(rep.my.fin.tv+rep.my.fin.gate)} · maaş gideri ${money(rep.my.fin.wages)} · Lig sıralaması: ${posOf(u.id)}.</p>`:`<p class="muted" style="margin-top:12px">Avrupa gecesi: bilet geliri ${money(rep.my.fin.gate)} · maç primi kasaya eklendi.</p>`):''}`;
+      ${rep.my&&!isFut()?(rep.isL?`<p class="muted" style="margin-top:12px">Haftalık: gelir ${money(rep.my.fin.tv+rep.my.fin.gate)} · maaş gideri ${money(rep.my.fin.wages)} · Lig sıralaması: ${posOf(u.id)}.</p>`:`<p class="muted" style="margin-top:12px">Avrupa gecesi: bilet geliri ${money(rep.my.fin.gate)} · maç primi kasaya eklendi.</p>`):''}`;
   }else if(m.type==='season'){
     const ls=S.lastSeason;
     body=`<h2>${ls.season}. Sezon Sona Erdi</h2>
@@ -2291,14 +2318,14 @@ function renderModal(){
      ${ls.reelected?`<p class="good"><b>Güvenoyu aldın! Başkanlığın devam ediyor.</b></p>
        ${ls.retired.length?`<p class="muted">Futbolu bırakanlar: ${ls.retired.map(esc).join(', ')}</p>`:''}
        ${(ls.great||[]).length?`<p>🌟 Olağanüstü sezon, potansiyeli 1 artanlar: ${ls.great.map(x=>`<b>${esc(x.n)}</b> (ortalama ${x.r.toFixed(2)}, ${x.o}/${x.p})`).join(', ')}</p>`:''}
-       ${ls.youth.length?`<p>Altyapıdan A takıma çıkanlar: ${ls.youth.map(p=>`${esc(p.name)} (${p.pos}, ${p.ovr}/${p.pot})`).join(', ')}</p>`:''}
+       ${(ls.up||[]).length?`<p class="muted">Kadro eksik kaldığı için teknik direktör A takıma aldı: ${ls.up.map(p=>`${esc(p.name)} (${p.pos}, ${p.ovr})`).join(', ')}</p>`:''}${ls.youth.length?`<div class="stat" style="margin:10px 0;border-color:var(--gold)"><b>🌱 Altyapıya ${ls.youth.length} yeni genç geldi.</b><div style="font-size:13px;margin:4px 0 8px">${ls.youth.map(p=>`${esc(p.name)} (${p.pos}, ${p.ovr}/${p.pot})`).join(', ')}</div><button class="small primary" data-act="goAcad">A takıma kimleri alacağını seç</button></div>`:''}${(ls.yLeft||[]).length?`<p class="muted">19 yaşını geçip altyapıdan ayrılanlar: ${ls.yLeft.map(esc).join(', ')}</p>`:''}
        <p class="muted">Oyuncular bir yaş büyüdü; gençler gelişti, yaşlılar düştü. Yeni sezonda beklenti: <b>${userTeam().expPos}.</b> sıra.${cupOf(userTeam().id)?` Yeni sezonda <b>${CUPS[cupOf(userTeam().id)].n}</b>'nde oynayacağız!`:''}</p>`
       :`<p class="bad"><b>Genel kurul seni düşürdü. Başkanlığın sona erdi.</b></p>`}`;
   }else if(m.type==='batch'){
     const u=userTeam(),log=S.myLog||{},ks=Object.keys(log).map(Number).filter(k=>k>=m.from&&k<m.to).sort((a,b)=>a-b);
     let w=0,d=0,l=0;const rows=ks.map(k=>{const e=log[k],gf=e.h===u.id?e.hg:e.ag,ga=e.h===u.id?e.ag:e.hg;gf>ga?w++:gf<ga?l++:d++;
       return `<div class="muted" style="font-size:11px;margin-top:6px">${e.c==='L'?esc(e.label):`<span class="cup-chip" style="background:${CUPS[e.c].c}">${CUPS[e.c].s}</span> ${esc(e.label.split(' · ').slice(1).join(' · '))}`}</div><div class="fixture me"><span class="h">${esc(T(e.h).name)}</span><span class="r ${gf>ga?'good':gf<ga?'bad':''}">${e.hg}-${e.ag}${e.pen?` <span class="muted" style="font-size:11px">(p ${e.pen[0]}-${e.pen[1]})</span>`:''}</span><span>${esc(T(e.a).name)}</span></div>`;}).join('');
-    body=`<h2>⏩ ${ks.length} maç izlemeden geçildi</h2><p><b class="good">${w} galibiyet</b> · ${d} beraberlik · <b class="bad">${l} mağlubiyet</b> · Lig sırası: <b>${posOf(u.id)}.</b></p>${rows||'<p class="muted">Bu aralıkta maçın yoktu.</p>'}
+    body=`<h2>⏩ ${ks.length} maç izlemeden geçildi</h2><p><b class="good">${w} galibiyet</b> · ${d} beraberlik · <b class="bad">${l} mağlubiyet</b> · Lig sırası: <b>${posOf(u.id)}.</b></p>${isFut()&&S.me.bt?(()=>{const p=meP(),b=S.me.bt;return `<p>Sen: <b>${(p.apps||0)-b.ap}</b> maç · <b>${(p.goals||0)-b.g}</b> gol · <b>${(p.asts||0)-b.a}</b> asist · hoca güveni <b>${pct(S.me.trust)}</b></p>`;})():''}${rows||'<p class="muted">Bu aralıkta maçın yoktu.</p>'}
       <h3 style="margin-top:12px">Son Haberler</h3><ul class="news">${S.news.slice(0,6).map(n=>`<li>${esc(n.t)}</li>`).join('')}</ul>`;
   }else if(m.type==='reset'){
     return `<div class="modal-bg"><div class="modal"><h2>Yeni oyun?</h2><p>Mevcut kayıt silinecek ve bu geri alınamaz.</p><div class="row"><button class="danger" data-act="newGame">Evet, sil ve baştan başla</button><button data-act="closeModal">Vazgeç</button></div></div></div>`;
@@ -2321,6 +2348,7 @@ function diffPicker(){
 }
 function renderStart(){
   if(UI.start==='guide')return renderGuidePage();
+  if(UI.start==='player'){if(isPool(UI.league))UI.league=leagueList()[0].key;return vStartPlayer();}
   if(UI.start==='pick'){
     const ts=lgTeams(UI.league).sort((a,b)=>b.mean-a.mean),cupNote=S.world==='real'?'<p class="muted" style="font-size:12px;margin:-4px 0 10px">Bütün ligler aynı anda oynanır: hangi takımı seçersen seç diğer liglerden transfer yapabilir, sezon sonu sıralamana göre Şampiyonlar Ligi, Avrupa Ligi ya da Konferans Ligi\'nde oynayabilirsin. İlk sezon kupaya katılım takım gücüne göre belirlenir.</p>':'';
     return `<div class="wrap"><div class="row between"><h2>Takımını Seç</h2><button data-act="startMenu" data-v="menu">← Geri</button></div>${leagueTabs(true)}
@@ -2346,10 +2374,11 @@ function renderStart(){
   const sv=UI.saved,su=sv?sv.teams.find(t=>t.id===sv.userTeamId):null;
   return `<div class="wrap"><div class="hero"><img class="logo" src="${LOGO_BIG}" alt="Başkan logosu" width="230" height="230"><h1>BAŞKAN <span style="color:var(--gold)">FUTBOL</span></h1><p class="muted">Kulübünü yönet, taktiğini kur, maçları canlı izle, genel kuruldan güvenoyu al.</p></div>
    <div class="grid g2" style="max-width:820px;margin:0 auto">
-    ${su?`<div class="card teamcard" data-act="continue">${crest(su,48)}<div><b>Devam Et</b><div class="muted">${esc(su.name)} · ${esc(sv.lgs&&sv.lgs[su.lg]?sv.lgs[su.lg].name:sv.leagueName)} · Sezon ${sv.season}</div></div></div>`:''}
+    ${su?`<div class="card teamcard" data-act="continue">${crest(su,48)}<div><b>Devam Et</b><div class="muted">${sv.mode==='futbolcu'?`⚽ ${esc((sv.players.find(p=>p.id===sv.meId)||{}).name||'')} · `:''}${esc(su.name)} · ${esc(sv.lgs&&sv.lgs[su.lg]?sv.lgs[su.lg].name:sv.leagueName)} · Sezon ${sv.season}</div></div></div>`:''}
     <div class="card teamcard" data-act="startMenu" data-v="guide"><div class="big">📖</div><div><b>Nasıl Oynanır?</b><div class="muted">2 dakikada oyunun kuralları</div></div></div>
     <div class="card teamcard" data-act="startMenu" data-v="pick"><div class="big">🏟</div><div><b>Gerçek Takımla Başla</b><div class="muted">Süper Lig, TFF 1. Lig, Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Portekiz, Belçika ya da Hollanda kulüplerinden birinin başkanı ol</div></div></div>
     <div class="card teamcard" data-act="startMenu" data-v="create"><div class="big">✏️</div><div><b>Kendi Takımını Kur</b><div class="muted">Adı, renkleri, stadyumu sen seç ve lige katıl</div></div></div>
+    <div class="card teamcard" data-act="startMenu" data-v="player" style="border-color:var(--gold)"><div class="big">⚽</div><div><b>Futbolcu Olarak Başla</b><div class="muted">Kendi oyuncunu yarat, maçlarda kritik anlarda kararı ver, transfer ol, kupalar kazan</div></div></div>
    </div>
    ${sv?'<p class="muted" style="text-align:center;font-size:12px">Yeni oyun başlatırsan mevcut kaydın üzerine yazılır.</p>':''}
    ${Object.keys(DATA).length?'':'<p class="warn" style="text-align:center;font-size:12px">takimlar.js bulunamadı, sadece kurgusal lig kullanılabilir. Dosyayı baskan.html ile aynı klasöre koy.</p>'}</div>`;
@@ -2361,11 +2390,443 @@ function updatePreview(){
   el.innerHTML=`${crest(t,110)}<div style="margin-top:12px;font-size:20px;font-weight:800">${esc(f.name||'Kulübün')}</div><div class="muted">${esc(f.city||'Şehir')} · ${esc(f.stadium||'Stadyum')}</div><div class="muted" style="font-size:12px;margin-top:6px">${esc(lgName(UI.league))}</div>`;
 }
 
+/* ======================= ALTYAPI (başkan modu) ======================= */
+// Adaylar S.academy'de durur, S.players'a ancak başkan A takıma alınca girer: transfer piyasasında görünmez, kimse satın alamaz.
+const youthMean=t=>t.mean-14+t.facility*2;
+function newYouth(t,n){
+  const ps=shuffle(['KL','DEF','OS','FV']),out=[];
+  for(let i=0;i<n;i++){const p=newPlayer(ps[i]||pick(['DEF','DEF','OS','OS','FV','FV','KL']),youthMean(t),t.id,16,18);
+    p.teamId=null;p.pot=Math.round(clamp(softPot(p.pot+t.facility*2),p.ovr,94));p.value=playerValue(p);p.wage=wageOf(p.value);p.ovr0=p.ovr;out.push(p);}
+  return out;
+}
+function ensureAcademy(){if(isFut()||S.academy||S.userTeamId==null)return;S.academy=newYouth(userTeam(),4+userTeam().facility);}
+// Sezon sonu: bekleyen adaylar bir yaş büyür ve gelişir, 19'unu geçen ayrılır, yeni nesil gelir
+function academyYear(t){
+  const left=[];S.academy=(S.academy||[]).filter(p=>{p.age++;p.ovr=Math.min(p.pot,p.ovr+rint(1,3)+(Math.random()<t.facility*0.15?1:0));p.ovr0=p.ovr;p.value=playerValue(p);p.wage=wageOf(p.value);
+    if(p.age>19){p.teamId=null;S.players.push(p);left.push(p.name);return false;}return true;});
+  const fresh=newYouth(t,3+t.facility);S.academy=S.academy.concat(fresh).sort((a,b)=>b.pot-a.pot).slice(0,14);
+  return {left,fresh:fresh.filter(p=>S.academy.includes(p))};
+}
+// Kadro boş kalmasın: mevki eksiği varsa önce altyapıdan, orada da yoksa yeni gençlerle tamamlanır
+function academyFill(t){
+  const up=[];const c={KL:0,DEF:0,OS:0,FV:0};teamPlayers(t.id).forEach(p=>c[p.pos]++);
+  for(const pos in MIN_POS)while(c[pos]<MIN_POS[pos]){const i=S.academy.findIndex(p=>p.pos===pos);if(i<0)break;const p=S.academy.splice(i,1)[0];p.teamId=t.id;S.players.push(p);up.push(p);c[pos]++;}
+  return up.concat(fillSquad(t,youthMean(t),16,true));
+}
+function acadPromote(id){
+  const i=(S.academy||[]).findIndex(p=>p.id===id);if(i<0)return;const u=userTeam(),p=S.academy[i];
+  if(teamPlayers(u.id).length>=MAX_SQUAD)return toast(`Kadro dolu (en fazla ${MAX_SQUAD} oyuncu). Önce oyuncu sat.`);
+  S.academy.splice(i,1);p.teamId=u.id;p.fit=100;S.players.push(p);u.mean=teamMeanOf(u);
+  addNews(`🌱 ${p.name} (${p.pos}, ${p.ovr}/${p.pot}) altyapıdan A takıma yükseldi.`);toast(`${p.name} artık A takımda`);save();render();
+}
+function acadRelease(id){
+  const i=(S.academy||[]).findIndex(p=>p.id===id);if(i<0)return;const p=S.academy.splice(i,1)[0];p.teamId=null;S.players.push(p);
+  toast(`${p.name} serbest bırakıldı`);save();render();
+}
+const squadSeg=()=>`<div class="seg" style="margin-bottom:12px"><button class="${UI.sq!=='y'?'on':''}" data-act="sqTab" data-v="a">A Takım</button><button class="${UI.sq==='y'?'on':''}" data-act="sqTab" data-v="y">🌱 Altyapı (${(S.academy||[]).length})</button><button data-act="addPlayer">➕ Oyuncu Ekle</button></div>`;
+function vAcademy(){
+  const u=userTeam(),L=(S.academy||[]).slice().sort((a,b)=>b.pot-a.pot||b.ovr-a.ovr),size=teamPlayers(u.id).length;
+  return `<div class="card"><div class="row between"><h3 style="margin:0">Altyapı Adayları (${L.length})</h3><span class="muted">A takım ${size}/${MAX_SQUAD} · Tesis <span class="stars">${'★'.repeat(u.facility)}</span></span></div>
+   <p class="muted" style="font-size:13px;margin:8px 0">Kimin A takıma çıkacağını sen seçiyorsun. Beklettiğin genç altyapıda gelişmeye devam eder ama <b>19 yaşını geçince ayrılır</b>. Altyapıdaki gençler maaş almaz ve maça çıkmaz.</p>
+   ${L.length?`<div class="tbl-wrap"><table><tr><th>Mevki</th><th>Oyuncu</th><th class="num">Yaş</th><th class="num">Güç</th><th class="num">Potansiyel</th><th class="num">Değer</th><th class="num">Maaş/hf</th><th></th></tr>
+   ${L.map(p=>`<tr><td style="white-space:nowrap">${posTags(p)}</td><td>${esc(p.name)}${p.age>=19?' <span class="warn" style="font-size:11px">son sezonu</span>':''}</td><td class="num">${p.age}</td><td class="num"><b>${p.ovr}</b></td><td class="num ${p.pot>=u.mean+4?'good':'muted'}"><b>${p.pot}</b></td><td class="num">${money(p.value)}</td><td class="num">${money(p.wage/1000)}</td>
+     <td style="white-space:nowrap"><button class="small primary" data-act="acadUp" data-id="${p.id}">⬆ A takıma al</button> <button class="small danger" data-act="acadOut" data-id="${p.id}">Gönder</button></td></tr>`).join('')}</table></div>`:'<p class="muted">Altyapıda aday kalmadı. Yeni nesil sezon sonunda gelir.</p>'}
+   <p class="muted" style="font-size:12px;margin:8px 0 0">Her sezon sonunda ${3+u.facility} yeni genç gelir. Antrenman tesislerini geliştirirsen (Başkanlık sekmesi) hem sayıları hem kaliteleri artar.</p></div>`;
+}
+const blankPlayer=()=>({name:'',teamId:S.userTeamId,pos:'OS',alt:[],age:20,ovr:70,pot:80});
+
+/* ======================= FUTBOLCU MODU ======================= */
+/* S.mode='futbolcu': kullanıcı tek bir oyuncudur (S.meId). S.userTeamId her zaman oyuncunun kulübüdür, böylece takvim, puan durumu,
+   kupalar ve canlı maç aynı çalışır; kulübü teknik direktör ve yapay zekâ yönetir. Kariyer verisi S.me içinde durur. */
+const isFut=()=>!!(S&&S.mode==='futbolcu');
+const isMe=p=>!!p&&isFut()&&p.id===S.meId;
+const meP=()=>P(S.meId);
+const selBonus=()=>(S.me.trust-50)/10; // hocanın güveni ilk 11 seçiminde ±5 güç eder
+const ATN={sut:'Şut',pas:'Pas',dri:'Dripling',sav:'Savunma',fiz:'Fizik',ref:'Refleks',poz:'Pozisyon alma',cik:'Kaleden çıkış',aya:'Ayakla oyun'};
+const ATW={FV:{sut:.4,dri:.25,pas:.12,sav:.03,fiz:.2},OS:{pas:.35,dri:.25,sut:.15,sav:.1,fiz:.15},DEF:{sav:.45,fiz:.25,pas:.15,dri:.1,sut:.05},KL:{ref:.35,poz:.3,cik:.15,aya:.05,fiz:.15}};
+const ATO={FV:{sut:4,dri:2,pas:-3,sav:-20,fiz:0},OS:{pas:4,dri:2,sut:-3,sav:-6,fiz:-2},DEF:{sav:4,fiz:3,pas:-4,dri:-7,sut:-14},KL:{ref:3,poz:1,cik:-2,aya:-10,fiz:0}};
+const UPG={fizyo:{n:'Fizyoterapist',i:'💆',c:.15,d:'Her hafta fazladan kondisyon toplarsın'},koc:{n:'Özel antrenör',i:'🏋️',c:.25,d:'Antrenmandan %35 fazla gelişirsin'},menajer:{n:'Süper menajer',i:'🤝',c:.35,d:'Daha çok kulüpten, daha yüksek maaşlı teklif gelir'},psiko:{n:'Zihinsel koç',i:'🧠',c:.4,d:'İyi maçlarda hocanın güveni daha hızlı artar, kötü maçlarda daha az düşer'}};
+const START={kolay:[70,93],normal:[66,91],zor:[62,89],efsane:[58,87]};
+const NEED={KL:1,DEF:4,OS:3,FV:2};
+const RBASE={KL:6.2,DEF:6.3,OS:6.45,FV:6.7}; // mevkinin olağan maç puanı: üstü hocanın güvenini artırır
+const meCalc=()=>{const w=ATW[meP().pos],a=S.me.at;return Object.keys(w).reduce((s,k)=>s+w[k]*a[k],0);};
+// Motor gücü değiştirdiyse (form, sezon sonu) özellikler aynı kadar kayar; ikisi hep tutarlı kalır
+function meSync(){const p=meP();if(!p||!S.me.at)return;const d=p.ovr-Math.round(meCalc());if(d)for(const k in S.me.at)S.me.at[k]=clamp(S.me.at[k]+d,15,99);}
+function meFromAt(){const p=meP(),n=Math.round(meCalc());if(n!==p.ovr){p.ovr=clamp(n,35,p.pot);p.value=playerValue(p);}}
+function chanceAt(t,pos,ovr){const r=teamPlayers(t.id).filter(p=>p.pos===pos&&!isMe(p)&&p.ovr>ovr+1).length;return r<NEED[pos]?0:r<NEED[pos]+2?1:2;}
+const CHN=[['good','İlk 11 adayı'],['warn','Rotasyon'],['bad','Zor: yedek beklersin']];
+const startOvr=()=>START[UI.diff||'normal'][0]+Math.round((clamp(+UI.form.page||18,16,21)-18)*1.5);
+
+function startCareer(tid){
+  const f=UI.form,name=String(f.pname||'').trim(),t=T(tid);
+  if(name.length<3)return toast('Önce futbolcunun adını yaz (en az 3 karakter)');
+  const pos=validPos(f.ppos||'FV'),age=clamp(Math.round(+f.page||18),16,21),num=clamp(Math.round(+f.pnum||(pos==='KL'?1:pos==='DEF'?4:pos==='OS'?8:9)),1,99),o=startOvr();
+  const p={id:S.nextId++,name,pos,age,ovr:o,pot:START[UI.diff||'normal'][1],teamId:tid,fit:100,goals:0,apps:0,made:1,b:lgBase(t.lg)};
+  p.alt=[];p.value=playerValue(p);p.wage=wageOf(p.value);S.players.push(p); // yan mevki yok: hoca seni hep kendi mevkinde oynatır
+  S.mode='futbolcu';S.meId=p.id;
+  S.me={num,trust:50,pop:3,cash:0,wage:p.wage,until:2,train:Object.keys(ATW[pos])[0],up:{},at:{},hist:[],tro:[],offers:[],ev:null,last:null,plan:null,sn:{rn:0,g:0,a:0}};
+  for(const k in ATW[pos])S.me.at[k]=o+ATO[pos][k];
+  {const d=o-meCalc();for(const k in S.me.at)S.me.at[k]+=d;}
+  startGame(tid);
+  t.budget=+(t.budget/diffOf().budget).toFixed(1);S.news=[];S.academy=null;
+  addNews(`⚽ Profesyonel kariyerin başladı! ${t.name} ile 2 sezonluk sözleşme imzaladın (haftalık ${money(p.wage/1000)}).`);
+  UI.tour=null;UI.tab='overview';save();render();window.scrollTo(0,0);
+}
+
+/* ---- Maç kadrosu ---- */
+function mePlan(){
+  const p=meP(),u=userTeam(),me=S.me;
+  if(isOut(p)){me.plan={st:'none',why:p.inj>0?'Sakatsın':'Cezalısın'};return;}
+  if(u.lineup.includes(p.id)){me.plan={st:'xi'};return;}
+  const c=clamp(.45+(me.trust-50)*.008+(p.ovr-u.mean)*.03,.08,.9);
+  me.plan=Math.random()<c?{st:'sub',min:rint(55,80)}:{st:'none',why:'Hoca seni kadroda düşünmedi'};
+}
+// Hızlı simülasyonda oyuna sonradan girme: giren kişi, çıkanın kalan dakikalarını ve bazı golleri devralır
+function simSub(t,side,ev,min){
+  const p=meP(),slots=slotsOf(t.formation);let out=null;
+  t.lineup.forEach((id,i)=>{const q=P(id);if(!q||slots[i]==='KL'&&p.pos!=='KL')return;const v=q.ovr+(slots[i]===p.pos?0:canPlay(p,slots[i])?15:60);if(!out||v<out.v)out={id,v};});
+  if(!out)return null;const w={FV:.28,OS:.12,DEF:.04,KL:0}[p.pos];
+  ev.forEach(e=>{if(e.side!==side||e.m<=min)return;
+    if(e.pid===out.id||(e.k!=='pen'&&e.k!=='fk'&&Math.random()<w)){P(e.pid).goals--;p.goals++;e.pid=p.id;e.name=p.name;if(e.aid===p.id)e.aid=null;}
+    else if(e.aid===out.id||(e.aid&&Math.random()<w)){const q=P(e.aid);if(q)q.asts=Math.max(0,(q.asts||0)-1);p.asts=(p.asts||0)+1;e.aid=p.id;}});
+  return {out:out.id,min};
+}
+
+/* ---- Hafta sonu: güven, ün, para, antrenman ---- */
+const TRAIN_FIT=5;
+function meWeek(my,isL,quiet){
+  const me=S.me,p=meP();if(!p||me.done)return;meSync();
+  const sn=me.sn,played=(p.rn||0)>sn.rn;
+  if(my&&my.r){
+    const r=my.r,gf=my.home?r.hg:r.ag,ga=my.home?r.ag:r.hg,o=T(my.home?r.a:r.h),t0=me.trust;let L={opp:o.short,gf,ga,ko:my.m&&my.m.c!=='L'};
+    if(played){const rt=p.rt[p.rt.length-1],g=p.goals-sn.g,a=(p.asts||0)-sn.a;
+      let d=clamp((rt-RBASE[p.pos])*4,-6,8);if(me.up.psiko)d*=d>0?1.25:.7;me.trust=clamp(me.trust+d,0,100);
+      me.pop=clamp(me.pop+(g*1.1+a*.6+(rt>=RBASE[p.pos]+1?1:0)-(rt<5.3?.7:0))*(userTeam().rep/75)*(me.pop>60?.5:1),0,100);
+      L={...L,rt,g,a,mn:me.mn||90};}
+    else{me.trust=clamp(me.trust+(50-me.trust)*.03,0,100);L.why=(me.plan&&me.plan.why)||'Oyuna girmedin';}
+    L.dt=+(me.trust-t0).toFixed(1);me.last=L;
+  }
+  if(isL){
+    me.cash=+(me.cash+(me.wage+me.pop*.3)/1000).toFixed(4);
+    if(me.train==='rest'){p.fit=Math.min(100,p.fit+10);me.trust=clamp(me.trust-.4,0,100);}
+    else if(!(p.inj>0)&&me.at[me.train]!=null){
+      const am=p.age<=21?1.6:p.age<=24?1.3:p.age<=29?1:.6,gain=.08*am*(me.up.koc?1.35:1),k=me.train,old=me.at[k];
+      me.at[k]=Math.min(99,old+gain);if(Math.round(meCalc())>p.pot)me.at[k]=old;else meFromAt();
+      p.fit=Math.max(25,p.fit-TRAIN_FIT);me.trust=clamp(me.trust+.3,0,100);}
+    if(me.up.fizyo)p.fit=Math.min(100,p.fit+4);
+    p.wage=me.wage;
+    if(!quiet&&!me.ev&&Math.random()<.2){const c=EVS.map((e,i)=>i).filter(i=>i!==me.lev&&(!EVS[i].if||EVS[i].if(p,me)));me.ev={i:pick(c)};me.lev=me.ev.i;}
+  }
+  if(me.offers.length&&!me.must&&S.slot>me.oexp)me.offers=[];
+  me.sn={rn:p.rn||0,g:p.goals,a:p.asts||0};
+}
+/* Saha dışı olaylar: [metin, [seçenek, etki, sonuç], …] · etki: tr güven, pop ün, fit kondisyon, cash bin €, at özellik */
+const EVS=[
+ {t:'🎉 Yakın arkadaşının doğum günü maçtan iki gün öncesine denk geldi. Gece geç saate kadar sürecek.',o:[['Git ve eğlen',{fit:-14,pop:2,tr:-2},'Güzel geceydi ama sabah antrenmanında ayakların ağırdı.'],['Kısa uğra, erken dön',{fit:-4,pop:1},'Kimse kırılmadı, sen de uykunu aldın.'],['Evde dinlen',{fit:6,tr:2},'Hoca disiplinini fark etti.']]},
+ {t:'🎤 Bir gazeteci soruyor: "Takımdaki rolünden memnun musun?"',o:[['"Takım ne isterse onu yaparım"',{tr:4},'Hoca bu cevabı çok sevdi.'],['"Daha çok sorumluluk istiyorum"',{pop:3,tr:-4},'Manşet oldun. Hoca pek hoşlanmadı.'],['"Yorum yok"',{},'Konu kapandı.']]},
+ {t:'🥅 Antrenman bitti, teknik ekip isteyenlerle ek çalışma yapıyor.',o:[['Kal ve çalış',{fit:-10,at:1,tr:2},'Bir saat fazladan ter döktün. Kendini daha iyi hissediyorsun.'],['Duşa git',{fit:3},'Bugünlük bu kadar yeter.']]},
+ {t:'👟 Bir krampon markası reklam çekimi için seni istiyor. Çekim tüm izin gününü alacak.',if:(p,m)=>m.pop>=8,o:[['Kabul et',{cash:'sp',pop:3,fit:-7},'Reklam yayında, hesabına para yattı.'],['Reddet, dinlen',{fit:5,tr:1},'İzin gününü toparlanarak geçirdin.']]},
+ {t:'🧒 Stat çıkışında yağmurun altında bekleyen çocuklar imza istiyor. Otobüs kalkmak üzere.',o:[['Hepsine imza ver',{pop:4,tr:-1},'Otobüsü beklettin ama çocukların yüzü görülmeye değerdi.'],['El sallayıp otobüse bin',{pop:-1},'Otobüs zamanında kalktı.']]},
+ {t:'😤 Antrenmanda takım arkadaşın sana sert girdi, ortam gerildi.',o:[['Üstüne yürü',{tr:-5,pop:1},'Hoca ikinizi de kenara çekti.'],['Elini uzat, geç',{tr:3},'Soyunma odasında saygı kazandın.']]},
+ {t:'📱 Son maçtan sonra sosyal medyada ağır eleştiriler var.',if:(p,m)=>m.last&&m.last.rt&&m.last.rt<6.5,o:[['Hepsine cevap yaz',{pop:-3,fit:-4},'Tartışma büyüdü, uykusuz kaldın.'],['Telefonu kapat, çalış',{at:.5,tr:1},'En iyi cevap sahada verilir.']]},
+ {t:'🦵 Baldırında hafif bir ağrı var. Doktora söylersen bu hafta hafif çalışırsın.',o:[['Doktora söyle',{fit:14,tr:-1},'Birkaç gün dinlendin, ağrı geçti.'],['Kimseye söyleme',{fit:-6,tr:1,risk:.25},'']]},
+ {t:'📋 Teknik direktör seni odasına çağırdı: maç videolarını birlikte izlemek istiyor.',o:[['Defterini alıp git',{tr:4,at:.4},'Yerleşimin hakkında çok şey öğrendin.'],['Başka işim var de',{tr:-5,fit:4},'Hocanın yüzü düştü.']]},
+ {t:'🏫 Eski okulun seni konuşma yapmaya davet ediyor.',o:[['Git, hikâyeni anlat',{pop:3,fit:-3},'Salon ayakta alkışladı.'],['Kibarca reddet',{fit:3},'Belki başka zaman.']]}];
+function meEvent(i){
+  const me=S.me,p=meP(),e=me.ev&&EVS[me.ev.i],o=e&&e.o[i];if(!o)return;const x=o[1],R=[];let msg=o[2];
+  if(x.tr){me.trust=clamp(me.trust+x.tr,0,100);R.push(`hoca güveni ${x.tr>0?'+':''}${x.tr}`);}
+  if(x.pop){me.pop=clamp(me.pop+x.pop,0,100);R.push(`ün ${x.pop>0?'+':''}${x.pop}`);}
+  if(x.fit){p.fit=clamp(p.fit+x.fit,25,100);R.push(`kondisyon ${x.fit>0?'+':''}${x.fit}`);}
+  if(x.cash){const c=Math.round(15+me.pop*3);me.cash+=c/1000;R.push(`+${money(c/1000)}`);}
+  if(x.at){const k=me.at[me.train]!=null?me.train:Object.keys(me.at)[0],old=me.at[k];me.at[k]=Math.min(99,old+x.at);if(Math.round(meCalc())>p.pot)me.at[k]=old;else{meFromAt();R.push(`${ATN[k]} +${x.at}`);}}
+  if(x.risk){if(Math.random()<x.risk){p.inj=2;msg='Ağrı antrenmanda büyüdü: 2 hafta yoksun.';}else msg='Şanslısın, ağrı kendiliğinden geçti.';}
+  me.ev={i:me.ev.i,res:msg,fx:R.join(' · ')};save();render();
+}
+
+/* ---- Sözleşme ve transfer ---- */
+function meWindow(kind){
+  const me=S.me,p=meP(),u=userTeam();me.offers=[];me.oexp=S.slot+8;me.must=me.until<S.season;
+  const free=me.must,av=avgRating(p)||(me.hist.length?me.hist[me.hist.length-1].avg:0)||6.5;
+  const lvl=p.ovr+(p.age<=21&&p.pot-p.ovr>6?3:0)+(av>=7.3?2:0)+me.pop/40;
+  const mk=(t,own)=>({b:t.id,own:own?1:0,wage:+Math.min(wageOf(p.value)*rnd(.95,1.4)*(1+(t.rep-70)/120)*(me.up.menajer?1.15:1),30*Math.exp((t.rep-50)/12.7)*rnd(.85,1.15)).toFixed(1),yrs:rint(2,4),fee:own||free?0:+Math.min(p.value*1.15,t.budget*.8).toFixed(2),role:chanceAt(t,p.pos,p.ovr)});
+  let n=(kind==='yaz'?rint(1,3):rint(0,1))+(me.req?1:0)+(me.up.menajer?1:0);
+  const all=S.teams.filter(t=>t.id!==u.id&&!isPool(t.lg)&&teamPlayers(t.id).length<34);
+  let c=all.filter(t=>{const d=lvl-t.mean;return d>=-1&&d<=13&&(free||t.budget*.8>=p.value*.35);}).map(t=>({t,k:t.rep+Math.random()*16})).sort((a,b)=>b.k-a.k).map(x=>x.t);
+  if(free&&c.length<2){c=all.slice().sort((a,b)=>Math.abs(lvl-a.mean)-Math.abs(lvl-b.mean)).slice(0,4);n=Math.max(n,2);}
+  c.slice(0,n).forEach(t=>me.offers.push(mk(t)));
+  if(me.trust>=35&&(me.must||(kind==='yaz'&&(me.until<=S.season||wageOf(p.value)>me.wage*1.3)))){const o=mk(u,true);o.wage=Math.max(o.wage,+(me.wage*1.05).toFixed(1));me.offers.unshift(o);}
+  me.req=false;
+  if(me.must)addNews(`📝 Sözleşmen bitti! Yeni sezona başlamadan bir teklif seçmelisin (${me.offers.length} teklif).`);
+  else if(me.offers.length)addNews(`📨 ${me.offers.filter(o=>!o.own).length?me.offers.filter(o=>!o.own).map(o=>T(o.b).name).join(', ')+' seni istiyor.':'Kulübün yeni sözleşme öneriyor.'} Teklifler sekmesine bak.`);
+}
+// Sezon ortasında kulüp değişince takvimde yeni kulübün geçmiş sonuçları görünsün
+function rebuildMyLog(){
+  const id=S.userTeamId;S.myLog={};
+  for(let k=0;k<S.slot;k++){const m=myMatchIn(k);if(!m)continue;const r=m.c==='L'?(S.lgs[m.lg].results[m.r]||[]).find(x=>x.h===m.h&&x.a===m.a):m.stage==='g'?(S.cups[m.c].gres[m.md]||[]).find(x=>x.h===m.h&&x.a===m.a):null;
+    if(r&&(m.h===id||m.a===id))S.myLog[k]={...slimR(r),label:m.c==='L'?stageLabel(m):`${CUPS[m.c].n} · ${stageLabel(m)}`,c:m.c};}
+}
+function meAccept(i){
+  const me=S.me,p=meP(),o=me.offers[i];if(!o||LM)return;const b=T(o.b);
+  me.wage=o.wage;me.until=S.season+o.yrs-1;me.must=false;
+  if(o.own){addNews(`✍️ ${b.name} ile sözleşmeni ${o.yrs} sezon uzattın: haftalık ${money(o.wage/1000)}.`);toast('Yeni sözleşme imzalandı');}
+  else{const old=userTeam();movePlayer(p,b.id,o.fee);S.userTeamId=b.id;S.league=b.lg;S.leagueName=lgName(b.lg);
+    b.autoXI=true;b.autoSubs=true;ensureLineup(old);ensureLineup(b);old.mean=teamMeanOf(old);b.mean=teamMeanOf(b);
+    me.trust=o.role===0?56:50;me.plan=null;S.watch={};S.myRes=[];S.lastReport=null;rebuildMyLog();
+    addNews(`✈️ ${old.name} → ${b.name}! ${o.fee?money(o.fee)+' bonservisle':'Bonservissiz'} transfer oldun: ${o.yrs} sezon, haftalık ${money(o.wage/1000)}.`);toast(`Artık ${b.name} oyuncususun!`);}
+  p.wage=me.wage;me.offers=[];save();render();window.scrollTo(0,0);
+}
+
+/* ---- Sezon sonu ---- */
+// Sezonluk sayılar sıfırlanmadan önce çağrılır
+function meSeasonEnd(upos,champ){
+  const me=S.me,p=meP(),u=userTeam(),avg=avgRating(p),tro=[],ap=p.apps||0;
+  if(champ.id===u.id&&ap>=5)tro.push(`${lgShort(u.lg)} şampiyonluğu`);
+  if(S.cups&&ap>=5)for(const ck in S.cups)if(S.cups[ck].winner===u.id)tro.push(CUPS[ck].n+' kupası');
+  const lgIds=new Set(lgTeams(u.lg).map(t=>t.id)),sc=S.players.filter(q=>lgIds.has(q.teamId)&&q.goals>0).sort((a,b)=>b.goals-a.goals||(b.asts||0)-(a.asts||0));
+  if(sc[0]&&sc[0].id===p.id)tro.push(`${lgShort(u.lg)} gol krallığı (${p.goals} gol)`);
+  const lead=new Set();for(const k in S.lgs){const t=standings(k)[0];if(t&&t.st.p>0)lead.add(t.id);}const cupW=new Set(S.cups?Object.values(S.cups).map(c=>c.winner):[]);
+  const sco=q=>{const t=T(q.teamId);return q.rs/q.rn*8+q.goals*.45+(q.asts||0)*.3+t.rep*.12+({KL:4,DEF:4,OS:2,FV:0})[q.pos]+(lead.has(t.id)?1.5:0)+(cupW.has(t.id)?2.5:0);};
+  const rank=S.players.filter(q=>q.teamId!=null&&(q.rn||0)>=20).map(q=>({q,s:sco(q)})).sort((a,b)=>b.s-a.s);
+  const my=rank.findIndex(x=>x.q.id===p.id)+1,yng=rank.find(x=>x.q.age<=21);
+  if(my===1)tro.push('🏅 Yılın Futbolcusu ödülü');if(yng&&yng.q.id===p.id)tro.push('Yılın Genç Oyuncusu ödülü');
+  const row={s:S.season,c:u.short,cn:u.name,lg:lgShort(u.lg),ap,g:p.goals,a:p.asts||0,avg:avg?+avg.toFixed(2):null,o:p.ovr,pos:upos,tro:tro.length};
+  me.hist.push(row);tro.forEach(t=>me.tro.push({s:S.season,t}));me.pop=clamp(me.pop+tro.length*5,0,100);
+  return {row,tro,my,top:rank.slice(0,10).map((x,i)=>({i:i+1,n:x.q.name,t:T(x.q.teamId).short,g:x.q.goals,a:x.q.asts||0,r:+(x.q.rs/x.q.rn).toFixed(2),me:x.q.id===p.id}))};
+}
+function meNewSeason(ls){
+  const p=meP(),me=S.me;meSync();me.sn={rn:0,g:0,a:0};me.last=null;me.plan=null;p.wage=me.wage;ls.me.now={o:p.ovr,pot:p.pot,age:p.age};
+  if(p.age>=40){meRetire(true);return;}
+  meWindow('yaz');
+}
+function meRetire(auto){
+  const p=meP(),me=S.me;if((p.rn||0)>0&&!auto){const tb=standings(userTeam().lg);meSeasonEnd(tb.findIndex(t=>t.id===S.userTeamId)+1,{});}
+  me.done=1;me.end={age:p.age,ovr:p.ovr};S.gameOver=true;UI.modal=null;save();render();window.scrollTo(0,0);
+}
+// Kariyer bitince aynı dünyada, son kulübün başkanı olarak devam
+function mePresident(){
+  const u=userTeam(),nm=meP().name;S.players=S.players.filter(p=>p.id!==S.meId);S.mode=null;S.exMe={name:nm,hist:S.me.hist,tro:S.me.tro};S.me=null;S.meId=null;
+  S.gameOver=false;S.support=60;S.offers=[];S.fin=emptyFin();S.history=[];S.academy=null;S.lastSeason=null;u.lineup=[];fillSquad(u,u.mean-6,18,true);ensureLineup(u);u.fanSat=clamp(u.fanSat+15,40,90);ensureAcademy();
+  addNews(`🏛 Kramponları astın, koltuğa oturdun: ${u.name} kulübünün yeni başkanısın!`);UI.tab='overview';UI.modal=null;UI.tour=null;save();render();window.scrollTo(0,0);
+}
+
+/* ---- Canlı maçta kritik anlar ---- */
+const meOn=()=>LM&&liveTeams()[LM.me].lineup.includes(S.meId)&&!LM.off[S.meId]&&!LM.inj[S.meId];
+const mSk=k=>clamp(.72+(S.me.at[k]-58)*.0125,.6,1.22);
+const mR=x=>{LM.meR=+((LM.meR||0)+x).toFixed(2);};
+function meLiveSub(){ // yedekse hocanın planladığı dakikada oyuna girer
+  const pl=S.me.plan;if(!pl||pl.st!=='sub'||LM.min<pl.min||LM.subs[LM.me]>=5||LM.out.includes(S.meId))return;
+  const t=liveTeams()[LM.me],p=meP();if(t.lineup.includes(p.id))return;const slots=slotsOf(t.formation);let b=null;
+  t.lineup.forEach((id,i)=>{if(LM.off[id]||(slots[i]==='KL')!==(p.pos==='KL'))return;const v=(slots[i]===p.pos?0:canPlay(p,slots[i])?25:70)+(LM.fit[id]??80)*.3+P(id).ovr*.3;if(!b||v<b.v)b={i,v};});
+  if(!b)return;doSub(LM.me,b.i,p.id,'');flash('OYUNA GİRDİN!',`${p.name} · ${LM.min}. dakika`,1800);LM.freeze=0;renderLiveCtrl();
+}
+function genMiss(s,p,xg){LM.st.shots[s]++;LM.st.xg[s]+=xg*.4;LM.poss=s;feed(pick([`${p.name} vurdu, top savunmaya çarpıp kornere gitti.`,`${p.name} şut pozisyonuna girdi ama savunma araya girdi.`]),'info');ballTo(s,s===0?90:10,rnd(30,70),false,restart(s));}
+// true: an açıldı ya da pozisyon burada bitti · sayı: normal akış bu gol beklentisiyle sürsün
+function momentHook(s,t,o,kind,shooter,xg){
+  LM.nome=false;if(LM.auto||!meOn())return xg;
+  const p=meP(),mt=liveTeams()[LM.me],pos=slotsOf(mt.formation)[mt.lineup.indexOf(p.id)];
+  if(s===LM.me){
+    if(shooter.id===p.id){if(Math.random()<.45)genMiss(s,p,xg);else openMom({k:'shot',s,q:clamp(xg*1.6,.1,.7),hd:kind==='hd'});return true;}
+    const as=pos==='OS'&&Math.random()<.12?p:pickAssist(t,shooter);LM.nome=true;
+    if(as&&as.id===p.id){const pm=pos==='OS'?.85:.5;if(Math.random()>pm)genMiss(s,shooter,xg);else openMom({k:'pass',s,q:clamp(xg*(pos==='OS'?1.25:1.8),.12,.72),mate:shooter.id});return true;}
+    return xg;}
+  if(pos==='KL'){if(Math.random()<.45){openMom({k:'save',s,q:clamp(xg*1.6,.12,.7),hit:shooter.id});return true;}return xg*.7;}
+  if(pos==='DEF'){if(Math.random()<.3){openMom({k:'def',s,q:clamp(xg*1.6,.12,.65),hit:shooter.id});return true;}return xg*.8;}
+  if(pos==='OS'&&Math.random()<.12){openMom({k:'def',s,q:clamp(xg*1.2,.1,.6),hit:shooter.id});return true;}
+  return xg;
+}
+const pc=x=>'%'+Math.round(clamp(x,.01,.95)*100);
+function momOpts(m){
+  const mate=m.mate!=null?P(m.mate):null,hit=m.hit!=null?P(m.hit):null,q=m.q;
+  if(m.k==='shot'){
+    const sut=q*mSk('sut'),L=[];
+    m.t=m.hd?'Orta geliyor, arka direkte yükseliyorsun!':m.ch?'Rakibini geçtin, kale karşında!':q>=.42?'Kaleciyle karşı karşıyasın!':q>=.22?'Ceza sahasında top önüne düştü, açın var.':'Ceza sahası yayında topla buluştun, önünde iki savunmacı var.';
+    if(m.hd)L.push(['Kafayı yere vur','head',q*mSk('fiz'),'gol'],['Arkadaşına indir','lay',q*.95*mSk('pas'),'asist']);
+    else{L.push(['Köşeye plase','place',sut,'gol'],['Sert vur','power',q*.85*(mSk('sut')+mSk('fiz'))/2,'gol · dönen top şansı']);
+      if(!m.ch)L.push(['Çalım at','drib',clamp(.55*mSk('dri'),.2,.8),'geçersen çok net pozisyon']);
+      L.push(['Boştaki arkadaşına ver','lay',q*1.02*mSk('pas'),'asist']);}
+    return L;}
+  if(m.k==='pass'){m.t=`${mate.name} savunmanın arkasına koşuyor, top sende.`;
+    return [['Ara pası','thru',q*1.08*mSk('pas'),'asist'],['Havadan orta','cross',q*.95*(mSk('pas')+mSk('dri'))/2,'asist · korner şansı'],['Kendin vur','own',q*.75*mSk('sut'),'gol'],['Topu koru','keep',null,'risk yok']];}
+  if(m.k==='def'){m.t=`${hit.name} üstüne geliyor, arkanda sadece kaleci var!`;
+    return [['Kayarak müdahale','slide',clamp(.58*mSk('sav'),.25,.88),'kaçırırsan çok tehlikeli, kart riski'],['Ayakta kal, açıyı kapat','stand',clamp(.36*mSk('sav'),.15,.6),'geçse bile şut zorlaşır'],['Faul yap','foul',null,'atak biter · kart ve frikik riski']];}
+  if(m.k==='save'){if(!m.h){m.h=pick(['sol','sağ']);const r=Math.random();m.dir=r<.62?m.h:r<.86?(m.h==='sol'?'sağ':'sol'):'orta';}
+    m.t=`${hit.name} vurmak üzere! Vücudu ${m.h} köşene dönük.`;return [['Sola uç','sol',null,''],['Yerinde kal','orta',null,'güvenli, orta karar'],['Sağa uç','sağ',null,'']];}
+  if(m.k==='pen'){m.t='Penaltı! Topun başındasın. Kaleci çizgide bekliyor.';return [['Sol köşe','sol',null,''],['Ortaya','orta',null,'kaleci uçarsa gol, beklerse kötü'],['Sağ köşe','sağ',null,'']];}
+  m.t='Tehlikeli yerden frikik kazandınız, topu sen kullanıyorsun.';
+  return [['Barajın üstünden plase','curl',.12*mSk('sut'),'gol'],['Kaleci köşesine sert','drive',.09*(mSk('sut')+mSk('fiz'))/2,'gol · dönen top şansı'],['Ceza sahasına ortala','cross',.12*mSk('pas'),'asist']];
+}
+// Maç sessiz geçmesin: oyuncuya uzun süre top gelmediyse küçük bir pozisyon doğar
+function quietMom(){
+  if(LM.auto||LM.mom||LM.pending||LM.done||LM.min>=90||!meOn()||Math.random()>.12)return;const n=LM.mN||0;if(!(LM.min>=28&&n===0||LM.min>=62&&n<=1))return;
+  const mt=liveTeams()[LM.me],ot=liveTeams()[1-LM.me],pos=slotsOf(mt.formation)[mt.lineup.indexOf(S.meId)],q=rnd(.08,.2),me=LM.me;
+  if(pos==='KL')openMom({k:'save',s:1-me,q,hit:pickShooter(ot).id});else if(pos==='DEF')openMom({k:'def',s:1-me,q,hit:pickShooter(ot).id});
+  else if(pos==='OS'||Math.random()<.3)openMom({k:'pass',s:me,q,mate:pickShooter(mt,S.meId).id});else openMom({k:'shot',s:me,q});
+}
+function openMom(m){LM.mom=m;LM.mN=(LM.mN||0)+1;m.o=momOpts(m);LM.poss=m.s;
+  const def=m.k==='def'||m.k==='save',x=m.k==='pen'?88:m.k==='fk'?74:def?80:m.k==='pass'?72:m.q>.3?86:78;ballTo(m.s,m.s===0?x:100-x,m.k==='pen'?50:rnd(34,66));renderMom();}
+function renderMom(){
+  const el=document.getElementById('lv-mom');if(!el)return;const m=LM&&LM.mom;if(!m){el.innerHTML='';return;}
+  el.innerHTML=`<div class="mom"><div class="row between" style="margin-bottom:8px"><b class="gold">⚡ SENİN ANIN · ${minLabel(LM.min)}</b><span class="muted" style="font-size:12px">${LM.hg} - ${LM.ag}</span></div><p style="margin:0 0 10px;font-size:16px;font-weight:700">${esc(m.t)}</p>
+   <div class="mom-o">${m.o.map((o,i)=>`<button data-act="mom" data-i="${i}"><b>${o[0]}${o[2]!=null?` <span class="gold">${pc(o[2])}</span>`:''}</b>${o[3]?`<span class="muted">${o[3]}</span>`:''}</button>`).join('')}</div></div>`;
+}
+function momPick(i){
+  const m=LM&&LM.mom;if(!m||!m.o[i])return;LM.mom=null;
+  const [lab,id,pr]=m.o[i],s=m.s,[hT,aT]=liveTeams(),t=s?aT:hT,o=s?hT:aT,p=meP(),st=LM.st,gk=P(o.lineup[0]),gn=gk?surname(gk.name):'kaleci',R=Math.random(),gx=s===0?100:0;
+  const shot=(on,x)=>{st.shots[s]++;st.xg[s]+=x;if(on)st.on[s]++;};
+  const goal=(who,as,k)=>{shot(true,m.q||.1);scoreGoal(s,t,who,as,k);};
+  const saved=msg=>{shot(true,m.q||.1);feed(msg,'save');ballTo(s,gx+(s===0?-2:2),rnd(42,58),false,restart(s,50));};
+  const wide=msg=>{shot(false,m.q||.1);feed(msg,'info');ballTo(s,gx,Math.random()<.5?rnd(25,40):rnd(60,75),false,restart(s));};
+  const mateOf=()=>m.mate!=null?P(m.mate):pickShooter(t,p.id);
+  if(m.k==='shot'||m.k==='pass'||m.k==='fk'){
+    const own=['head','place','power','own','curl','drive'].includes(id);
+    if(id==='drib'){if(R<pr){feed(`${p.name} rakibini çalımla geçti!`,'goal');mR(.25);openMom({k:'shot',s,q:clamp(m.q*1.9+.1,.3,.8),ch:1});updateLive();return;}
+      feed(`${p.name} çalım denedi ama topu kaptırdı.`,'info');mR(-.25);LM.poss=1-s;LM.ball.q=[];}
+    else if(id==='keep'){feed(`${p.name} topu korudu, takım oyunu yeniden kurdu.`,'info');mR(.05);}
+    else if(own){if(R<pr)goal(p,null,id==='head'?'hd':m.k==='fk'?'fk':null);
+      else{mR(m.q>=.42?-.25:-.08);
+        if((id==='power'||id==='drive')&&Math.random()<.14){const q=pickShooter(t,p.id);feed(`${p.name} vurdu, ${gn} çeldi, dönen topta ${q.name}...`,'info');goal(q,p,null);}
+        else if(Math.random()<.5)saved(`🧤 ${p.name} vurdu, ${gn} kurtardı!`);else wide(`${p.name} vurdu, top ${m.hd?'üstten':'direğin yanından'} dışarı.`);}}
+    else{const q=mateOf();if(R<pr){goal(q,p,id==='cross'?'hd':null);}
+      else{mR(.08);if(id==='cross'&&Math.random()<.4){st.corners[s]++;feed(`${p.name} ortaladı, savunma kornere attı.`,'info');ballTo(s,s?3:97,Math.random()<.5?2:98);}
+        else if(Math.random()<.55)saved(`${p.name} harika gördü, ${q.name} vurdu ama ${gn} çıkardı.`);else wide(`${p.name} topu ${q.name} oyuncusuna aktardı, şut dışarı gitti.`);}}
+  }else if(m.k==='pen'){
+    const kr=Math.random(),k=kr<.35?'sol':kr<.7?'sağ':'orta',hitK=k===id,g=hitK?(id==='orta'?.08:.42):.96;
+    st.shots[s]++;st.xg[s]+=.76;
+    if(R<clamp(g*(.9+.1*mSk('sut')),0,.98)){st.on[s]++;scoreGoal(s,t,p,null,'pen');}
+    else if(hitK){st.on[s]++;mR(-.5);feed(`🧤 ${p.name} penaltıyı kullandı... ${gn} KURTARDI!`,'save');flash('KURTARDI!',`${gn} köşeyi bildi`,2000);ballTo(s,gx+(s===0?-3:3),50);}
+    else{mR(-.5);feed(`❌ ${p.name} penaltıyı auta attı.`,'info');flash('KAÇTI!','',1800);ballTo(s,gx,40,false,restart(s));}
+  }else{ // savunma ve kaleci anları: s rakip takım
+    const hit=P(m.hit),me1=1-s,oppShot=(q,sv)=>{if(Math.random()<q){st.shots[s]++;st.xg[s]+=m.q;st.on[s]++;scoreGoal(s,t,hit,pickAssist(t,hit),null);return true;}sv();return false;};
+    if(m.k==='save'){const same=id===m.dir,q=id==='orta'?(m.dir==='orta'?m.q*.25:m.q*.95/mSk('poz')):same?m.q*.42/mSk('ref'):m.q*1.5;
+      oppShot(clamp(q,.03,.93),()=>{st.shots[s]++;st.xg[s]+=m.q;st.on[s]++;mR(same?.18:.1);feed(`🧤 ${p.name} ${same?'uçtu ve müthiş çıkardı':'topu kontrol etti'}! ${hit.name} inanamıyor.`,'goal');if(same)flash('KURTARDIN!',p.name,1500);ballTo(s,gx+(s===0?-2:2),50,false,restart(s,50));});}
+    else if(id==='foul'){st.fouls[me1]++;st.fks[s]++;mR(-.05);feed(`${p.name} atağı faulle kesti.`,'info');const c=Math.random();if(c<.03)bookPlayer(me1,p,'r','son adam olarak yaptığı faul');else if(c<.45)bookPlayer(me1,p,'y');if(Math.random()<.35)LM.pending={k:'fk',s};}
+    else if(R<pr){mR(id==='slide'?.4:.25);feed(`🛡 ${p.name} ${id==='slide'?'kusursuz bir kaymayla':'sabırla bekleyip'} topu kazandı!`,'goal');LM.poss=me1;LM.ball.q=[];LM.ball.tx=LM.ball.x;LM.ball.ty=LM.ball.y;}
+    else{if(id==='slide'&&Math.random()<.25){st.fouls[me1]++;bookPlayer(me1,p,'y');}mR(id==='slide'?-.25:-.05);
+      oppShot(clamp(m.q*(id==='slide'?1.35:.72),.03,.9),()=>{st.shots[s]++;st.xg[s]+=m.q;feed(`${hit.name} ${p.name} engelini geçti ama şutu dışarı gitti.`,'info');ballTo(s,gx,35,false,restart(s));});}
+  }
+  renderMom();renderLiveCtrl();updateLive();
+}
+function meLiveCtrl(el){
+  const p=meP(),on=meOn(),g=LM.ev.filter(e=>e.pid===p.id).length,a=LM.ev.filter(e=>e.aid===p.id).length,est=clamp(6.5+(LM.meR||0)+g*1.1+a*.7,3.5,10),pl=S.me.plan||{};
+  if(LM.done){const pn=LM.result&&LM.result.pen;el.innerHTML=`<h3>Maç Bitti</h3><p class="big" style="margin:4px 0 10px">${LM.hg} - ${LM.ag}${pn?` <span class="muted" style="font-size:16px">(pen. ${pn[0]}-${pn[1]})</span>`:''}</p><p>${g?`⚽ ${g} gol `:''}${a?`🅰 ${a} asist`:''}</p><button class="primary" data-act="liveFinish" style="width:100%">Karneni gör ▶</button>`;const sh=document.getElementById('lv-mom');if(sh)sh.innerHTML='<div class="mom mom-m"><button class="primary" data-act="liveFinish" style="width:100%">Maç bitti · Karneni gör ▶</button></div>';return;}
+  el.innerHTML=`<div class="row between"><h3 style="margin:0">${esc(p.name)} · ${S.me.num}</h3><div class="seg">${[1,2,4,8].map(s=>`<button class="small ${LM.speed===s?'on':''}" data-act="liveSpeed" data-v="${s}">${s}x</button>`).join('')}<button class="small" data-act="livePause">${LM.paused?'▶ Devam':'⏸ Durdur'}</button><button class="small" data-act="liveSkip">⏭ Sona atla</button></div></div>
+   <p style="margin:10px 0">${on?'<b class="good">Sahadasın.</b> Kritik anlarda oyun durur, kararı sen verirsin.':LM.off[p.id]?'<b class="bad">Kırmızı kart gördün.</b>':LM.inj[p.id]?'<b class="bad">Sakatlandın.</b>':LM.out.includes(p.id)?'Hoca seni kenara aldı. Maçı izleyebilir ya da sona atlayabilirsin.':pl.st==='sub'?'<b class="warn">Yedektesin.</b> Isınmaya hazır ol, hoca seni sokabilir.':'Bu maç kadroda değilsin.'}</p>
+   <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:8px"><div class="stat"><div class="k">Performans</div><div class="v" style="color:${rColor(est)}">${est.toFixed(1)}</div></div><div class="stat"><div class="k">Gol / asist</div><div class="v">${g} / ${a}</div></div><div class="stat"><div class="k">Kondisyon</div><div class="v">${Math.round(LM.fit[p.id]??p.fit)}</div></div></div>`;
+}
+
+/* ---- Futbolcu modu ekranları ---- */
+const shirt=(t,num,s=70)=>`<span style="display:inline-grid;place-items:center;flex:none;width:${s}px;height:${s}px;background:linear-gradient(90deg,${esc(t.c1)} 0 50%,${esc(t.c2)} 50%);clip-path:polygon(28% 6%,40% 12%,60% 12%,72% 6%,100% 24%,88% 46%,78% 40%,78% 98%,22% 98%,22% 40%,12% 46%,0 24%);color:#fff;font-weight:900;font-size:${Math.round(s*.36)}px;text-shadow:0 0 4px #000,0 0 3px #000">${num}</span>`;
+function futHeader(){
+  const u=userTeam(),p=meP(),me=S.me,cs=curSlot(),done=cs>=S.cal.length,mm=!done&&myMatchIn(cs),w=mm&&wantWatch(cs),dis=S.gameOver?'disabled':'';
+  const tabs=[['overview','Futbolcum'],['train','Antrenman & Hayat'],['squad','Takım'],['calendar','Takvim'],['league','Puan Durumu'],['fixtures','Fikstür'],...(S.cups?[['europe','Avrupa']]:[]),['transfer','Teklifler'+(me.offers.length?` (${me.offers.length})`:'')],['career','Kariyer'],['settings','⚙ Ayarlar']];
+  return `<header class="top"><div class="wrap">${shirt(u,me.num,40)}<div><div class="club-name">${esc(p.name)}</div><div class="muted" style="font-size:12px">${esc(u.name)} · ${esc(lgShort(u.lg))} · Sezon ${S.season} · ${slotLabel(cs)}</div></div>
+    <div class="chips"><span class="chip">⭐ Güç ${p.ovr}</span><span class="chip">🤝 Hoca ${pct(me.trust)}</span><span class="chip">📣 Ün ${pct(me.pop)}</span><span class="chip">⚡ ${pct(p.fit)}</span><span class="chip">💰 ${money(me.cash)}</span>${isOut(p)?`<span class="chip bad">${outTag(p)}</span>`:''}</div>
+    <div class="row" style="gap:6px">${done?`<button class="primary" data-act="play" ${dis}>Sezonu Bitir 🏁</button>`:`<button class="primary" data-act="play" ${dis}>${!mm?'Haftayı Geç ⏩':w?'Maça Çık ▶':'Haftayı Oyna ⏩'}</button>${mm?(w?`<button data-act="play" data-quick="quick" title="Bu maçı oynamadan sonucu göster" ${dis}>⏩</button>`:`<button data-act="play" data-quick="watch" title="Bu maçı canlı oyna" ${dis}>📺</button>`):''}`}</div>
+  </div><nav class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-v="${k}" class="${UI.tab===k?'on':''}">${l}</button>`).join('')}</nav></header>`;
+}
+const atBars=()=>{const w=ATW[meP().pos];return Object.keys(w).map(k=>`<div style="display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;margin-bottom:6px;font-size:13px"><span>${ATN[k]}</span>${bar(S.me.at[k])}<b style="text-align:right">${Math.floor(S.me.at[k])}</b></div>`).join('');};
+function forecast(){const p=meP(),u=userTeam();if(isOut(p))return ['bad',p.inj>0?`Sakatsın (${p.inj} hafta)`:'Cezalısın'];const c={...u,lineup:[]};fillLineup(c,false);return c.lineup.includes(p.id)?['good','İlk 11']:chanceAt(u,p.pos,p.ovr)<2||S.me.trust>=55?['warn','Yedek, sonradan girebilirsin']:['bad','Kadro zor'];}
+function vMe(){
+  const p=meP(),me=S.me,u=userTeam(),nm=nextMatch(u.id),[fc,ft]=forecast(),L=me.last,first=S.season===1&&!me.hist.length&&(p.rn||0)<2;
+  let nx='<p class="muted">Bu sezon başka maç kalmadı. Üstteki butonla sezonu bitir.</p>';
+  if(nm){const home=nm.h===u.id,o=T(home?nm.a:nm.h);nx=`<div style="margin-bottom:8px">${compChip(nm)} <span class="muted" style="font-size:13px">${esc(stageLabel(nm))}</span></div><div class="row" style="gap:14px">${crest(u,44)}<div class="big">vs</div>${crest(o,44)}<div><b>${esc(o.name)}</b><div class="muted">${nm.neutral?'Tarafsız saha':home?'İç saha':'Deplasman'} · Form: ${formHtml(o.st.form)||'-'}</div></div></div><p style="margin:12px 0 0">Muhtemel rolün: <b class="${fc}">${ft}</b></p>${p.fit<65?'<p class="warn" style="font-size:13px;margin:6px 0 0">⚠ Yorgunsun. Bir hafta "Dinlen" seçersen toparlanırsın.</p>':''}`;}
+  return `${me.must?`<div class="card" style="border-color:var(--gold)"><div class="row between"><b class="gold">📝 Sözleşmen bitti. Yeni sezondan önce bir teklif seçmelisin.</b><button class="primary" data-act="tab" data-v="transfer">Tekliflere bak</button></div></div>`:me.offers.length?`<div class="card" style="border-color:var(--gold)"><div class="row between"><b class="gold">📨 Masanda ${me.offers.length} teklif var.</b><button data-act="tab" data-v="transfer">Tekliflere bak</button></div></div>`:''}
+  ${first?`<div class="card"><h3>Nasıl oynanır?</h3><p style="margin:0">Takımını teknik direktör yönetir, sen sadece kendi oyuncunsun. <b>Maça Çık</b> deyince maç canlı başlar; top sana geldiğinde oyun durur ve ne yapacağını sen seçersin. İyi puan alırsan hocanın güveni artar, ilk 11'e yerleşirsin. Hafta içinde <b>Antrenman & Hayat</b> sekmesinden neye çalışacağını seç. İyi sezonlar daha büyük kulüplerden teklif getirir.</p></div>`:''}
+  <div class="grid g2">
+   <div class="card"><div class="row" style="gap:16px;flex-wrap:nowrap">${shirt(u,me.num,84)}<div style="min-width:0"><div style="font-size:20px;font-weight:800">${esc(p.name)}</div><div class="muted">${posTags(p)} · ${p.age} yaş · ${esc(u.name)}</div><div style="margin-top:4px"><span class="big">${p.ovr}</span> <span class="muted">/ potansiyel ${p.pot}</span></div></div></div>
+    <div style="margin-top:12px">${atBars()}</div><p class="muted" style="font-size:13px;margin:8px 0 0">Değer ${money(p.value)} · Maaş ${money(me.wage/1000)}/hf · Sözleşme ${me.until}. sezon sonuna kadar</p></div>
+   <div><div class="card"><h3>Sıradaki Maç</h3>${nx}</div>
+    <div class="card"><h3>Teknik Direktör · ${esc(u.coach.name)}</h3><div class="row between"><span>Sana güveni</span><b>${pct(me.trust)}</b></div>${bar(me.trust)}<p class="muted" style="font-size:12px;margin:8px 0 0">Güven yüksekse benzer güçteki rakiplerinin önüne geçersin. Senin mevkinde ${RBASE[p.pos].toFixed(1).replace('.',',')} üstü maç puanı güveni artırır.</p></div></div>
+   <div class="card"><h3>Bu Sezon</h3><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px">${[['Maç',p.apps||0],['Gol',p.goals||0],['Asist',p.asts||0],['Ortalama',avgRating(p)?avgRating(p).toFixed(2):'–']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
+    <div class="row between" style="margin-top:12px"><span>Form (son 5)</span><span>${(p.rt||[]).map(rBadge).join(' ')||'<span class="muted">Henüz maç yok</span>'}</span></div>
+    <div class="row between" style="margin-top:6px"><span>Gelişim çubuğu</span>${progBar(p)}</div>
+    ${L?`<p style="margin:12px 0 0">Son maç: <b>${L.gf}-${L.ga}</b> ${esc(L.opp)} · ${L.rt?`${rBadge(L.rt)}${L.g?` · ⚽ ${L.g}`:''}${L.a?` · 🅰 ${L.a}`:''}`:esc(L.why)}</p>`:''}</div>
+   <div class="card"><h3>Haberler</h3><ul class="news">${S.news.slice(0,8).map(n=>`<li>${esc(n.t)}</li>`).join('')}</ul></div></div>`;
+}
+function vTrain(){
+  const me=S.me,p=meP();
+  return `<div class="grid g2"><div class="card"><h3>Haftalık Antrenman</h3><p class="muted" style="font-size:13px;margin:0 0 10px">Her lig haftasında seçtiğin özellik gelişir ve ${TRAIN_FIT} kondisyon harcarsın. Gençken daha hızlı gelişirsin. Gücün potansiyelini (${p.pot}) geçemez; olağanüstü bir sezon potansiyelini 1 artırır.</p>
+    <div class="seg">${Object.keys(ATW[p.pos]).map(k=>`<button class="${me.train===k?'on':''}" data-act="meTrain" data-v="${k}">${ATN[k]}</button>`).join('')}<button class="${me.train==='rest'?'on':''}" data-act="meTrain" data-v="rest">😴 Dinlen</button></div>
+    <div style="margin-top:14px">${atBars()}</div><div class="row between" style="margin-top:8px;font-size:13px"><span>Kondisyon</span><b>${pct(p.fit)}</b></div>${bar(p.fit)}
+    <p class="muted" style="font-size:12px;margin:8px 0 0">Mevkin için en önemli özellikler: ${Object.entries(ATW[p.pos]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>ATN[x[0]]).join(', ')}.</p></div>
+   <div class="card"><h3>Hayat · ${money(me.cash)}</h3><p class="muted" style="font-size:13px;margin:0 0 10px">Haftalık gelirin: maaş ${money(me.wage/1000)} + sponsorlar ${money(me.pop*.3/1000)}.</p>
+    ${Object.entries(UPG).map(([k,x])=>`<div class="row between" style="margin-bottom:10px;flex-wrap:nowrap"><div><b>${x.i} ${x.n}</b><div class="muted" style="font-size:12px">${x.d}</div></div>${me.up[k]?'<span class="good" style="white-space:nowrap">✓ Seninle</span>':`<button class="small" style="white-space:nowrap" data-act="meBuy" data-v="${k}" ${me.cash<x.c?'disabled':''}>${money(x.c)}</button>`}</div>`).join('')}
+    <div class="row between" style="flex-wrap:nowrap"><div><b>🏫 Futbol okulu aç</b><div class="muted" style="font-size:12px">Çocuklar için saha yaptır, ünün 8 artar. İstediğin kadar tekrarlanabilir.</div></div><button class="small" data-act="meBuy" data-v="okul" ${me.cash<.5?'disabled':''}>${money(.5)}</button></div></div></div>`;
+}
+function vMates(){
+  const u=userTeam(),sq=teamPlayers(u.id).sort((a,b)=>POS_ORDER[a.pos]-POS_ORDER[b.pos]||b.ovr-a.ovr),p=meP(),riv=sq.filter(q=>q.pos===p.pos&&q.id!==p.id&&q.ovr>p.ovr).length;
+  return `<div class="card"><div class="row between"><h3 style="margin:0">${esc(u.name)} Kadrosu (${sq.length})</h3><span class="muted">${posOf(u.id)}. sıra · beklenti ${u.expPos}.</span></div><p class="muted" style="font-size:13px;margin:8px 0">Mevkinde senden güçlü ${riv} oyuncu var; ilk 11'de ${p.pos} için yaklaşık ${NEED[p.pos]} yer bulunuyor.</p>
+  <div class="tbl-wrap"><table><tr><th></th><th>Mevki</th><th>Oyuncu</th><th class="num">Yaş</th><th class="num">Güç</th><th class="num">Form</th><th class="num">Ort.</th><th class="num">Maç</th><th class="num">Gol</th><th class="num">Asist</th><th class="num">Değer</th></tr>
+  ${sq.map(q=>`<tr class="${q.id===p.id?'me':''}"><td>${u.lineup.includes(q.id)?'<span class="good" title="Son ilk 11">●</span>':''}</td><td style="white-space:nowrap">${posTags(q)}</td><td>${esc(q.name)}${isOut(q)?` <span class="bad" style="font-size:11px">${outTag(q)}</span>`:''}</td><td class="num">${q.age}</td><td class="num"><b>${q.ovr}</b></td><td class="num">${rBadge(formOf(q))}</td><td class="num">${rBadge(avgRating(q))}</td><td class="num">${q.apps||0}</td><td class="num">${q.goals||0}</td><td class="num">${q.asts||0}</td><td class="num">${money(q.value)}</td></tr>`).join('')}</table></div></div>`;
+}
+function vMeOffers(){
+  const me=S.me,p=meP(),u=userTeam();
+  return `<div class="card" ${me.offers.length?'style="border-color:var(--gold)"':''}><h3>Teklifler</h3>${me.offers.length?`<div class="grid g3">${me.offers.map((o,i)=>{const t=T(o.b),[c,l]=CHN[o.role];return `<div class="stat"><div class="row" style="gap:10px;flex-wrap:nowrap">${crest(t,40)}<div><b>${esc(t.name)}</b><div class="muted" style="font-size:12px">${esc(lgShort(t.lg))} ${stars(t.rep)}</div></div></div>
+     <p style="margin:10px 0;font-size:13px">${o.own?'<b class="good">Sözleşme yenileme</b><br>':''}Maaş <b>${money(o.wage/1000)}</b>/hf <span class="${o.wage>me.wage?'good':'bad'}">(${o.wage>=me.wage?'+':''}${Math.round((o.wage/me.wage-1)*100)}%)</span><br>Süre <b>${o.yrs} sezon</b>${o.fee?` · Bonservis ${money(o.fee)}`:''}<br>Rolün: <b class="${c}">${l}</b>${cupOf(t.id)?`<br>🌍 ${CUPS[cupOf(t.id)].n}`:''}</p><button class="primary" data-act="meAccept" data-i="${i}" style="width:100%">${o.own?'Sözleşmeyi uzat':'İmzala'}</button></div>`;}).join('')}</div>${me.must?'<p class="warn" style="margin:12px 0 0">Sözleşmen bitti: birini seçmeden yeni sezona başlayamazsın.</p>':`<div class="row" style="margin-top:12px"><button data-act="meRejectAll">Hepsini reddet, ${esc(u.short)} oyuncusu kal</button></div>`}`:'<p class="muted">Şu an teklif yok. Teklifler yaz ve devre arası transfer dönemlerinde gelir.</p>'}
+   ${me.must||me.offers.length?'':me.req?'<p class="warn" style="margin:12px 0 0">Transfer isteğin iletildi. Bir sonraki dönemde en az bir teklif bekleyebilirsin.</p>':'<div class="row" style="margin-top:12px"><button data-act="meReq">Transfer iste</button><span class="muted" style="font-size:12px">Bir sonraki dönemde fazladan teklif gelir, hocanın güveni 12 düşer.</span></div>'}</div>${tlogHtml()}`;
+}
+function careerTable(me){
+  const H=me.hist,s=k=>H.reduce((a,h)=>a+(h[k]||0),0),av=H.filter(h=>h.avg);
+  return `<div class="grid g4" style="margin-bottom:12px">${[['Sezon',H.length],['Maç',s('ap')],['Gol',s('g')],['Asist',s('a')],['Ortalama',av.length?(av.reduce((a,h)=>a+h.avg*h.ap,0)/Math.max(1,av.reduce((a,h)=>a+h.ap,0))).toFixed(2):'–'],['Kupa ve ödül',me.tro.length]].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
+   ${H.length?`<div class="tbl-wrap"><table><tr><th>Sezon</th><th>Kulüp</th><th>Lig</th><th class="num">Sıra</th><th class="num">Güç</th><th class="num">Maç</th><th class="num">Gol</th><th class="num">Asist</th><th class="num">Ort.</th></tr>${H.map(h=>`<tr><td>${h.s}</td><td>${esc(h.cn)}</td><td class="muted">${esc(h.lg)}</td><td class="num">${h.pos}.</td><td class="num">${h.o}</td><td class="num">${h.ap}</td><td class="num">${h.g}</td><td class="num">${h.a}</td><td class="num">${rBadge(h.avg)}</td></tr>`).join('')}</table></div>`:'<p class="muted">İlk sezonun bitince kariyer tablon burada oluşur.</p>'}
+   <h3 style="margin-top:16px">Kupalar ve Ödüller</h3>${me.tro.length?`<ul class="news">${me.tro.slice().reverse().map(t=>`<li>🏆 ${esc(t.t)} <span class="muted">(${t.s}. sezon)</span></li>`).join('')}</ul>`:'<p class="muted">Henüz yok.</p>'}`;
+}
+const vCareer=()=>`<div class="card"><h3>Kariyerin</h3>${careerTable(S.me)}</div><div class="card"><div class="row between"><span class="muted">Futbolu 40 yaşına kadar oynayabilirsin. Bıraktığında son kulübünün başkanı olarak devam edebilirsin.</span><button class="danger" data-act="meRetireAsk">Futbolu bırak</button></div></div>`;
+function meReportTop(){ // maç raporunun üstüne karne
+  const L=S.me.last;if(!L)return '';
+  return `<div class="stat" style="margin-bottom:14px;border-color:var(--gold)"><div class="row between"><b class="gold">Senin karnen</b>${L.rt?`<span style="font-size:22px">${rBadge(L.rt)}</span>`:''}</div><div style="margin-top:4px">${L.rt?`${L.mn} dakika${L.g?` · ⚽ ${L.g} gol`:''}${L.a?` · 🅰 ${L.a} asist`:''}`:`Forma giymedin: ${esc(L.why)}`} · Hoca güveni <b class="${L.dt>=0?'good':'bad'}">${L.dt>=0?'+':''}${L.dt.toFixed(1)}</b></div></div>`;
+}
+function meModal(m){
+  const me=S.me,ls=S.lastSeason;
+  if(m.type==='mev'){const e=EVS[me.ev.i];return `<div class="modal-bg"><div class="modal"><h2>Saha Dışı</h2><p style="font-size:16px">${esc(e.t)}</p>${me.ev.res?`<p><b>${esc(me.ev.res)}</b></p>${me.ev.fx?`<p class="muted">${esc(me.ev.fx)}</p>`:''}<div class="row" style="justify-content:flex-end"><button class="primary" data-act="meEvClose">Devam</button></div>`:`<div class="mom-o">${e.o.map((o,i)=>`<button data-act="meEv" data-i="${i}"><b>${esc(o[0])}</b></button>`).join('')}</div>`}</div></div>`;}
+  if(m.type==='retire')return `<div class="modal-bg"><div class="modal"><h2>Futbolu bırakıyor musun?</h2><p>Kariyerin sona erer ve geri dönüş olmaz. Kariyer özetini görürsün, istersen ${esc(userTeam().name)} başkanı olarak devam edersin.</p><div class="row"><button class="danger" data-act="meRetire">Evet, bırak</button><button data-act="closeModal">Vazgeç</button></div></div></div>`;
+  const x=ls.me,r=x.row; // sezon sonu
+  return `<div class="modal-bg"><div class="modal"><h2>${ls.season}. Sezon Sona Erdi</h2>
+   <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px">${[['Maç',r.ap],['Gol',r.g],['Asist',r.a],['Ortalama',r.avg?r.avg.toFixed(2):'–']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
+   <p>${esc(r.cn)} ligi <b>${r.pos}.</b> bitirdi.${x.now?` Yeni sezonda ${x.now.age} yaşındasın, gücün <b>${r.o} → ${x.now.o}</b> (potansiyel ${x.now.pot}).`:''}</p>
+   ${x.tro.length?`<p class="gold" style="font-size:16px">${x.tro.map(t=>'🏆 '+esc(t)).join('<br>')}</p>`:''}
+   ${(ls.ud||[]).filter(u=>u.me).map(u=>`<p class="${u.me==='up'?'good':'bad'}"><b>${u.me==='up'?`🎉 Takımın ${esc(u.up)}'e yükseldi!`:`😞 Takımın ${esc(u.down)}'e düştü.`}</b></p>`).join('')}
+   <h3>Yılın Futbolcusu Oylaması</h3><table>${x.top.map(t=>`<tr class="${t.me?'me':''}"><td>${t.i}.</td><td><b>${esc(t.n)}</b> <span class="muted">${esc(t.t)}</span></td><td class="num">${t.g} gol</td><td class="num">${t.a} asist</td><td class="num">${rBadge(t.r)}</td></tr>`).join('')}</table>${x.my>10?`<p class="muted" style="font-size:13px">${x.my>100?'İlk 100 dışında kaldın.':`Sen ${x.my}. sıradasın.`}</p>`:!x.my?'<p class="muted" style="font-size:13px">Oylamaya girmek için en az 20 maç oynaman gerekiyor.</p>':''}
+   ${ls.champs?`<p class="muted" style="font-size:13px;margin-top:12px">${ls.champs.map(c=>`🏆 ${esc(c.lg)}: <b>${esc(c.name)}</b>`).join('<br>')}${(ls.cupW||[]).map(c=>`<br>🌍 ${esc(c.n)}: <b>${esc(c.w)}</b>`).join('')}</p>`:''}
+   <div class="row" style="justify-content:flex-end;margin-top:14px">${me.offers.length?`<button class="primary" data-act="meGoOffers">Tekliflere bak (${me.offers.length}) ▶</button>`:'<button class="primary" data-act="closeModal">Yeni sezona başla</button>'}</div></div></div>`;
+}
+function careerOver(){
+  const me=S.me,p=meP(),u=userTeam();
+  return `<div class="wrap"><div class="hero" style="padding-bottom:10px">${shirt(u,me.num,110)}<h1 style="font-size:34px">${esc(p.name)}</h1><p class="muted">${me.end.age} yaşında kramponlarını astı.</p></div><div class="card"><h3>Kariyer Özeti</h3>${careerTable(me)}</div>
+   <div class="card"><div class="row between"><div><b>Hikâye bitmek zorunda değil</b><div class="muted" style="font-size:13px">Aynı dünyada ${esc(u.name)} kulübünün başkanlığına geç.</div></div><div class="row"><button class="primary" data-act="mePresident">🏛 ${esc(u.name)} başkanı ol</button><button data-act="newGame">Yeni Oyun</button></div></div></div></div>`;
+}
+function vStartPlayer(){
+  const f=UI.form,ts=lgTeams(UI.league).sort((a,b)=>b.mean-a.mean),pos=f.ppos||'FV',o=startOvr(),v=k=>esc(f[k]??'');
+  return `<div class="wrap"><div class="row between"><h2>Futbolcu Olarak Başla</h2><button data-act="startMenu" data-v="menu">← Geri</button></div>
+   <div class="card"><div class="row" style="align-items:flex-end"><label class="f" style="flex:2;min-width:180px">Adın<input data-form="pname" maxlength="24" placeholder="Örn. Burak Yıldız" value="${v('pname')}"></label>
+    <label class="f" style="flex:1;min-width:120px">Mevki<select data-form="ppos" data-re="1">${['FV','OS','DEF','KL'].map(k=>`<option value="${k}" ${pos===k?'selected':''}>${POS_NAME[k]}</option>`).join('')}</select></label>
+    <label class="f">Yaş<select data-form="page" data-re="1">${[16,17,18,19,20,21].map(a=>`<option ${(+f.page||18)===a?'selected':''}>${a}</option>`).join('')}</select></label>
+    <label class="f">Forma no<input data-form="pnum" type="number" min="1" max="99" placeholder="${pos==='KL'?1:pos==='DEF'?4:pos==='OS'?8:9}" value="${v('pnum')}" style="width:90px"></label></div>
+    <div class="row between" style="margin-top:12px"><span>Başlangıç gücün <b class="gold">${o}</b> · potansiyelin <b class="gold">${START[UI.diff||'normal'][1]}</b></span><div class="seg">${Object.entries(DIFFS).map(([k,d])=>`<button class="small ${(UI.diff||'normal')===k?'on':''}" data-act="diff" data-v="${k}">${d.n}</button>`).join('')}</div></div></div>
+   <p class="muted" style="margin:0 0 4px">Kulübünü seç. Küçük kulüpte hemen oynarsın, büyük kulüpte forma savaşı verirsin.</p>${leagueTabs()}
+   <div class="grid g3">${ts.map(t=>{const [c,l]=CHN[chanceAt(t,pos,o)];return `<div class="card teamcard" data-act="startCareer" data-id="${t.id}">${crest(t,48)}<div style="min-width:0"><b>${esc(t.name)}</b><div class="muted" style="font-size:12px">${esc(t.city)}</div>${stars(t.rep)}<div style="font-size:12px">Forma şansın: <b class="${c}">${l}</b></div></div></div>`;}).join('')}</div></div>`;
+}
+Object.assign(ACTIONS,{
+  sqTab:d=>{UI.sq=d.v;UI.set.pid=null;render();},
+  acadUp:d=>acadPromote(+d.id),acadOut:d=>acadRelease(+d.id),
+  goAcad:()=>{UI.modal=null;UI.tab='squad';UI.sq='y';render();window.scrollTo(0,0);},
+  addPlayer:()=>{UI.set.pid='new';render();window.scrollTo(0,0);},
+  startCareer:d=>startCareer(+d.id),
+  meTrain:d=>{S.me.train=d.v;toast(d.v==='rest'?'Bu hafta dinleniyorsun':`Bu haftadan itibaren: ${ATN[d.v]}`);save();render();},
+  meBuy:d=>{const me=S.me;if(d.v==='okul'){if(me.cash<.5)return;me.cash-=.5;me.pop=clamp(me.pop+8,0,100);toast('Futbol okulun açıldı, ünün arttı');}else{const x=UPG[d.v];if(!x||me.up[d.v]||me.cash<x.c)return;me.cash-=x.c;me.up[d.v]=1;toast(`${x.n} artık seninle`);}save();render();},
+  meReq:()=>{S.me.req=true;S.me.trust=clamp(S.me.trust-12,0,100);addNews('📝 Yönetime transfer olmak istediğini ilettin.');save();render();},
+  meRejectAll:()=>{S.me.offers=[];toast('Teklifleri geri çevirdin');save();render();},
+  meAccept:d=>meAccept(+d.i),meEv:d=>meEvent(+d.i),meEvClose:()=>{S.me.ev=null;save();render();},
+  meGoOffers:()=>{UI.modal=null;UI.tab='transfer';render();window.scrollTo(0,0);},
+  meRetireAsk:()=>{UI.modal={type:'retire'};render();},meRetire:()=>meRetire(),mePresident:()=>mePresident(),
+  mom:d=>momPick(+d.i),
+});
+
 /* ======================= BAŞLAT ======================= */
 UI.saved=load();
 UI.league=leagueList()[0].key;
 render();
-window.Game={fixInflation,load:s=>{S=s;},get S(){return S;},bookPlayer,startLive,closeLive,endSeason,DIFFS,ensureLineup,get UI(){return UI;},render:()=>render(),canPlay,get LM(){return LM;},simMatch,teamStrength,playWeek,finishWeek,standings,newWorld,simTo,moveTeam,slotMatches,curSlot,setupSeason,startGame,autoLineup,T,P,teamPlayers,liveStep,skipLive,finishLive,leagueList,DATA};
+window.Game={momPick,meAccept,meRetire,mePresident,acadPromote,meWindow,get me(){return S&&S.me;},fixInflation,load:s=>{S=s;},get S(){return S;},bookPlayer,startLive,closeLive,endSeason,DIFFS,ensureLineup,get UI(){return UI;},render:()=>render(),canPlay,get LM(){return LM;},simMatch,teamStrength,playWeek,finishWeek,standings,newWorld,simTo,moveTeam,slotMatches,curSlot,setupSeason,startGame,autoLineup,T,P,teamPlayers,liveStep,skipLive,finishLive,leagueList,DATA};
 </script>
 </body>
 </html>
