@@ -948,7 +948,7 @@ function develop(p,r){
 function applyRatings(r,hT,aT,mins){
   const rh=rateTeam(hT,r.hg,r.ag,r.xh,r.xa,r.ev,'h',mins),ra=rateTeam(aT,r.ag,r.hg,r.xa,r.xh,r.ev,'a',mins);
   (r.cards||[]).forEach(c=>{const o=c.side==='h'?rh:ra;if(o[c.pid]!=null)o[c.pid]=Math.round(clamp(o[c.pid]-(c.k==='y'?0.3:1.5),3.5,10)*10)/10;});
-  if(isFut()&&mins[S.meId]){S.me.mn=mins[S.meId];const o=rh[S.meId]!=null?rh:ra;if(r.meB&&o[S.meId]!=null)o[S.meId]=Math.round(clamp(o[S.meId]+r.meB,3.5,10)*10)/10;}
+  if(isFut()&&mins[S.meId]){S.me.mn=mins[S.meId];const o=rh[S.meId]!=null?rh:ra;if(o[S.meId]!=null)o[S.meId]=Math.round(clamp(o[S.meId]+(r.meB||0)+meEdge(),3.5,10)*10)/10;}
   const all={...rh,...ra},uid=S.userTeamId,chg=[];let best=null;
   for(const id in all){if(!best||all[id]>best.r)best={id:+id,r:all[id]};}
   for(const id in all){const p=P(+id),d=develop(p,all[id]);if(d&&p.teamId===uid)chg.push({name:p.name,from:p.ovr-d,to:p.ovr});}
@@ -1927,7 +1927,7 @@ function render(){
   document.body.classList.toggle('touring',UI.tour!=null);
   if(!S||S.userTeamId==null){app.innerHTML=renderStart();if(UI.start==='create')updatePreview();return;}
   if(S.gameOver&&!UI.modal){app.innerHTML=isFut()?careerOver():renderGameOver();return;}
-  if(isFut()){const V={overview:vMe,train:vTrain,squad:vMates,calendar:vCalendar,league:vLeague,fixtures:vFixtures,europe:vEurope,transfer:vMeOffers,career:vCareer,settings:setGeneral};
+  if(isFut()){const V={overview:vMe,train:vTrain,life:vLife,squad:vMates,calendar:vCalendar,league:vLeague,fixtures:vFixtures,europe:vEurope,transfer:vMeOffers,career:vCareer,settings:setGeneral};
     app.innerHTML=futHeader()+`<div class="wrap main">${(V[UI.tab]||vMe)()}</div>`+renderModal();return;}
   const views={overview:vOverview,squad:vSquad,tactics:vTactics,calendar:vCalendar,league:vLeague,fixtures:vFixtures,europe:vEurope,transfer:vTransfer,club:vClub,settings:vSettings};
   app.innerHTML=renderHeader()+`<div class="wrap main">${(views[UI.tab]||vOverview)()}</div>`+renderModal()+renderTour();
@@ -2495,7 +2495,7 @@ function simSub(t,side,ev,min){
 /* ---- Hafta sonu: güven, ün, para, antrenman ---- */
 const TRAIN_FIT=5;
 function meWeek(my,isL,quiet){
-  const me=S.me,p=meP();if(!p||me.done)return;meSync();
+  const me=meLife(),p=meP();if(!p||me.done)return;meSync();
   const sn=me.sn,played=(p.rn||0)>sn.rn;
   if(my&&my.r){
     const r=my.r,gf=my.home?r.hg:r.ag,ga=my.home?r.ag:r.hg,o=T(my.home?r.a:r.h),t0=me.trust;let L={opp:o.short,gf,ga,ko:my.m&&my.m.c!=='L'};
@@ -2504,16 +2504,18 @@ function meWeek(my,isL,quiet){
       me.pop=clamp(me.pop+(g*1.1+a*.6+(rt>=RBASE[p.pos]+1?1:0)-(rt<5.3?.7:0))*(userTeam().rep/75)*(me.pop>60?.5:1),0,100);
       L={...L,rt,g,a,mn:me.mn||90};}
     else{me.trust=clamp(me.trust+(50-me.trust)*.03,0,100);L.why=(me.plan&&me.plan.why)||'Oyuna girmedin';}
+    me.mor=clamp(me.mor+(gf>ga?1.5:gf<ga?-1.5:0)+(L.rt?(L.rt>=RBASE[p.pos]+.8?3:L.rt<RBASE[p.pos]-.8?-2:0):-1.5),0,100);
+    if(L.rt){me.scan=0;if(me.boot&&--me.boot.left<=0){addNews(`👟 ${me.boot.n} eskidi. Hayat sekmesinden yenisini alabilirsin.`);me.boot=null;}}
     L.dt=+(me.trust-t0).toFixed(1);me.last=L;
   }
   if(isL){
-    me.cash=+(me.cash+(me.wage+me.pop*.3)/1000).toFixed(4);
+    me.cash=+(me.cash+(me.wage+me.pop*.3+bizW())/1000).toFixed(4);me.mor=clamp(me.mor+(moralBase()-me.mor)*.1,0,100);
     if(me.train==='rest'){p.fit=Math.min(100,p.fit+10);me.trust=clamp(me.trust-.4,0,100);}
     else if(!(p.inj>0)&&me.at[me.train]!=null){
-      const am=p.age<=21?1.6:p.age<=24?1.3:p.age<=29?1:.6,gain=.08*am*(me.up.koc?1.35:1),k=me.train,old=me.at[k];
+      const am=p.age<=21?1.6:p.age<=24?1.3:p.age<=29?1:.6,gain=.08*am*(me.up.koc?1.35:1)*(me.ex.salon?1.12:1)*(1+(me.mor-50)*.003),k=me.train,old=me.at[k];
       me.at[k]=Math.min(99,old+gain);if(Math.round(meCalc())>p.pot)me.at[k]=old;else meFromAt();
       p.fit=Math.max(25,p.fit-TRAIN_FIT);me.trust=clamp(me.trust+.3,0,100);}
-    if(me.up.fizyo)p.fit=Math.min(100,p.fit+4);
+    p.fit=Math.min(100,p.fit+(me.up.fizyo?4:0)+homeFit());
     p.wage=me.wage;
     if(!quiet&&!me.ev&&Math.random()<.2){const c=EVS.map((e,i)=>i).filter(i=>i!==me.lev&&(!EVS[i].if||EVS[i].if(p,me)));me.ev={i:pick(c)};me.lev=me.ev.i;}
   }
@@ -2537,6 +2539,8 @@ function meEvent(i){
   if(x.tr){me.trust=clamp(me.trust+x.tr,0,100);R.push(`hoca güveni ${x.tr>0?'+':''}${x.tr}`);}
   if(x.pop){me.pop=clamp(me.pop+x.pop,0,100);R.push(`ün ${x.pop>0?'+':''}${x.pop}`);}
   if(x.fit){p.fit=clamp(p.fit+x.fit,25,100);R.push(`kondisyon ${x.fit>0?'+':''}${x.fit}`);}
+  if(x.mor){meLife();me.mor=clamp(me.mor+x.mor,0,100);R.push(`moral ${x.mor>0?'+':''}${x.mor}`);}
+  if(x.ck){me.cash=Math.max(0,+(me.cash+x.ck/1000).toFixed(4));R.push(`${x.ck>0?'+':'-'}${money(Math.abs(x.ck)/1000)}`);}
   if(x.cash){const c=Math.round(15+me.pop*3);me.cash+=c/1000;R.push(`+${money(c/1000)}`);}
   if(x.at){const k=me.at[me.train]!=null?me.train:Object.keys(me.at)[0],old=me.at[k];me.at[k]=Math.min(99,old+x.at);if(Math.round(meCalc())>p.pot)me.at[k]=old;else{meFromAt();R.push(`${ATN[k]} +${x.at}`);}}
   if(x.risk){if(Math.random()<x.risk){p.inj=2;msg='Ağrı antrenmanda büyüdü: 2 hafta yoksun.';}else msg='Şanslısın, ağrı kendiliğinden geçti.';}
@@ -2611,7 +2615,7 @@ function mePresident(){
 
 /* ---- Canlı maçta kritik anlar ---- */
 const meOn=()=>LM&&liveTeams()[LM.me].lineup.includes(S.meId)&&!LM.off[S.meId]&&!LM.inj[S.meId];
-const mSk=k=>clamp(.72+(S.me.at[k]-58)*.0125,.6,1.22);
+const mSk=k=>{const m=meLife(),b=m.boot&&m.boot.k===k?m.boot.b:0;return clamp(.72+(m.at[k]+b-58)*.0125,.6,1.26)*(1+(m.mor-50)*.0015)*(1+.06*(m.scan||0));}; // krampon, moral ve rakip analizi
 const mR=x=>{LM.meR=+((LM.meR||0)+x).toFixed(2);};
 function meLiveSub(){ // yedekse hocanın planladığı dakikada oyuna girer
   const pl=S.me.plan;if(!pl||pl.st!=='sub'||LM.min<pl.min||LM.subs[LM.me]>=5||LM.out.includes(S.meId))return;
@@ -2710,7 +2714,7 @@ function meLiveCtrl(el){
   const p=meP(),on=meOn(),g=LM.ev.filter(e=>e.pid===p.id).length,a=LM.ev.filter(e=>e.aid===p.id).length,est=clamp(6.5+(LM.meR||0)+g*1.1+a*.7,3.5,10),pl=S.me.plan||{};
   if(LM.done){const pn=LM.result&&LM.result.pen;el.innerHTML=`<h3>Maç Bitti</h3><p class="big" style="margin:4px 0 10px">${LM.hg} - ${LM.ag}${pn?` <span class="muted" style="font-size:16px">(pen. ${pn[0]}-${pn[1]})</span>`:''}</p><p>${g?`⚽ ${g} gol `:''}${a?`🅰 ${a} asist`:''}</p><button class="primary" data-act="liveFinish" style="width:100%">Karneni gör ▶</button>`;const sh=document.getElementById('lv-mom');if(sh)sh.innerHTML='<div class="mom mom-m"><button class="primary" data-act="liveFinish" style="width:100%">Maç bitti · Karneni gör ▶</button></div>';return;}
   el.innerHTML=`<div class="row between"><h3 style="margin:0">${esc(p.name)} · ${S.me.num}</h3><div class="seg">${[1,2,4,8].map(s=>`<button class="small ${LM.speed===s?'on':''}" data-act="liveSpeed" data-v="${s}">${s}x</button>`).join('')}<button class="small" data-act="livePause">${LM.paused?'▶ Devam':'⏸ Durdur'}</button><button class="small" data-act="liveSkip">⏭ Sona atla</button></div></div>
-   <p style="margin:10px 0">${on?'<b class="good">Sahadasın.</b> Kritik anlarda oyun durur, kararı sen verirsin.':LM.off[p.id]?'<b class="bad">Kırmızı kart gördün.</b>':LM.inj[p.id]?'<b class="bad">Sakatlandın.</b>':LM.out.includes(p.id)?'Hoca seni kenara aldı. Maçı izleyebilir ya da sona atlayabilirsin.':pl.st==='sub'?'<b class="warn">Yedektesin.</b> Isınmaya hazır ol, hoca seni sokabilir.':'Bu maç kadroda değilsin.'}</p>
+   <p style="margin:10px 0">${on?`<b class="good">Sahadasın.</b>${S.me.scan?' 📋 Analizin hazır.':''} Kritik anlarda oyun durur, kararı sen verirsin.`:LM.off[p.id]?'<b class="bad">Kırmızı kart gördün.</b>':LM.inj[p.id]?'<b class="bad">Sakatlandın.</b>':LM.out.includes(p.id)?'Hoca seni kenara aldı. Maçı izleyebilir ya da sona atlayabilirsin.':pl.st==='sub'?'<b class="warn">Yedektesin.</b> Isınmaya hazır ol, hoca seni sokabilir.':'Bu maç kadroda değilsin.'}</p>
    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:8px"><div class="stat"><div class="k">Performans</div><div class="v" style="color:${rColor(est)}">${est.toFixed(1)}</div></div><div class="stat"><div class="k">Gol / asist</div><div class="v">${g} / ${a}</div></div><div class="stat"><div class="k">Kondisyon</div><div class="v">${Math.round(LM.fit[p.id]??p.fit)}</div></div></div>`;
 }
 
@@ -2718,9 +2722,9 @@ function meLiveCtrl(el){
 const shirt=(t,num,s=70)=>`<span style="display:inline-grid;place-items:center;flex:none;width:${s}px;height:${s}px;background:linear-gradient(90deg,${esc(t.c1)} 0 50%,${esc(t.c2)} 50%);clip-path:polygon(28% 6%,40% 12%,60% 12%,72% 6%,100% 24%,88% 46%,78% 40%,78% 98%,22% 98%,22% 40%,12% 46%,0 24%);color:#fff;font-weight:900;font-size:${Math.round(s*.36)}px;text-shadow:0 0 4px #000,0 0 3px #000">${num}</span>`;
 function futHeader(){
   const u=userTeam(),p=meP(),me=S.me,cs=curSlot(),done=cs>=S.cal.length,mm=!done&&myMatchIn(cs),w=mm&&wantWatch(cs),dis=S.gameOver?'disabled':'';
-  const tabs=[['overview','Futbolcum'],['train','Antrenman & Hayat'],['squad','Takım'],['calendar','Takvim'],['league','Puan Durumu'],['fixtures','Fikstür'],...(S.cups?[['europe','Avrupa']]:[]),['transfer','Teklifler'+(me.offers.length?` (${me.offers.length})`:'')],['career','Kariyer'],['settings','⚙ Ayarlar']];
+  const tabs=[['overview','Futbolcum'],['train','Antrenman'],['life','Hayat'],['squad','Takım'],['calendar','Takvim'],['league','Puan Durumu'],['fixtures','Fikstür'],...(S.cups?[['europe','Avrupa']]:[]),['transfer','Teklifler'+(me.offers.length?` (${me.offers.length})`:'')],['career','Kariyer'],['settings','⚙ Ayarlar']];
   return `<header class="top"><div class="wrap">${shirt(u,me.num,40)}<div><div class="club-name">${esc(p.name)}</div><div class="muted" style="font-size:12px">${esc(u.name)} · ${esc(lgShort(u.lg))} · Sezon ${S.season} · ${slotLabel(cs)}</div></div>
-    <div class="chips"><span class="chip">⭐ Güç ${p.ovr}</span><span class="chip">🤝 Hoca ${pct(me.trust)}</span><span class="chip">📣 Ün ${pct(me.pop)}</span><span class="chip">⚡ ${pct(p.fit)}</span><span class="chip">💰 ${money(me.cash)}</span>${isOut(p)?`<span class="chip bad">${outTag(p)}</span>`:''}</div>
+    <div class="chips"><span class="chip">⭐ Güç ${p.ovr}</span><span class="chip">🤝 Hoca ${pct(me.trust)}</span><span class="chip">📣 Ün ${pct(me.pop)}</span><span class="chip" title="Kondisyon">⚡ ${pct(p.fit)}</span><span class="chip" title="Moral">😊 ${pct(meLife().mor)}</span><span class="chip">💰 ${money(me.cash)}</span>${isOut(p)?`<span class="chip bad">${outTag(p)}</span>`:''}</div>
     <div class="row" style="gap:6px">${done?`<button class="primary" data-act="play" ${dis}>Sezonu Bitir 🏁</button>`:`<button class="primary" data-act="play" ${dis}>${!mm?'Haftayı Geç ⏩':w?'Maça Çık ▶':'Haftayı Oyna ⏩'}</button>${mm?(w?`<button data-act="play" data-quick="quick" title="Bu maçı oynamadan sonucu göster" ${dis}>⏩</button>`:`<button data-act="play" data-quick="watch" title="Bu maçı canlı oyna" ${dis}>📺</button>`):''}`}</div>
   </div><nav class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-v="${k}" class="${UI.tab===k?'on':''}">${l}</button>`).join('')}</nav></header>`;
 }
@@ -2731,10 +2735,10 @@ function vMe(){
   let nx='<p class="muted">Bu sezon başka maç kalmadı. Üstteki butonla sezonu bitir.</p>';
   if(nm){const home=nm.h===u.id,o=T(home?nm.a:nm.h);nx=`<div style="margin-bottom:8px">${compChip(nm)} <span class="muted" style="font-size:13px">${esc(stageLabel(nm))}</span></div><div class="row" style="gap:14px">${crest(u,44)}<div class="big">vs</div>${crest(o,44)}<div><b>${esc(o.name)}</b><div class="muted">${nm.neutral?'Tarafsız saha':home?'İç saha':'Deplasman'} · Form: ${formHtml(o.st.form)||'-'}</div></div></div><p style="margin:12px 0 0">Muhtemel rolün: <b class="${fc}">${ft}</b></p>${p.fit<65?'<p class="warn" style="font-size:13px;margin:6px 0 0">⚠ Yorgunsun. Bir hafta "Dinlen" seçersen toparlanırsın.</p>':''}`;}
   return `${me.must?`<div class="card" style="border-color:var(--gold)"><div class="row between"><b class="gold">📝 Sözleşmen bitti. Yeni sezondan önce bir teklif seçmelisin.</b><button class="primary" data-act="tab" data-v="transfer">Tekliflere bak</button></div></div>`:me.offers.length?`<div class="card" style="border-color:var(--gold)"><div class="row between"><b class="gold">📨 Masanda ${me.offers.length} teklif var.</b><button data-act="tab" data-v="transfer">Tekliflere bak</button></div></div>`:''}
-  ${first?`<div class="card"><h3>Nasıl oynanır?</h3><p style="margin:0">Takımını teknik direktör yönetir, sen sadece kendi oyuncunsun. <b>Maça Çık</b> deyince maç canlı başlar; top sana geldiğinde oyun durur ve ne yapacağını sen seçersin. İyi puan alırsan hocanın güveni artar, ilk 11'e yerleşirsin. Hafta içinde <b>Antrenman & Hayat</b> sekmesinden neye çalışacağını seç. İyi sezonlar daha büyük kulüplerden teklif getirir.</p></div>`:''}
+  ${first?`<div class="card"><h3>Nasıl oynanır?</h3><p style="margin:0">Takımını teknik direktör yönetir, sen sadece kendi oyuncunsun. <b>Maça Çık</b> deyince maç canlı başlar; top sana geldiğinde oyun durur ve ne yapacağını sen seçersin. İyi puan alırsan hocanın güveni artar, ilk 11'e yerleşirsin. Hafta içinde <b>Antrenman</b> sekmesinden neye çalışacağını seç, kazandığın parayı <b>Hayat</b> sekmesinde harca. İyi sezonlar daha büyük kulüplerden teklif getirir.</p></div>`:''}
   <div class="grid g2">
    <div class="card"><div class="row" style="gap:16px;flex-wrap:nowrap">${shirt(u,me.num,84)}<div style="min-width:0"><div style="font-size:20px;font-weight:800">${esc(p.name)}</div><div class="muted">${posTags(p)} · ${p.age} yaş · ${esc(u.name)}</div><div style="margin-top:4px"><span class="big">${p.ovr}</span> <span class="muted">/ potansiyel ${p.pot}</span></div></div></div>
-    <div style="margin-top:12px">${atBars()}</div><p class="muted" style="font-size:13px;margin:8px 0 0">Değer ${money(p.value)} · Maaş ${money(me.wage/1000)}/hf · Sözleşme ${me.until}. sezon sonuna kadar</p></div>
+    <div style="margin-top:12px">${atBars()}</div><p class="muted" style="font-size:13px;margin:8px 0 0">Değer ${money(p.value)} · Maaş ${money(me.wage/1000)}/hf · Sözleşme ${me.until}. sezon sonuna kadar</p>${ownIcons()?`<div class="row between" style="margin-top:10px;flex-wrap:nowrap"><span style="font-size:22px">${ownIcons()}</span><button class="small" data-act="tab" data-v="life">Hayat ▶</button></div>`:'<button class="small" style="margin-top:10px" data-act="tab" data-v="life">🛍️ Paranı harca: Hayat ▶</button>'}</div>
    <div><div class="card"><h3>Sıradaki Maç</h3>${nx}</div>
     <div class="card"><h3>Teknik Direktör · ${esc(u.coach.name)}</h3><div class="row between"><span>Sana güveni</span><b>${pct(me.trust)}</b></div>${bar(me.trust)}<p class="muted" style="font-size:12px;margin:8px 0 0">Güven yüksekse benzer güçteki rakiplerinin önüne geçersin. Senin mevkinde ${RBASE[p.pos].toFixed(1).replace('.',',')} üstü maç puanı güveni artırır.</p></div></div>
    <div class="card"><h3>Bu Sezon</h3><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px">${[['Maç',p.apps||0],['Gol',p.goals||0],['Asist',p.asts||0],['Ortalama',avgRating(p)?avgRating(p).toFixed(2):'–']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
@@ -2749,9 +2753,7 @@ function vTrain(){
     <div class="seg">${Object.keys(ATW[p.pos]).map(k=>`<button class="${me.train===k?'on':''}" data-act="meTrain" data-v="${k}">${ATN[k]}</button>`).join('')}<button class="${me.train==='rest'?'on':''}" data-act="meTrain" data-v="rest">😴 Dinlen</button></div>
     <div style="margin-top:14px">${atBars()}</div><div class="row between" style="margin-top:8px;font-size:13px"><span>Kondisyon</span><b>${pct(p.fit)}</b></div>${bar(p.fit)}
     <p class="muted" style="font-size:12px;margin:8px 0 0">Mevkin için en önemli özellikler: ${Object.entries(ATW[p.pos]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>ATN[x[0]]).join(', ')}.</p></div>
-   <div class="card"><h3>Hayat · ${money(me.cash)}</h3><p class="muted" style="font-size:13px;margin:0 0 10px">Haftalık gelirin: maaş ${money(me.wage/1000)} + sponsorlar ${money(me.pop*.3/1000)}.</p>
-    ${Object.entries(UPG).map(([k,x])=>`<div class="row between" style="margin-bottom:10px;flex-wrap:nowrap"><div><b>${x.i} ${x.n}</b><div class="muted" style="font-size:12px">${x.d}</div></div>${me.up[k]?'<span class="good" style="white-space:nowrap">✓ Seninle</span>':`<button class="small" style="white-space:nowrap" data-act="meBuy" data-v="${k}" ${me.cash<x.c?'disabled':''}>${money(x.c)}</button>`}</div>`).join('')}
-    <div class="row between" style="flex-wrap:nowrap"><div><b>🏫 Futbol okulu aç</b><div class="muted" style="font-size:12px">Çocuklar için saha yaptır, ünün 8 artar. İstediğin kadar tekrarlanabilir.</div></div><button class="small" data-act="meBuy" data-v="okul" ${me.cash<.5?'disabled':''}>${money(.5)}</button></div></div></div>`;
+   <div class="card"><h3>Hızını Ne Etkiler?</h3><table>${[['Yaşın',p.age<=21?'çok hızlı':p.age<=24?'hızlı':p.age<=29?'normal':'yavaş'],['Özel antrenör',me.up.koc?'+%35':'yok'],['Ev spor salonu',meLife().ex.salon?'+%12':'yok'],['Moral',(me.mor>=50?'+':'-')+'%'+Math.abs(Math.round((me.mor-50)*.3))],['Haftalık ek kondisyon','+'+((me.up.fizyo?4:0)+homeFit())]].map(([a,b])=>`<tr><td>${a}</td><td class="num"><b>${b}</b></td></tr>`).join('')}</table><button style="margin-top:12px" data-act="tab" data-v="life">Hayat sekmesine git ▶</button></div></div>`;
 }
 function vMates(){
   const u=userTeam(),sq=teamPlayers(u.id).sort((a,b)=>POS_ORDER[a.pos]-POS_ORDER[b.pos]||b.ovr-a.ovr),p=meP(),riv=sq.filter(q=>q.pos===p.pos&&q.id!==p.id&&q.ovr>p.ovr).length;
@@ -2821,6 +2823,85 @@ Object.assign(ACTIONS,{
   meRetireAsk:()=>{UI.modal={type:'retire'};render();},meRetire:()=>meRetire(),mePresident:()=>mePresident(),
   mom:d=>momPick(+d.i),
 });
+/* ---- Hayat: alışveriş, moral, haftalık aktivite, yatırım ---- */
+// Her kategori kademeli: [ad, fiyat (M€), moral, etkisi]. Üst kademe alınırken eskisi yarı fiyatına sayılır.
+const SHOP={
+ tel:{n:'Telefon',i:'📱',t:[['Akıllı telefon',.002,3,'Haftalık aktivitede paylaşım yapıp ün kazanırsın'],['Katlanabilir telefon',.006,5,'Paylaşımların iki kat ün getirir']]},
+ tab:{n:'Tablet',i:'📋',t:[['Taktik tableti',.003,2,'Rakip analizi: sonraki maçta karar anlarında %6 daha isabetlisin'],['Profesyonel analiz tableti',.014,3,'Analizin etkisi %12 olur']]},
+ pc:{n:'Bilgisayar',i:'💻',t:[['Dizüstü bilgisayar',.004,3,'Canlı yayın açıp para kazanabilirsin'],['Oyun bilgisayarı',.016,7,'Yayınların iki kat kazandırır']]},
+ araba:{n:'Araba',i:'🚗',t:[['İkinci el araba',.015,4,'Yolda yorulmazsın: her hafta +1 kondisyon'],['Spor araba',.14,9,'+1 kondisyon, ünün 4 artar'],['Süper spor araba',.65,14,'+1 kondisyon, ünün 7 artar']]},
+ ev:{n:'Ev',i:'🏠',t:[['Kendi dairen',.3,7,'Her hafta +2 kondisyon'],['Villa',1.8,13,'Her hafta +4 kondisyon, havuz ve sinema odası yaptırabilirsin'],['Malikâne',9,19,'Her hafta +6 kondisyon']]}};
+const TICON={araba:['🚗','🏎️','🏎️'],ev:['🏢','🏡','🏰']};
+const EXTRA={kopek:{n:'Köpek sahiplen',i:'🐕',c:.001,m:6,d:'Kötü günde bile kapıda seni bekler'},saat:{n:'Lüks saat',i:'⌚',c:.045,m:4,p:4,d:'Ünün 4 artar'},salon:{n:'Ev spor salonu',i:'🏋️',c:.09,m:2,ev:1,d:'Antrenmandan %12 fazla gelişirsin'},sinema:{n:'Sinema odası',i:'🎬',c:.12,m:6,ev:2,d:'Kamp dönüşü tam bir keyif'},havuz:{n:'Havuz',i:'🏊',c:.2,m:5,ev:2,d:'Her hafta +2 kondisyon'},aile:{n:'Ailene ev al',i:'👨‍👩‍👧',c:.25,m:12,p:4,d:'En güzel hediye. Ünün 4 artar'}};
+const BIZ={kafe:{n:'Kafe',i:'☕',c:.25,w:()=>3},marka:{n:'Giyim markası',i:'👕',c:1.2,w:()=>8+S.me.pop*.2},otel:{n:'Butik otel',i:'🏨',c:6,w:()=>75}};
+const BOOTS=()=>meP().pos==='KL'?[['ref','Refleks eldiveni'],['poz','Güvenli tutuş eldiveni'],['aya','Ayak hâkimiyeti kramponu']]:[['sut','Vuruş kramponu'],['dri','Hız kramponu'],['pas','Kontrol kramponu'],['sav','Sağlam zemin kramponu']];
+const BOOTT=[['Standart',.002,2],['Profesyonel',.014,4]],BOOTM=25; // [kalite, fiyat, özellik artışı], kaç maç dayandığı
+function meLife(){const m=S.me;if(!m.it)m.it={};if(!m.ex)m.ex={};if(!m.biz)m.biz={};if(m.mor==null)m.mor=50;return m;}
+const lv=k=>(S.me.it&&S.me.it[k])||0;
+const moralBase=()=>{const m=meLife();let s=42;for(const k in SHOP)if(lv(k))s+=SHOP[k].t[lv(k)-1][2];for(const k in m.ex)s+=EXTRA[k].m;return Math.min(95,s);};
+const bizW=()=>Object.keys(meLife().biz).reduce((s,k)=>s+BIZ[k].w(),0);
+const homeFit=()=>[0,2,4,6][lv('ev')]+(lv('araba')?1:0)+(meLife().ex.havuz?2:0);
+const meEdge=()=>{const m=meLife();return (m.mor-50)*.005+(m.boot?m.boot.b*.02:0);}; // moral ve krampon her maçta puana küçük etki eder
+const shopPrice=(k,i)=>{const o=lv(k);return +(SHOP[k].t[i][1]-(o?SHOP[k].t[o-1][1]*.5:0)).toFixed(4);};
+const lifeSpend=c=>{const m=meLife();if(m.cash+1e-9<c){toast('Paran yetmiyor');return false;}m.cash=+(m.cash-c).toFixed(4);return true;};
+function lifeBuy(k,i){
+  const m=meLife(),x=SHOP[k]&&SHOP[k].t[i];if(!x||lv(k)>i)return;if(!lifeSpend(shopPrice(k,i)))return;
+  const old=lv(k);m.it[k]=i+1;m.mor=clamp(m.mor+x[2],0,100);if(k==='araba')m.pop=clamp(m.pop+[0,4,7][i]-(old?[0,4,7][old-1]:0),0,100);
+  addNews(`${(TICON[k]||[])[i]||SHOP[k].i} ${x[0]} aldın!`);toast(`${x[0]} artık senin`);save();render();
+}
+function extraBuy(k){const m=meLife(),x=EXTRA[k];if(!x||m.ex[k]||lv('ev')<(x.ev||0)||!lifeSpend(x.c))return;m.ex[k]=1;m.mor=clamp(m.mor+x.m,0,100);if(x.p)m.pop=clamp(m.pop+x.p,0,100);addNews(`${x.i} ${x.n}: tamamlandı.`);toast(`${x.i} Hayırlı olsun!`);save();render();}
+function bizBuy(k){const m=meLife(),x=BIZ[k];if(!x||m.biz[k]||!lifeSpend(x.c))return;m.biz[k]=1;addNews(`${x.i} ${x.n} açtın: haftada yaklaşık ${money(x.w()/1000)} kazandırır.`);toast(`${x.n} açıldı`);save();render();}
+function bootBuy(k,q){const m=meLife(),b=BOOTS().find(x=>x[0]===k),t=BOOTT[q];if(!b||!t||!lifeSpend(t[1]))return;m.boot={k,b:t[2],left:BOOTM,n:`${t[0]} ${b[1].toLocaleLowerCase('tr')}`};toast(`Yeni ${b[1].toLocaleLowerCase('tr')} ayağında`.replace('eldiveni ayağında','eldiveni elinde'));save();render();}
+// Haftalık aktivite: iki maç arasında bir tane yapılabilir
+const ACTV={
+ dinlen:{n:'Masaj ve sauna',i:'💆',c:.001,d:'+12 kondisyon',f:()=>({fit:12,mor:2})},
+ yemek:{n:'Arkadaşlarınla yemek',i:'🍽️',c:.002,d:'+6 moral, -2 kondisyon',f:()=>({mor:6,fit:-2})},
+ hastane:{n:'Çocuk hastanesini ziyaret et',i:'🧸',c:0,d:'+3 moral, +2 ün, -2 kondisyon',f:()=>({mor:3,pop:2,fit:-2})},
+ post:{n:'Paylaşım yap',i:'🤳',c:0,need:['tel',1],d:'Ün kazandırır, bazen tepki çeker',f:()=>Math.random()<.14?{pop:-2,mor:-3,msg:'Paylaşımın yanlış anlaşıldı, tepki çektin.'}:{pop:rint(1,2)*lv('tel'),mor:1,msg:'Paylaşımın çok beğenildi!'}},
+ yayin:{n:'Canlı yayın aç',i:'🎮',c:0,need:['pc',1],d:'Üne göre para, +3 moral, -4 kondisyon',f:()=>({ck:Math.round((2+S.me.pop*.15)*lv('pc')),mor:3,fit:-4})},
+ analiz:{n:'Rakibi analiz et',i:'📋',c:0,need:['tab',1],d:'Sonraki maçta karar anlarında daha isabetlisin',f:()=>{S.me.scan=lv('tab');return {tr:1,msg:'Rakip savunmanın açıklarını not aldın.'};}},
+ sur:{n:'Uzun bir yolculuğa çık',i:'🛣️',c:.001,need:['araba',1],d:'Arabana göre +4 ile +10 arası moral',f:()=>({mor:1+3*lv('araba')})},
+ parti:{n:'Villada davet ver',i:'🎉',c:.015,need:['ev',2],d:'+10 moral, +4 ün, -10 kondisyon, hoca pek sevmez',f:()=>({mor:10,pop:4,fit:-10,tr:-2})},
+ tatil:{n:'Kısa tatile çık',i:'🏝️',c:.025,cd:10,d:'+18 moral, +25 kondisyon, -3 hoca güveni (10 haftada bir)',f:()=>({mor:18,fit:25,tr:-3})}};
+function lifeFx(x){ // etkileri uygular, özet metin döndürür
+  const m=meLife(),p=meP(),R=[],a=(k,l)=>{if(x[k]){R.push(`${l} ${x[k]>0?'+':''}${x[k]}`);return x[k];}return 0;};
+  m.trust=clamp(m.trust+a('tr','hoca güveni'),0,100);m.pop=clamp(m.pop+a('pop','ün'),0,100);m.mor=clamp(m.mor+a('mor','moral'),0,100);p.fit=clamp(p.fit+a('fit','kondisyon'),25,100);
+  if(x.ck){m.cash=Math.max(0,+(m.cash+x.ck/1000).toFixed(4));R.push(`${x.ck>0?'+':'-'}${money(Math.abs(x.ck)/1000)}`);}
+  return R.join(' · ');
+}
+function doActivity(k){
+  const m=meLife(),x=ACTV[k];if(!x||m.aw===S.slot||(x.need&&lv(x.need[0])<x.need[1])||(x.cd&&m.cd&&m.cd[k]>S.season*100+S.slot))return;if(!lifeSpend(x.c))return;
+  m.aw=S.slot;if(x.cd)(m.cd=m.cd||{})[k]=S.season*100+S.slot+x.cd;const r=x.f(),fx=lifeFx(r);
+  m.al=`${x.i} ${r.msg||x.n+'.'} ${fx}`;toast(m.al);save();render();
+}
+function vLife(){
+  const m=meLife(),s=UI.life||'shop',b=moralBase(),btn=(act,at,c,ok=true)=>`<button class="small primary" style="white-space:nowrap" data-act="${act}" ${at} ${m.cash+1e-9<c||!ok?'disabled':''}>${money(c)}</button>`;
+  const line=(ic,n,d,r)=>`<div class="row between" style="flex-wrap:nowrap;padding:8px 0;border-top:1px solid var(--line)"><div class="row" style="gap:10px;flex-wrap:nowrap;min-width:0"><span style="font-size:24px">${ic}</span><div><b>${n}</b><div class="muted" style="font-size:12px">${d}</div></div></div>${r}</div>`;
+  const own='<span class="good" style="white-space:nowrap">✓ Senin</span>';
+  const top=`<div class="card"><div class="grid g3" style="gap:14px"><div><div class="muted" style="font-size:12px">Cüzdan</div><div class="big gold">${money(m.cash)}</div><div class="muted" style="font-size:12px">Haftada ${money((m.wage+m.pop*.3+bizW())/1000)} giriyor</div></div>
+    <div><div class="row between"><span>😊 Moral</span><b>${pct(m.mor)}</b></div>${bar(m.mor)}<div class="muted" style="font-size:12px;margin-top:4px">Yaşam tarzın moralini zamanla ${pct(b)} seviyesine çeker. Moralin yüksekse daha iyi oynar ve daha hızlı gelişirsin.</div></div>
+    <div><div class="muted" style="font-size:12px;margin-bottom:4px">Sahip oldukların</div><div style="font-size:26px;line-height:1.4">${ownIcons()||'<span class="muted" style="font-size:13px">Henüz bir şey almadın.</span>'}</div></div></div></div>
+   <div class="seg" style="margin-bottom:12px">${[['shop','🛍️ Alışveriş'],['act','📅 Haftalık aktivite'],['biz','💼 Ekip ve yatırım']].map(([k,l])=>`<button class="${s===k?'on':''}" data-act="lifeTab" data-v="${k}">${l}</button>`).join('')}</div>`;
+  if(s==='act')return top+`<div class="card"><h3>Haftalık Aktivite</h3><p class="muted" style="font-size:13px;margin:0 0 8px">${m.aw===S.slot?`Bu haftanın hakkını kullandın. ${m.al?`<b>${esc(m.al)}</b>`:''} Sonraki maçtan sonra yenisini seçebilirsin.`:'İki maç arasında bir aktivite seçebilirsin.'}</p>
+    ${Object.entries(ACTV).map(([k,x])=>{const no=x.need&&lv(x.need[0])<x.need[1],cd=x.cd&&m.cd&&m.cd[k]>S.season*100+S.slot;return line(x.i,x.n,x.d,no?`<span class="muted" style="font-size:12px;text-align:right">🔒 ${SHOP[x.need[0]].t[x.need[1]-1][0]} gerekir</span>`:`<button class="small" style="white-space:nowrap" data-act="lifeAct" data-v="${k}" ${m.aw===S.slot||cd||m.cash+1e-9<x.c?'disabled':''}>${cd?'Daha erken':x.c?money(x.c):'Ücretsiz'}</button>`);}).join('')}</div>`;
+  if(s==='biz')return top+`<div class="grid g2"><div class="card"><h3>Ekibin</h3>${Object.entries(UPG).map(([k,x])=>line(x.i,x.n,x.d,m.up[k]?'<span class="good" style="white-space:nowrap">✓ Seninle</span>':btn('meBuy',`data-v="${k}"`,x.c))).join('')}${line('🏫','Futbol okulu aç','Çocuklar için saha yaptır, ünün 8 artar. Tekrarlanabilir.',btn('meBuy','data-v="okul"',.5))}</div>
+    <div class="card"><h3>Yatırımların</h3>${Object.entries(BIZ).map(([k,x])=>line(x.i,x.n,`Haftada yaklaşık ${money(x.w()/1000)} kazandırır`,m.biz[k]?'<span class="good" style="white-space:nowrap">✓ İşletiyorsun</span>':btn('bizBuy',`data-v="${k}"`,x.c))).join('')}</div></div>`;
+  const bt=m.boot;
+  return top+`<div class="grid g2">
+   <div class="card"><h3>👟 ${meP().pos==='KL'?'Eldiven ve Krampon':'Krampon'}</h3><p style="font-size:13px;margin:0 0 8px">${bt?`Üzerinde: <b>${esc(bt.n)}</b> · ${ATN[bt.k]} +${bt.b} · <b class="${bt.left<=5?'warn':''}">${bt.left} maç</b> ömrü kaldı`:'<span class="warn">Eski ayakkabılarla oynuyorsun, hiçbir artısı yok.</span>'}</p>
+    ${BOOTS().map(([k,n])=>line(meP().pos==='KL'&&k!=='aya'?'🧤':'👟',n,`Karar anlarında ${ATN[k]} +${BOOTT[0][2]} ya da +${BOOTT[1][2]}, ${BOOTM} maç dayanır`,`<div class="row" style="gap:4px;flex-wrap:nowrap">${BOOTT.map((t,q)=>`<button class="small ${q?'primary':''}" style="white-space:nowrap" data-act="bootBuy" data-v="${k}" data-q="${q}" title="${t[0]}" ${m.cash+1e-9<t[1]?'disabled':''}>+${t[2]} · ${money(t[1])}</button>`).join('')}</div>`)).join('')}</div>
+   ${Object.entries(SHOP).map(([k,x])=>`<div class="card"><h3>${x.i} ${x.n}</h3>${x.t.map((t,i)=>line((TICON[k]||[])[i]||x.i,t[0],`${t[3]} · moral +${t[2]}`,lv(k)===i+1?own:lv(k)>i+1?'<span class="muted" style="font-size:12px">Geride kaldı</span>':btn('lifeBuy',`data-v="${k}" data-i="${i}"`,shopPrice(k,i)))).join('')}${lv(k)&&lv(k)<x.t.length?'<p class="muted" style="font-size:12px;margin:8px 0 0">Eskisi yarı fiyatına sayıldı.</p>':''}</div>`).join('')}
+   <div class="card"><h3>✨ Diğer</h3>${Object.entries(EXTRA).map(([k,x])=>line(x.i,x.n,`${x.d} · moral +${x.m}`,m.ex[k]?own:lv('ev')<(x.ev||0)?`<span class="muted" style="font-size:12px;text-align:right">🔒 ${SHOP.ev.t[x.ev-1][0]} gerekir</span>`:btn('extraBuy',`data-v="${k}"`,x.c))).join('')}</div></div>`;
+}
+const ownIcons=()=>{const m=meLife();return [m.boot?(BOOTS().length===3&&m.boot.k!=='aya'?'🧤':'👟'):'',...Object.keys(SHOP).map(k=>lv(k)?((TICON[k]||[])[lv(k)-1]||SHOP[k].i):''),...Object.keys(m.ex).map(k=>EXTRA[k].i),...Object.keys(m.biz).map(k=>BIZ[k].i)].filter(Boolean).join(' ');};
+EVS.push(
+ {t:'🎮 Arkadaşların sabaha kadar sürecek bir oyun turnuvasına çağırıyor.',if:()=>lv('pc')>0,o:[['Sabahla',{mor:7,fit:-12,tr:-1},'Turnuvayı kazandınız ama gözlerin kapanıyor.'],['Bir saat oyna, yat',{mor:3,fit:-2},'Tam kararında bir akşam.'],['Bilgisayarı kapat',{fit:4},'Erkenden uyudun.']]},
+ {t:'🏎️ Tesis çıkışında genç bir hayran, spor arabanın önünde seninle fotoğraf çektirmek istiyor.',if:()=>lv('araba')>1,o:[['Direksiyona oturt, öyle çek',{pop:4,mor:2},'Fotoğraf her yerde paylaşıldı.'],['Hızlıca çektir, geç',{pop:1},'Çocuk yine de çok sevindi.'],['Vaktin yok de',{pop:-3},'Bu cevap sosyal medyaya düştü.']]},
+ {t:'🚗 Sabah uyuyakaldın, antrenmana geç kalıyorsun.',if:()=>lv('araba')>0,o:[['Hocayı ara, haber ver',{tr:-1},'Hoca aradığın için teşekkür etti.'],['Yolda hız yap',{ck:-5,pop:-2,tr:-1},'Radara yakalandın, ceza yedin.'],['Sessizce arkadan gir',{tr:-4},'Herkes fark etti.']]},
+ {t:'📺 Bir televizyon programı evinde çekim yapmak istiyor.',if:()=>lv('ev')>1,o:[['Kapıyı aç',{ck:40,pop:5,mor:-2},'Bölüm izlenme rekoru kırdı.'],['Evim özelim',{mor:2,tr:1},'Huzurun bozulmadı.']]},
+ {t:'🐕 Köpeğin bütün gece havladı, hiç uyuyamadın.',if:(p,m)=>m.ex&&m.ex.kopek,o:[['Sabah birlikte koşuya çık',{mor:4,fit:-3},'İkiniz de rahatladınız.'],['Öğlen uykusu yap',{fit:4},'Biraz toparladın.']]},
+ {t:'📱 Eski bir okul arkadaşın mesaj attı: borç para istiyor.',if:()=>lv('tel')>0,o:[['Yardım et',{ck:-3,mor:5},'Çok duygulandı, sana yemek ısmarladı.'],['Kibarca reddet',{mor:-1},'Biraz için burkuldu.']]});
+Object.assign(ACTIONS,{lifeTab:d=>{UI.life=d.v;render();},lifeBuy:d=>lifeBuy(d.v,+d.i),extraBuy:d=>extraBuy(d.v),bizBuy:d=>bizBuy(d.v),bootBuy:d=>bootBuy(d.v,+d.q),lifeAct:d=>doActivity(d.v)});
 
 /* ======================= BAŞLAT ======================= */
 UI.saved=load();
