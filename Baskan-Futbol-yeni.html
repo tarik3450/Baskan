@@ -99,6 +99,7 @@ label.f{display:grid;gap:4px;font-size:13px;color:var(--muted)}
 body.touring .main{padding-bottom:260px}
 .guide-step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
 .guide-step .n{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:900;font-size:18px}
+.lnk{cursor:pointer}.lnk:hover{color:var(--accent);text-decoration:underline}
 /* canlı maç */
 .mom{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(600px,calc(100% - 24px));z-index:40;background:var(--panel);border:2px solid var(--gold);border-radius:14px;padding:14px;box-shadow:0 14px 44px rgba(0,0,0,.65)}
 .mom-m{display:none}@media (max-width:820px){.mom-m{display:block}}
@@ -1778,7 +1779,7 @@ function offersHtml(){
 }
 function tlogHtml(){
   const f=UI.tlf||'all',u=userTeam(),L=(S.tlog||[]).filter(x=>f==='all'||(f==='lg'&&[x.f,x.t].some(id=>id!=null&&T(id)&&T(id).lg===u.lg))||(f==='me'&&(x.f===u.id||x.t===u.id))).slice(0,40);
-  const nm=id=>id==null?'<span class="muted">Serbest</span>':T(id)?`<div class="row" style="gap:6px;flex-wrap:nowrap">${crest(T(id),16)}${esc(T(id).short)}</div>`:'?';
+  const nm=id=>id==null?'<span class="muted">Serbest</span>':T(id)?`<div class="row lnk" ${lnk(T(id))} style="gap:6px;flex-wrap:nowrap">${crest(T(id),16)}${esc(T(id).short)}</div>`:'?';
   return `<div class="card"><div class="row between"><h3 style="margin:0">🔁 Son Transferler</h3><div class="seg">${[['all','Tümü'],['lg','Benim ligim'],['me','Benim kulübüm']].map(([k,l])=>`<button class="small ${f===k?'on':''}" data-act="tlf" data-v="${k}">${l}</button>`).join('')}</div></div>
    ${L.length?`<div class="tbl-wrap" style="margin-top:8px"><table><tr><th>Sezon</th><th>Oyuncu</th><th class="num">Yaş</th><th class="num">Güç</th><th>Nereden</th><th>Nereye</th><th class="num">Bedel</th></tr>${L.map(x=>`<tr><td class="muted">${x.s}</td><td>${esc(x.n)} <span class="muted" style="font-size:11px">${x.pos}</span></td><td class="num">${x.a}</td><td class="num">${x.o}</td><td>${nm(x.f)}</td><td>${nm(x.t)}</td><td class="num">${x.fee?money(x.fee):'-'}</td></tr>`).join('')}</table></div>`:'<p class="muted" style="margin:8px 0 0">Henüz transfer yok. Kulüpler yaz ve devre arası transfer dönemlerinde alım yapar.</p>'}</div>`;
 }
@@ -1821,7 +1822,7 @@ function hireCoach(i){
 const stadiumCost=t=>+(5+t.capacity/10000*1.5).toFixed(1);
 const facilityCost=t=>4*t.facility;
 const ACTIONS={
-  tab:d=>{UI.tab=d.v;if(UI.set.pid==='new')UI.set.pid=null;UI.sale=null;render();window.scrollTo(0,0);},
+  tab:d=>{UI.tab=d.v;UI.tm=null;UI.tmBack=null;UI.tmQ='';if(UI.set.pid==='new')UI.set.pid=null;UI.sale=null;render();window.scrollTo(0,0);},
   play:d=>playWeek(d.quick||undefined),
   simNext:()=>simTo(1e9,true),
   simTo:d=>simTo(+d.k,false),
@@ -1927,14 +1928,14 @@ function render(){
   document.body.classList.toggle('touring',UI.tour!=null);
   if(!S||S.userTeamId==null){app.innerHTML=renderStart();if(UI.start==='create')updatePreview();return;}
   if(S.gameOver&&!UI.modal){app.innerHTML=isFut()?careerOver():renderGameOver();return;}
-  if(isFut()){const V={overview:vMe,train:vTrain,life:vLife,squad:vMates,calendar:vCalendar,league:vLeague,fixtures:vFixtures,europe:vEurope,transfer:vMeOffers,career:vCareer,settings:setGeneral};
+  if(isFut()){const V={overview:vMe,train:vTrain,life:vLife,squad:vMates,calendar:vCalendar,league:vLeague,fixtures:vFixtures,europe:vEurope,clubs:vClubs,transfer:vMeOffers,career:vCareer,settings:setGeneral};
     app.innerHTML=futHeader()+`<div class="wrap main">${(V[UI.tab]||vMe)()}</div>`+renderModal();return;}
-  const views={overview:vOverview,squad:vSquad,tactics:vTactics,calendar:vCalendar,league:vLeague,fixtures:vFixtures,europe:vEurope,transfer:vTransfer,club:vClub,settings:vSettings};
+  const views={overview:vOverview,squad:vSquad,tactics:vTactics,calendar:vCalendar,league:vLeague,fixtures:vFixtures,europe:vEurope,clubs:vClubs,transfer:vTransfer,club:vClub,settings:vSettings};
   app.innerHTML=renderHeader()+`<div class="wrap main">${(views[UI.tab]||vOverview)()}</div>`+renderModal()+renderTour();
 }
 function renderHeader(){
   const u=userTeam(),cs=curSlot(),done=cs>=S.cal.length,uc=cupOf(u.id);
-  const tabs=[['overview','Genel'],['tactics','Taktik'],['squad','Kadro'],['calendar','Takvim'],['league','Puan Durumu'],['fixtures','Fikstür'],...(S.cups?[['europe','Avrupa']]:[]),['transfer','Transfer'],['club','Başkanlık'],['settings','⚙ Ayarlar']];
+  const tabs=[['overview','Genel'],['tactics','Taktik'],['squad','Kadro'],['calendar','Takvim'],['league','Puan Durumu'],['fixtures','Fikstür'],...(S.cups?[['europe','Avrupa']]:[]),['clubs','Kulüpler'],['transfer','Transfer'],['club','Başkanlık'],['settings','⚙ Ayarlar']];
   return `<header class="top"><div class="wrap">
     <img class="brand" src="${LOGO_SM}" alt="Başkan" title="Başkan Futbol" width="36" height="36">${crest(u,38)}<div><div class="club-name">${esc(u.name)}</div><div class="muted" style="font-size:12px">${esc(lgName(u.lg))} · ${diffOf().n} · Sezon ${S.season} · ${slotLabel(cs)}</div></div>
     <div class="chips"><span class="chip">💰 ${money(u.budget)}</span><span class="chip">📣 Taraftar ${pct(u.fanSat)}</span><span class="chip">🗳 Destek ${pct(S.support)}</span><span class="chip">🏆 ${posOf(u.id)}. sıra</span>${(S.offers||[]).length?`<span class="chip" data-act="tab" data-v="transfer" style="cursor:pointer;border-color:var(--gold)">📨 ${S.offers.length} teklif</span>`:''}${uc?`<span class="chip">🌍 ${CUPS[uc].s} · ${cupStage(uc,u.id)}</span>`:''}</div>
@@ -1947,7 +1948,7 @@ function vOverview(){
   const u=userTeam(),nm=nextMatch(u.id),sp=supportParts();
   let next='<p class="muted">Bu sezon başka maç kalmadı. Üstteki butonla sezonu bitir.</p>';
   if(nm){const home=nm.h===u.id,o=T(home?nm.a:nm.h);
-    next=`<div style="margin-bottom:8px">${compChip(nm)} <span class="muted" style="font-size:13px">${esc(stageLabel(nm))}</span></div><div class="row" style="gap:14px">${crest(u,44)}<div class="big">vs</div>${crest(o,44)}<div><b>${esc(o.name)}</b><div class="muted">${nm.neutral?'Tarafsız saha (final)':home?'İç saha · '+esc(u.stadium):'Deplasman · '+esc(o.stadium)}</div>
+    next=`<div style="margin-bottom:8px">${compChip(nm)} <span class="muted" style="font-size:13px">${esc(stageLabel(nm))}</span></div><div class="row" style="gap:14px">${crest(u,44)}<div class="big">vs</div>${crest(o,44)}<div><b class="lnk" ${lnk(o)}>${esc(o.name)}</b><div class="muted">${nm.neutral?'Tarafsız saha (final)':home?'İç saha · '+esc(u.stadium):'Deplasman · '+esc(o.stadium)}</div>
     <div class="muted">${esc(lgName(o.lg))}${isPool(o.lg)?'':`: ${posOf(o.id)}. sıra`} · Form: ${formHtml(o.st.form)||'-'}</div></div></div>
     <div class="row" style="margin-top:10px"><button data-act="tab" data-v="tactics">Taktiği Hazırla</button><button class="primary" data-act="play">Maçı Canlı İzle ▶</button></div>`;}
   if(nm){const tired=userTeam().lineup.map(id=>P(id)).filter(p=>p&&p.fit<70).sort((a,b)=>a.fit-b.fit);
@@ -2060,7 +2061,7 @@ function vPool(lg){
   return `${lgSeg(lg,'lgView')}<div class="card"><h3>${esc(lgName(lg))} · ${ts.length} kulüp</h3>
    <p class="muted" style="font-size:13px;margin:0 0 8px">Bu kulüpler lig maçı oynamaz: Avrupa kupalarında rakibin olurlar, oyuncularını Transfer sekmesinden alabilirsin. Gelecek sezon kupaya katılım güç sırasına göre belirlenir.</p>
    <div class="tbl-wrap"><table><tr><th>#</th><th>Kulüp</th><th>Şehir</th><th class="num">Güç</th><th class="num">Kadro değeri</th><th>Bu sezon</th></tr>
-   ${ts.map(({t,p},i)=>{const ck=cupOf(t.id);return `<tr><td>${i+1}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap">${crest(t,20)}${esc(t.name)}</div></td><td class="muted">${esc(t.city||'')}</td><td class="num">${Math.round(p)}</td><td class="num">${money(squadValue(t.id))}</td><td>${ck?`<span class="cup-chip" style="background:${CUPS[ck].c}">${CUPS[ck].s}</span> <span class="muted" style="font-size:12px">${cupStage(ck,t.id)}</span>`:'<span class="muted">-</span>'}</td></tr>`;}).join('')}
+   ${ts.map(({t,p},i)=>{const ck=cupOf(t.id);return `<tr><td>${i+1}</td><td><div class="row lnk" ${lnk(t)} style="gap:8px;flex-wrap:nowrap">${crest(t,20)}${esc(t.name)}</div></td><td class="muted">${esc(t.city||'')}</td><td class="num">${Math.round(p)}</td><td class="num">${money(squadValue(t.id))}</td><td>${ck?`<span class="cup-chip" style="background:${CUPS[ck].c}">${CUPS[ck].s}</span> <span class="muted" style="font-size:12px">${cupStage(ck,t.id)}</span>`:'<span class="muted">-</span>'}</td></tr>`;}).join('')}
    </table></div></div>`;
 }
 function vLeague(){
@@ -2073,7 +2074,7 @@ function vLeague(){
   const zone=i=>{if(!S.cups&&S.world!=='real')return '';const AL=curAlloc();for(const ck in AL){const r=AL[ck][lg];if(r&&i+1>=r[0]&&i+1<=r[1])return CUPS[ck].c;}return '';};
   return `${Object.keys(S.lgs).length>1?lgSeg(lg,'lgView'):''}<div class="card"><h3>${esc(lgName(lg))} · Puan Durumu</h3><div class="tbl-wrap"><table>
    <tr><th>#</th><th>Kulüp</th><th class="num">O</th><th class="num">G</th><th class="num">B</th><th class="num">M</th><th class="num">AG</th><th class="num">YG</th><th class="num">Av</th><th class="num">P</th><th>Form</th></tr>
-   ${standings(lg).map((t,i)=>{const z=zone(i);return `<tr class="${t.id===u.id?'me':''}"><td style="${z?`box-shadow:inset 3px 0 0 ${z}`:''}">${i+1}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap">${crest(t,20)}${esc(t.name)}</div></td><td class="num">${t.st.p}</td><td class="num">${t.st.w}</td><td class="num">${t.st.d}</td><td class="num">${t.st.l}</td><td class="num">${t.st.gf}</td><td class="num">${t.st.ga}</td><td class="num">${t.st.gf-t.st.ga}</td><td class="num"><b>${t.st.pts}</b></td><td>${formHtml(t.st.form)}</td></tr>`;}).join('')}
+   ${standings(lg).map((t,i)=>{const z=zone(i);return `<tr class="${t.id===u.id?'me':''}"><td style="${z?`box-shadow:inset 3px 0 0 ${z}`:''}">${i+1}</td><td><div class="row lnk" ${lnk(t)} style="gap:8px;flex-wrap:nowrap">${crest(t,20)}${esc(t.name)}</div></td><td class="num">${t.st.p}</td><td class="num">${t.st.w}</td><td class="num">${t.st.d}</td><td class="num">${t.st.l}</td><td class="num">${t.st.gf}</td><td class="num">${t.st.ga}</td><td class="num">${t.st.gf-t.st.ga}</td><td class="num"><b>${t.st.pts}</b></td><td>${formHtml(t.st.form)}</td></tr>`;}).join('')}
   </table></div>${S.cups?`<p class="muted" style="font-size:12px;margin:8px 0 0">Sezon sonu sırası gelecek sezonun Avrupa kupalarını belirler: ${Object.keys(CUPS).map(ck=>`<span class="cup-chip" style="background:${CUPS[ck].c}">${CUPS[ck].n}</span>`).join(' ')}</p>`:''}</div>
   <div class="grid g2">
   <div class="card"><h3>Gol Krallığı</h3>${scorers.length?`<div class="tbl-wrap"><table><tr><th>#</th><th>Oyuncu</th><th>Kulüp</th><th class="num">Gol</th><th class="num">Asist</th></tr>${scorers.map((p,i)=>`<tr class="${p.teamId===u.id?'me':''}"><td>${i+1}</td><td>${esc(p.name)}</td><td>${esc(T(p.teamId).short)}</td><td class="num"><b>${p.goals}</b></td><td class="num">${p.asts||0}</td></tr>`).join('')}</table></div>${S.cups?'<p class="muted" style="font-size:11px;margin:6px 0 0">Goller tüm kulvarlardan (lig + Avrupa).</p>':''}`:'<p class="muted">Henüz gol atılmadı.</p>'}</div>
@@ -2086,7 +2087,7 @@ function vFixtures(){
   return `<div class="grid g3">${L.fixtures.map((round,w)=>{const res=L.results[w];
     return `<div class="card" style="${w===nextR?'border-color:var(--accent)':''}"><h3>${lbl(w)} ${w===nextR?'<span class="good">· sıradaki</span>':''}</h3>
     ${round.map(([h,a])=>{const r=res&&res.find(x=>x.h===h&&x.a===a);const me=h===u.id||a===u.id;
-      return `<div class="fixture ${me?'me':''}"><span class="h">${esc(T(h).short)}</span><span class="r">${r?r.hg+'-'+r.ag:'–'}</span><span>${esc(T(a).short)}</span></div>${r&&me?scorerRow(r):''}`;}).join('')}
+      return `<div class="fixture ${me?'me':''}"><span class="h lnk" ${lnk(T(h))}>${esc(T(h).short)}</span><span class="r">${r?r.hg+'-'+r.ag:'–'}</span><span class="lnk" ${lnk(T(a))}>${esc(T(a).short)}</span></div>${r&&me?scorerRow(r):''}`;}).join('')}
     ${lgTeams(u.lg).length%2&&!round.some(m=>m.includes(u.id))?'<div class="muted" style="font-size:12px">Bu hafta bay geçiyorsun</div>':''}</div>`;}).join('')}</div>`;
 }
 function tieHtml(x,ko,uid){
@@ -2102,7 +2103,7 @@ function vEurope(){
   const seg=`<div class="seg" style="margin-bottom:12px">${Object.keys(S.cups).map(k=>`<button class="small ${k===ck?'on':''}" data-act="cupView" data-v="${k}">${CUPS[k].n}${cupOf(u.id)===k?' ★':''}</button>`).join('')}</div>`;
   const lgTag=t=>`<span class="muted" style="font-size:10px">${esc(lgName(t.lg).replace(/ 20\d\d-\d\d$/,'').replace('Trendyol ',''))}</span>`;
   const table=(ids,zone)=>`<div class="tbl-wrap"><table><tr><th>#</th><th>Kulüp</th><th class="num">O</th><th class="num">G</th><th class="num">B</th><th class="num">M</th><th class="num">AG</th><th class="num">YG</th><th class="num">Av</th><th class="num">P</th></tr>
-    ${sortSt(C.gst,ids).map((id,i)=>{const t=T(id),st=C.gst[id],z=zone(i);return `<tr class="${id===u.id?'me':''}"><td style="${z?`box-shadow:inset 3px 0 0 ${z}`:''}">${i+1}</td><td><div class="row" style="gap:6px;flex-wrap:nowrap">${crest(t,18)}${esc(t.name)} ${lgTag(t)}</div></td><td class="num">${st.p}</td><td class="num">${st.w}</td><td class="num">${st.d}</td><td class="num">${st.l}</td><td class="num">${st.gf}</td><td class="num">${st.ga}</td><td class="num">${st.gf-st.ga}</td><td class="num"><b>${st.pts}</b></td></tr>`;}).join('')}</table></div>`;
+    ${sortSt(C.gst,ids).map((id,i)=>{const t=T(id),st=C.gst[id],z=zone(i);return `<tr class="${id===u.id?'me':''}"><td style="${z?`box-shadow:inset 3px 0 0 ${z}`:''}">${i+1}</td><td><div class="row lnk" ${lnk(t)} style="gap:6px;flex-wrap:nowrap">${crest(t,18)}${esc(t.name)} ${lgTag(t)}</div></td><td class="num">${st.p}</td><td class="num">${st.w}</td><td class="num">${st.d}</td><td class="num">${st.l}</td><td class="num">${st.gf}</td><td class="num">${st.ga}</td><td class="num">${st.gf-st.ga}</td><td class="num"><b>${st.pts}</b></td></tr>`;}).join('')}</table></div>`;
   const fin=C.fin?`<div class="tie"><div class="row between" style="flex-wrap:nowrap"><span class="${C.fin.w===C.fin.a?'w':''}">${esc(T(C.fin.a).name)}</span><span>${C.fin.r?C.fin.r.hg:'–'}</span></div><div class="row between" style="flex-wrap:nowrap"><span class="${C.fin.w===C.fin.b?'w':''}">${esc(T(C.fin.b).name)}</span><span>${C.fin.r?C.fin.r.ag:'–'}</span></div>${C.fin.r&&C.fin.r.pen?`<div class="muted" style="font-size:11px">pen. ${C.fin.r.pen[0]}-${C.fin.r.pen[1]}</div>`:''}</div>`:'<p class="muted">Yarı finaller bitince belli olacak.</p>';
   const nextC=S.cal.slice(S.slot).find(x=>x.t==='C');
   const nextLbl=nextC?(nextC.k==='g'?(lg?`Lig aşaması ${nextC.md+1}. maç`:`Grup ${nextC.md+1}. maç`):nextC.k==='f'?'Final':STAGE[nextC.k]+(nextC.leg?' rövanş':' ilk maç')):'';
@@ -2112,7 +2113,7 @@ function vEurope(){
   const rules=lg?"36 takımlı lig aşaması: her takım 4'ü iç sahada, 4'ü deplasmanda 8 farklı rakiple oynar ve hepsi tek tabloda sıralanır. İlk 8 doğrudan son 16'ya, 9-24 arası play-off'a kalır, 25-36 elenir. Play-off, son 16, çeyrek ve yarı final çift maç (eşitlikte penaltılar), final tarafsız sahada tek maç."
     :`Gruplardan ilk iki çıkar; ${G8?'son 16, ':''}çeyrek ve yarı final çift maç (eşitlikte penaltılar), final tarafsız sahada tek maç.`;
   const myFx=lg&&C.gst[u.id]?C.gfix.map((md,i)=>{const m=md.find(([a,b])=>a===u.id||b===u.id);if(!m)return '';const home=m[0]===u.id,o=T(home?m[1]:m[0]),r=(C.gres[i]||[]).find(x=>x.h===m[0]&&x.a===m[1]);
-    return `<tr><td>${i+1}.</td><td><div class="row" style="gap:6px;flex-wrap:nowrap">${crest(o,18)}${esc(o.name)} ${lgTag(o)}</div></td><td class="muted">${home?'iç saha':'deplasman'}</td><td class="num">${r?`<b>${r.hg}-${r.ag}</b>`:'–'}</td></tr>`;}).join(''):'';
+    return `<tr><td>${i+1}.</td><td><div class="row lnk" ${lnk(o)} style="gap:6px;flex-wrap:nowrap">${crest(o,18)}${esc(o.name)} ${lgTag(o)}</div></td><td class="muted">${home?'iç saha':'deplasman'}</td><td class="num">${r?`<b>${r.hg}-${r.ag}</b>`:'–'}</td></tr>`;}).join(''):'';
   const zone=i=>i<8?'var(--accent)':i<24?'var(--gold)':'';
   return `${seg}<div class="card" style="border-color:${cf.c}"><div class="row between"><h3 style="margin:0">${cf.n}</h3><span class="muted" style="font-size:13px">${C.winner!=null?`🏆 Şampiyon: <b>${esc(T(C.winner).name)}</b>`:nextC?'Sıradaki tur: '+nextLbl:''}</span></div>
     <p class="muted" style="font-size:12px;margin:6px 0 0">Ödüller: katılım ${money(cf.prize.part)}, galibiyet ${money(cf.prize.w)}, beraberlik ${money(cf.prize.d)}, ${lg?`play-off ${money(cf.prize.po)}, `:''}${lg||G8?`son 16 ${money(cf.prize.r16)}, `:''}çeyrek final ${money(cf.prize.qf)}, yarı final ${money(cf.prize.sf)}, final ${money(cf.prize.f)}, şampiyonluk +${money(cf.prize.win)}. ${rules}</p></div>
@@ -2141,7 +2142,7 @@ function vTransfer(){
    </div>
    <div class="tbl-wrap"><table><tr><th>Mevki</th><th>Oyuncu</th><th class="num">Yaş</th><th class="num">Güç</th><th class="num">Pot.</th><th>Kulübü</th><th>Lig</th><th class="num">Bedel</th><th class="num">Maaş/hf</th><th></th></tr>
    ${list.map(p=>{const cost=askingPrice(p)+signingFee(p),t=p.teamId!=null?T(p.teamId):null;
-     return `<tr><td style="white-space:nowrap">${posTags(p)}</td><td>${esc(p.name)}${isOut(p)?` <span class="bad" style="font-size:11px">${outTag(p)}</span>`:''}</td><td class="num">${p.age}</td><td class="num"><b>${p.ovr}</b></td><td class="num muted">${p.pot}</td><td>${t?`<div class="row" style="gap:6px;flex-wrap:nowrap">${crest(t,18)}${esc(t.short)}</div>`:'<span class="muted">Serbest</span>'}</td><td class="muted" style="font-size:12px;white-space:nowrap">${t?esc(lgName(t.lg).replace(/ 20dd-dd$/,'').replace('Trendyol ','')):'-'}</td><td class="num">${money(cost)}${p.teamId==null?' <span class="muted" style="font-size:11px">(imza)</span>':''}</td><td class="num">${money(wageOf(p.value)/1000)}</td><td>${cost>u.budget?'<span class="muted" style="font-size:11px;white-space:nowrap">Bütçe yetmez</span>':size>=MAX_SQUAD?'<span class="muted" style="font-size:11px">Kadro dolu</span>':`<button class="small primary" data-act="buy" data-id="${p.id}">Al</button>`}</td></tr>`;}).join('')}
+     return `<tr><td style="white-space:nowrap">${posTags(p)}</td><td>${esc(p.name)}${isOut(p)?` <span class="bad" style="font-size:11px">${outTag(p)}</span>`:''}</td><td class="num">${p.age}</td><td class="num"><b>${p.ovr}</b></td><td class="num muted">${p.pot}</td><td>${t?`<div class="row lnk" ${lnk(t)} style="gap:6px;flex-wrap:nowrap">${crest(t,18)}${esc(t.short)}</div>`:'<span class="muted">Serbest</span>'}</td><td class="muted" style="font-size:12px;white-space:nowrap">${t?esc(lgName(t.lg).replace(/ 20dd-dd$/,'').replace('Trendyol ','')):'-'}</td><td class="num">${money(cost)}${p.teamId==null?' <span class="muted" style="font-size:11px">(imza)</span>':''}</td><td class="num">${money(wageOf(p.value)/1000)}</td><td>${cost>u.budget?'<span class="muted" style="font-size:11px;white-space:nowrap">Bütçe yetmez</span>':size>=MAX_SQUAD?'<span class="muted" style="font-size:11px">Kadro dolu</span>':`<button class="small primary" data-act="buy" data-id="${p.id}">Al</button>`}</td></tr>`;}).join('')}
    </table></div>
    ${!list.length?`<p class="warn">Filtrelere uyan${m.all?'':' ve bütçenin (${money(u.budget)}) yettiği'} oyuncu yok. Filtreleri gevşet${m.all?'':' ya da oyuncu satarak bütçe yarat'}.</p>`:''}
    <p class="muted" style="font-size:12px">${total>80?`${total} oyuncudan en güçlü 80'i gösteriliyor; filtreyle daralt. `:''}Bütün liglerden ve serbest oyunculardan transfer yapabilirsin. Oyuncu satmak için Kadro sekmesini kullan. Maaşlar her hafta bütçeden düşer. Diğer kulüpler de yaz ve devre arası transfer dönemlerinde alım yapar.</p></div>${tlogHtml()}`;
@@ -2194,7 +2195,7 @@ function vCalendar(){
     if(sl.t==='C'&&!m&&!may&&!e)continue;
     rows.push({k,sl,m,may,past,e});}
   const head=(m,sl)=>m?`${compChip(m)} <span class="muted" style="font-size:12px">${esc(stageLabel(m))}</span>`:sl.t==='C'?`<span class="muted" style="font-size:12px">${sl.k==='f'?'Final':STAGE[sl.k]+(sl.leg?' rövanş':' ilk maç')}</span>`:`<span class="muted" style="font-size:12px">${myRound(sl.n)+1}. Hafta</span>`;
-  const opp=m=>{const home=m.h===u.id,o=T(home?m.a:m.h);return `<div class="row" style="gap:6px;flex-wrap:nowrap">${crest(o,20)}<span>${esc(o.name)}</span><span class="muted" style="font-size:11px">${m.neutral?'tarafsız':home?'iç saha':'deplasman'}</span></div>`;};
+  const opp=m=>{const home=m.h===u.id,o=T(home?m.a:m.h);return `<div class="row lnk" ${lnk(o)} style="gap:6px;flex-wrap:nowrap">${crest(o,20)}<span>${esc(o.name)}</span><span class="muted" style="font-size:11px">${m.neutral?'tarafsız':home?'iç saha':'deplasman'}</span></div>`;};
   const row=({k,sl,m,may,past,e})=>{
     let res='';
     if(past){if(e){const gf=e.h===u.id?e.hg:e.ag,ga=e.h===u.id?e.ag:e.hg;res=`<b class="${gf>ga?'good':gf<ga?'bad':''}">${e.hg}-${e.ag}</b>${e.pen?` <span class="muted" style="font-size:11px">(p ${e.pen[0]}-${e.pen[1]})</span>`:''}`;}else res='<span class="muted">bay</span>';}
@@ -2722,7 +2723,7 @@ function meLiveCtrl(el){
 const shirt=(t,num,s=70)=>`<span style="display:inline-grid;place-items:center;flex:none;width:${s}px;height:${s}px;background:linear-gradient(90deg,${esc(t.c1)} 0 50%,${esc(t.c2)} 50%);clip-path:polygon(28% 6%,40% 12%,60% 12%,72% 6%,100% 24%,88% 46%,78% 40%,78% 98%,22% 98%,22% 40%,12% 46%,0 24%);color:#fff;font-weight:900;font-size:${Math.round(s*.36)}px;text-shadow:0 0 4px #000,0 0 3px #000">${num}</span>`;
 function futHeader(){
   const u=userTeam(),p=meP(),me=S.me,cs=curSlot(),done=cs>=S.cal.length,mm=!done&&myMatchIn(cs),w=mm&&wantWatch(cs),dis=S.gameOver?'disabled':'';
-  const tabs=[['overview','Futbolcum'],['train','Antrenman'],['life','Hayat'],['squad','Takım'],['calendar','Takvim'],['league','Puan Durumu'],['fixtures','Fikstür'],...(S.cups?[['europe','Avrupa']]:[]),['transfer','Teklifler'+(me.offers.length?` (${me.offers.length})`:'')],['career','Kariyer'],['settings','⚙ Ayarlar']];
+  const tabs=[['overview','Futbolcum'],['train','Antrenman'],['life','Hayat'],['squad','Takım'],['calendar','Takvim'],['league','Puan Durumu'],['fixtures','Fikstür'],...(S.cups?[['europe','Avrupa']]:[]),['clubs','Kulüpler'],['transfer','Teklifler'+(me.offers.length?` (${me.offers.length})`:'')],['career','Kariyer'],['settings','⚙ Ayarlar']];
   return `<header class="top"><div class="wrap">${shirt(u,me.num,40)}<div><div class="club-name">${esc(p.name)}</div><div class="muted" style="font-size:12px">${esc(u.name)} · ${esc(lgShort(u.lg))} · Sezon ${S.season} · ${slotLabel(cs)}</div></div>
     <div class="chips"><span class="chip">⭐ Güç ${p.ovr}</span><span class="chip">🤝 Hoca ${pct(me.trust)}</span><span class="chip">📣 Ün ${pct(me.pop)}</span><span class="chip" title="Kondisyon">⚡ ${pct(p.fit)}</span><span class="chip" title="Moral">😊 ${pct(meLife().mor)}</span><span class="chip">💰 ${money(me.cash)}</span>${isOut(p)?`<span class="chip bad">${outTag(p)}</span>`:''}</div>
     <div class="row" style="gap:6px">${done?`<button class="primary" data-act="play" ${dis}>Sezonu Bitir 🏁</button>`:`<button class="primary" data-act="play" ${dis}>${!mm?'Haftayı Geç ⏩':w?'Maça Çık ▶':'Haftayı Oyna ⏩'}</button>${mm?(w?`<button data-act="play" data-quick="quick" title="Bu maçı oynamadan sonucu göster" ${dis}>⏩</button>`:`<button data-act="play" data-quick="watch" title="Bu maçı canlı oyna" ${dis}>📺</button>`):''}`}</div>
@@ -2733,7 +2734,7 @@ function forecast(){const p=meP(),u=userTeam();if(isOut(p))return ['bad',p.inj>0
 function vMe(){
   const p=meP(),me=S.me,u=userTeam(),nm=nextMatch(u.id),[fc,ft]=forecast(),L=me.last,first=S.season===1&&!me.hist.length&&(p.rn||0)<2;
   let nx='<p class="muted">Bu sezon başka maç kalmadı. Üstteki butonla sezonu bitir.</p>';
-  if(nm){const home=nm.h===u.id,o=T(home?nm.a:nm.h);nx=`<div style="margin-bottom:8px">${compChip(nm)} <span class="muted" style="font-size:13px">${esc(stageLabel(nm))}</span></div><div class="row" style="gap:14px">${crest(u,44)}<div class="big">vs</div>${crest(o,44)}<div><b>${esc(o.name)}</b><div class="muted">${nm.neutral?'Tarafsız saha':home?'İç saha':'Deplasman'} · Form: ${formHtml(o.st.form)||'-'}</div></div></div><p style="margin:12px 0 0">Muhtemel rolün: <b class="${fc}">${ft}</b></p>${p.fit<65?'<p class="warn" style="font-size:13px;margin:6px 0 0">⚠ Yorgunsun. Bir hafta "Dinlen" seçersen toparlanırsın.</p>':''}`;}
+  if(nm){const home=nm.h===u.id,o=T(home?nm.a:nm.h);nx=`<div style="margin-bottom:8px">${compChip(nm)} <span class="muted" style="font-size:13px">${esc(stageLabel(nm))}</span></div><div class="row" style="gap:14px">${crest(u,44)}<div class="big">vs</div>${crest(o,44)}<div><b class="lnk" ${lnk(o)}>${esc(o.name)}</b><div class="muted">${nm.neutral?'Tarafsız saha':home?'İç saha':'Deplasman'} · Form: ${formHtml(o.st.form)||'-'}</div></div></div><p style="margin:12px 0 0">Muhtemel rolün: <b class="${fc}">${ft}</b></p>${p.fit<65?'<p class="warn" style="font-size:13px;margin:6px 0 0">⚠ Yorgunsun. Bir hafta "Dinlen" seçersen toparlanırsın.</p>':''}`;}
   return `${me.must?`<div class="card" style="border-color:var(--gold)"><div class="row between"><b class="gold">📝 Sözleşmen bitti. Yeni sezondan önce bir teklif seçmelisin.</b><button class="primary" data-act="tab" data-v="transfer">Tekliflere bak</button></div></div>`:me.offers.length?`<div class="card" style="border-color:var(--gold)"><div class="row between"><b class="gold">📨 Masanda ${me.offers.length} teklif var.</b><button data-act="tab" data-v="transfer">Tekliflere bak</button></div></div>`:''}
   ${first?`<div class="card"><h3>Nasıl oynanır?</h3><p style="margin:0">Takımını teknik direktör yönetir, sen sadece kendi oyuncunsun. <b>Maça Çık</b> deyince maç canlı başlar; top sana geldiğinde oyun durur ve ne yapacağını sen seçersin. İyi puan alırsan hocanın güveni artar, ilk 11'e yerleşirsin. Hafta içinde <b>Antrenman</b> sekmesinden neye çalışacağını seç, kazandığın parayı <b>Hayat</b> sekmesinde harca. İyi sezonlar daha büyük kulüplerden teklif getirir.</p></div>`:''}
   <div class="grid g2">
@@ -2763,7 +2764,7 @@ function vMates(){
 }
 function vMeOffers(){
   const me=S.me,p=meP(),u=userTeam();
-  return `<div class="card" ${me.offers.length?'style="border-color:var(--gold)"':''}><h3>Teklifler</h3>${me.offers.length?`<div class="grid g3">${me.offers.map((o,i)=>{const t=T(o.b),[c,l]=CHN[o.role];return `<div class="stat"><div class="row" style="gap:10px;flex-wrap:nowrap">${crest(t,40)}<div><b>${esc(t.name)}</b><div class="muted" style="font-size:12px">${esc(lgShort(t.lg))} ${stars(t.rep)}</div></div></div>
+  return `<div class="card" ${me.offers.length?'style="border-color:var(--gold)"':''}><h3>Teklifler</h3>${me.offers.length?`<div class="grid g3">${me.offers.map((o,i)=>{const t=T(o.b),[c,l]=CHN[o.role];return `<div class="stat"><div class="row" style="gap:10px;flex-wrap:nowrap">${crest(t,40)}<div><b class="lnk" ${lnk(t)}>${esc(t.name)}</b><div class="muted" style="font-size:12px">${esc(lgShort(t.lg))} ${stars(t.rep)}</div></div></div>
      <p style="margin:10px 0;font-size:13px">${o.own?'<b class="good">Sözleşme yenileme</b><br>':''}Maaş <b>${money(o.wage/1000)}</b>/hf <span class="${o.wage>me.wage?'good':'bad'}">(${o.wage>=me.wage?'+':''}${Math.round((o.wage/me.wage-1)*100)}%)</span><br>Süre <b>${o.yrs} sezon</b>${o.fee?` · Bonservis ${money(o.fee)}`:''}<br>Rolün: <b class="${c}">${l}</b>${cupOf(t.id)?`<br>🌍 ${CUPS[cupOf(t.id)].n}`:''}</p><button class="primary" data-act="meAccept" data-i="${i}" style="width:100%">${o.own?'Sözleşmeyi uzat':'İmzala'}</button></div>`;}).join('')}</div>${me.must?'<p class="warn" style="margin:12px 0 0">Sözleşmen bitti: birini seçmeden yeni sezona başlayamazsın.</p>':`<div class="row" style="margin-top:12px"><button data-act="meRejectAll">Hepsini reddet, ${esc(u.short)} oyuncusu kal</button></div>`}`:'<p class="muted">Şu an teklif yok. Teklifler yaz ve devre arası transfer dönemlerinde gelir.</p>'}
    ${me.must||me.offers.length?'':me.req?'<p class="warn" style="margin:12px 0 0">Transfer isteğin iletildi. Bir sonraki dönemde en az bir teklif bekleyebilirsin.</p>':'<div class="row" style="margin-top:12px"><button data-act="meReq">Transfer iste</button><span class="muted" style="font-size:12px">Bir sonraki dönemde fazladan teklif gelir, hocanın güveni 12 düşer.</span></div>'}</div>${tlogHtml()}`;
 }
@@ -2902,6 +2903,33 @@ EVS.push(
  {t:'🐕 Köpeğin bütün gece havladı, hiç uyuyamadın.',if:(p,m)=>m.ex&&m.ex.kopek,o:[['Sabah birlikte koşuya çık',{mor:4,fit:-3},'İkiniz de rahatladınız.'],['Öğlen uykusu yap',{fit:4},'Biraz toparladın.']]},
  {t:'📱 Eski bir okul arkadaşın mesaj attı: borç para istiyor.',if:()=>lv('tel')>0,o:[['Yardım et',{ck:-3,mor:5},'Çok duygulandı, sana yemek ısmarladı.'],['Kibarca reddet',{mor:-1},'Biraz için burkuldu.']]});
 Object.assign(ACTIONS,{lifeTab:d=>{UI.life=d.v;render();},lifeBuy:d=>lifeBuy(d.v,+d.i),extraBuy:d=>extraBuy(d.v),bizBuy:d=>bizBuy(d.v),bootBuy:d=>bootBuy(d.v,+d.q),lifeAct:d=>doActivity(d.v)});
+
+/* ======================= KULÜPLER: bütün takımların kadroları ======================= */
+const lnk=t=>`data-act="team" data-id="${t.id}" title="${esc(t.name)} kadrosu"`;
+function openTeam(id){if(!T(id))return;if(UI.tab!=='clubs'){UI.tmBack=UI.tab;UI.tmY=window.scrollY;}else if(UI.tm==null){UI.tmBack=null;UI.tmY=window.scrollY;}UI.tm=id;UI.tab='clubs';UI.modal=null;UI.sale=null;render();window.scrollTo(0,0);}
+function closeTeam(){const b=UI.tmBack,y=UI.tmY||0;UI.tm=null;UI.tmBack=null;if(b)UI.tab=b;render();window.scrollTo(0,y);}
+function vClubs(){
+  if(UI.tm!=null&&T(UI.tm))return vTeamPage(T(UI.tm));
+  const u=userTeam(),q=String(UI.tmQ||'').trim().toLocaleLowerCase('tr'),lg=S.lgs[UI.tmLg]?UI.tmLg:u.lg;
+  const ts=(q?S.teams.filter(t=>t.name.toLocaleLowerCase('tr').includes(q)||(t.city||'').toLocaleLowerCase('tr').includes(q)):lgTeams(lg)).map(t=>({t,o:Math.round(teamMeanOf(t)),n:teamPlayers(t.id).length,v:squadValue(t.id)})).sort((a,b)=>b.o-a.o||b.v-a.v).slice(0,60);
+  return `<div class="row" style="margin-bottom:12px"><input data-tmq="1" type="search" placeholder="Bütün liglerde takım ara…" value="${esc(UI.tmQ||'')}" style="width:260px">${q?`<span class="muted">${ts.length} takım bulundu</span>`:''}</div>${q?'':lgSeg(lg,'tmLg')}
+   <div class="grid g3">${ts.map(({t,o,n,v})=>`<div class="card teamcard" ${lnk(t)} style="margin:0${t.id===u.id?';border-color:var(--gold)':''}">${crest(t,46)}<div style="min-width:0"><b>${esc(t.name)}</b>${t.id===u.id?' <span class="gold">★</span>':''}<div class="muted" style="font-size:12px">${q?esc(lgShort(t.lg))+' · ':''}${isPool(t.lg)?esc(t.city||''):t.st.p?posOf(t.id)+'. sıra':esc(t.city||'')}</div>${stars(t.rep)}<div class="muted" style="font-size:12px">Güç <b>${o}</b> · ${n} oyuncu · ${money(v)}</div></div></div>`).join('')||'<p class="muted">Bu isimde takım yok.</p>'}</div>`;
+}
+function vTeamPage(t){
+  const u=userTeam(),mine=t.id===u.id,fut=isFut(),sq=teamPlayers(t.id).sort((a,b)=>POS_ORDER[a.pos]-POS_ORDER[b.pos]||b.ovr-a.ovr),ck=cupOf(t.id),avgAge=sq.reduce((s,p)=>s+p.age,0)/Math.max(1,sq.length),xi=new Set(t.lineup||[]);
+  const sib=lgTeams(t.lg).sort((a,b)=>a.name.localeCompare(b.name,'tr')),buy=!fut&&!mine;
+  const st=[['Lig sırası',isPool(t.lg)?'–':posOf(t.id)+'.'],['Takım gücü',Math.round(teamMeanOf(t))],['Kadro değeri',money(squadValue(t.id))],['Yaş ortalaması',avgAge.toFixed(1)]];
+  return `<div class="row between" style="margin-bottom:12px"><button data-act="teamBack">← Geri</button><select data-tmsel="1">${sib.map(x=>`<option value="${x.id}" ${x.id===t.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+  <div class="card"><div class="row" style="gap:16px">${crest(t,64)}<div style="flex:1;min-width:200px"><div style="font-size:22px;font-weight:800">${esc(t.name)}</div><div class="muted">${esc(lgName(t.lg))} · ${esc(t.city||'')} ${stars(t.rep)}</div><div class="muted" style="font-size:13px;margin-top:4px">Teknik direktör <b>${esc(t.coach?t.coach.name:'–')}</b> · Diziliş <b>${esc(t.formation)}</b> · ${esc(t.stadium)} (${t.capacity.toLocaleString('tr')})</div>
+    <div style="margin-top:6px">${t.st.form.length?`Form: ${formHtml(t.st.form)}`:''} ${ck?`<span class="cup-chip" style="background:${CUPS[ck].c}">${CUPS[ck].n}</span> <span class="muted" style="font-size:12px">${cupStage(ck,t.id)}</span>`:''}</div></div></div>
+   <div class="grid g4" style="gap:8px;margin-top:12px">${st.map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div></div>
+  <div class="card"><div class="row between"><h3 style="margin:0">Kadro (${sq.length})</h3><span class="muted" style="font-size:12px"><span class="good">●</span> son ilk 11${buy?` · Bütçen ${money(u.budget)}`:''}</span></div>
+   <div class="tbl-wrap"><table><tr><th></th><th>Mevki</th><th>Oyuncu</th><th class="num">Yaş</th><th class="num">Güç</th><th class="num">Pot.</th><th class="num">Form</th><th class="num">Ort.</th><th class="num">Maç</th><th class="num">Gol</th><th class="num">Asist</th><th class="num">Değer</th>${buy?'<th class="num">Bedel</th><th></th>':''}</tr>
+   ${sq.map(p=>{const c=askingPrice(p)+signingFee(p);return `<tr class="${isMe(p)?'me':''}"><td>${xi.has(p.id)?'<span class="good" title="Son ilk 11">●</span>':''}</td><td style="white-space:nowrap">${posTags(p)}</td><td>${esc(p.name)}${isOut(p)?` <span class="bad" style="font-size:11px">${outTag(p)}</span>`:''}</td><td class="num">${p.age}</td><td class="num"><b>${p.ovr}</b></td><td class="num muted">${p.pot}</td><td class="num">${rBadge(formOf(p))}</td><td class="num">${rBadge(avgRating(p))}</td><td class="num">${p.apps||0}</td><td class="num">${p.goals||0}</td><td class="num">${p.asts||0}</td><td class="num">${money(p.value)}</td>${buy?`<td class="num">${money(c)}</td><td>${u.budget>=c?`<button class="small primary" data-act="buy" data-id="${p.id}">Al</button>`:'<span class="muted" style="font-size:12px">Bütçe yetmez</span>'}</td>`:''}</tr>`;}).join('')}</table></div></div>`;
+}
+Object.assign(ACTIONS,{team:d=>openTeam(+d.id),teamBack:()=>closeTeam(),tmLg:d=>{UI.tmLg=d.v;render();}});
+document.addEventListener('change',e=>{if(e.target.dataset.tmsel){UI.tm=+e.target.value;render();window.scrollTo(0,0);}});
+document.addEventListener('input',e=>{if(!e.target.dataset.tmq)return;UI.tmQ=e.target.value;const c=e.target.selectionStart;render();const i=document.querySelector('[data-tmq]');if(i){i.focus();try{i.setSelectionRange(c,c);}catch(_){}}});
 
 /* ======================= BAŞLAT ======================= */
 UI.saved=load();
