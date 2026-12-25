@@ -100,6 +100,24 @@ body.touring .main{padding-bottom:260px}
 .guide-step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
 .guide-step .n{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:900;font-size:18px}
 .lnk{cursor:pointer}.lnk:hover{color:var(--accent);text-decoration:underline}
+/* ballon d'or */
+.cer-bg{position:fixed;inset:0;z-index:25;overflow:auto;background:radial-gradient(ellipse at 50% 0,#3a2a08 0,#171006 45%,#070604 100%);display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:20px 16px}.cer.still .gball,.cer.still .cer-win{animation:none}
+.cer{position:relative;width:min(860px,100%);text-align:center}
+.cer-body{position:relative}.cer h1{font-size:clamp(30px,7vw,54px);letter-spacing:.06em;margin:10px 0 4px;background:linear-gradient(180deg,#fff3c4,#f5c542 55%,#b87d10);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cer h2{font-size:22px;margin-bottom:16px;color:#ffe9a8}.cer-sub{color:#d8c48a;letter-spacing:.04em}
+.cer-spot{position:fixed;left:50%;top:0;width:640px;max-width:100%;height:70vh;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,rgba(255,221,120,.28),transparent 70%);pointer-events:none}
+.cer .stat{background:rgba(255,255,255,.05);border-color:rgba(245,197,66,.35)}
+.gball{filter:drop-shadow(0 12px 26px rgba(245,197,66,.35));animation:cerPop .8s cubic-bezier(.2,1.4,.4,1) both}
+.cer-in{animation:cerUp .6s ease both}.cer-win{animation:cerPop .7s .25s cubic-bezier(.2,1.4,.4,1) both}
+.cer-li{display:flex;gap:10px;align-items:center;padding:9px 12px;margin-bottom:6px;border-radius:10px;background:rgba(255,255,255,.05);animation:cerUp .5s ease both}.cer-li.mine{outline:2px solid var(--gold)}
+.cer-no{width:26px;color:var(--gold);font-size:18px}
+.cer-pitch{background:repeating-linear-gradient(180deg,#1d6a39 0 12%,#195c32 12% 24%);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 8px;display:grid;gap:14px;max-width:640px;margin:0 auto}
+.cer-row{display:flex;justify-content:space-evenly;gap:6px}.cer-pl{display:grid;justify-items:center;gap:2px;font-size:13px;min-width:0;flex:1}.cer-pl b{overflow:hidden;text-overflow:ellipsis;max-width:100%}.cer-pl span:last-child{font-size:11px;color:#d5eadd}
+.cer-env{font-size:84px;animation:cerShake 1.1s ease-in-out infinite}
+.conf{position:fixed;inset:0;overflow:hidden;pointer-events:none}.conf i{position:absolute;top:-16px;width:9px;height:15px;border-radius:2px;animation:cerFall linear infinite}
+@keyframes cerUp{from{opacity:0;transform:translateY(18px)}}@keyframes cerPop{from{opacity:0;transform:scale(.4)}}
+@keyframes cerShake{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.05)}}@keyframes cerFall{to{transform:translateY(105vh) rotate(680deg)}}
+@media (prefers-reduced-motion:reduce){.cer *,.gball{animation:none!important}.conf{display:none}}
 /* canlı maç */
 .mom{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(600px,calc(100% - 24px));z-index:40;background:var(--panel);border:2px solid var(--gold);border-radius:14px;padding:14px;box-shadow:0 14px 44px rgba(0,0,0,.65)}
 .mom-m{display:none}@media (max-width:820px){.mom-m{display:block}}
@@ -1112,6 +1130,7 @@ function endSeason(){
   const ls={season:S.season,champ:{name:champ.name,short:champ.short,c1:champ.c1,c2:champ.c2},upos,exp:u.expPos,prize,support:S.support,parts,reelected,retired:[],youth:[],great:[],ud,champs,cupW,cupTxt};if(meS)ls.me=meS;
   S.lastSeason=ls;
   if(!reelected){S.gameOver=true;UI.modal={type:'season'};save();render();return;}
+  if(!isFut())S.cer=ballonNight();
   for(const p of S.players){
     const gr=greatSeason(p)&&p.pot<94,gavg=gr?p.rs/p.rn:0;if(gr){p.pot++;if(p.cap)p.cap=Math.max(p.cap,p.pot);}
     p.age++;
@@ -1909,7 +1928,7 @@ function renderGuidePage(){
   return `<div class="wrap" style="max-width:820px"><div class="row between"><h2>Nasıl Oynanır?</h2><button data-act="startMenu" data-v="menu">← Geri</button></div>
    <div class="card"><div class="guide-step"><div class="n">0</div><div><b>Kulübünü seç ya da kur</b><p class="muted" style="margin:4px 0 0">Önce <b>zorluk seviyesini</b> seç (Kolay, Normal, Zor, Efsane): rakiplerin gücünü, bütçeni ve genel kurulda gereken desteği belirler. Sonra Süper Lig, TFF 1. Lig, Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Portekiz, Belçika ya da Hollanda liginden gerçek bir kulübün başkanı ol. Süper Lig'in son 3'ü 1. Lig'e düşer, 1. Lig'in ilk 3'ü çıkar. Avrupa kupalarındaki diğer kulüpler de oyunda: lig oynamazlar ama kupalarda rakibin olurlar. Bütün ligler aynı anda oynanır ve Avrupa kupalarında karşılaşır. İstersen adı, renkleri ve stadyumu sana ait yeni bir kulüp kur ve lige katıl.</p></div></div></div>
    ${TOUR.slice(1).map((s,i)=>`<div class="card"><div class="guide-step"><div class="n">${i+1}</div><div><b>${s.icon} ${s.title.replace(/^\d+\.\s*/,'')}</b><p class="muted" style="margin:4px 0 0">${s.text}</p></div></div></div>`).join('')}
-   <div class="card"><div class="guide-step"><div class="n">⚽</div><div><b>Futbolcu modu</b><p class="muted" style="margin:4px 0 0">Ana menüden <b>Futbolcu Olarak Başla</b>'yı seçersen başkan değil, tek bir oyuncu olursun. Takımı teknik direktör yönetir. Maçta top sana geldiğinde oyun durur ve ne yapacağını seçersin. İyi oynadıkça hocanın güveni artar, antrenmanla gelişir, daha büyük kulüplerden teklif alırsın. Kariyerin bitince son kulübünün başkanı olarak devam edebilirsin.</p></div></div></div>
+   <div class="card"><div class="guide-step"><div class="n">⚽</div><div><b>Futbolcu modu</b><p class="muted" style="margin:4px 0 0">Ana menüden <b>Futbolcu Olarak Başla</b>'yı seçersen başkan değil, tek bir oyuncu olursun. Takımı teknik direktör yönetir. Maçta top sana geldiğinde oyun durur ve ne yapacağını seçersin. İyi oynadıkça hocanın güveni artar, antrenmanla gelişir, daha büyük kulüplerden teklif alırsın. Kariyerin bitince son kulübünün başkanı olarak devam edebilirsin. Her sezonun sonunda <b>Ballon d'Or</b> gecesi yapılır; yarışı Puan Durumu sekmesinde izleyebilirsin.</p></div></div></div>
    <div class="row" style="justify-content:center"><button class="primary" data-act="startMenu" data-v="pick">Hadi başlayalım →</button></div></div>`;
 }
 
@@ -2079,7 +2098,7 @@ function vLeague(){
   <div class="grid g2">
   <div class="card"><h3>Gol Krallığı</h3>${scorers.length?`<div class="tbl-wrap"><table><tr><th>#</th><th>Oyuncu</th><th>Kulüp</th><th class="num">Gol</th><th class="num">Asist</th></tr>${scorers.map((p,i)=>`<tr class="${p.teamId===u.id?'me':''}"><td>${i+1}</td><td>${esc(p.name)}</td><td>${esc(T(p.teamId).short)}</td><td class="num"><b>${p.goals}</b></td><td class="num">${p.asts||0}</td></tr>`).join('')}</table></div>${S.cups?'<p class="muted" style="font-size:11px;margin:6px 0 0">Goller tüm kulvarlardan (lig + Avrupa).</p>':''}`:'<p class="muted">Henüz gol atılmadı.</p>'}</div>
   <div class="card"><h3>En Yüksek Puan Ortalaması</h3>${best.length?`<div class="tbl-wrap"><table><tr><th>#</th><th>Oyuncu</th><th>Kulüp</th><th class="num">Maç</th><th class="num">Güç</th><th class="num">Ort.</th></tr>${best.map((p,i)=>`<tr class="${p.teamId===u.id?'me':''}"><td>${i+1}</td><td>${esc(p.name)}</td><td>${esc(T(p.teamId).short)}</td><td class="num">${p.rn}</td><td class="num">${p.ovr}</td><td class="num">${rBadge(avgRating(p))}</td></tr>`).join('')}</table></div>`:`<p class="muted">En az ${minApps} maç oynayan oyuncular burada listelenir.</p>`}</div>
-  </div>`;
+  </div>${ballonRace()}${ballonHist()}`;
 }
 function vFixtures(){
   const u=userTeam(),L=S.lgs[u.lg],cs=curSlot(),nextL=S.cal.slice(S.slot).find(x=>x.t==='L'),nextR=nextL?L.rAt[nextL.n]:-1;
@@ -2281,7 +2300,8 @@ function setPlayers(){
     ${list.map(p=>{const t=p.teamId!=null?T(p.teamId):null;return `<tr class="${p.teamId===S.userTeamId?'me':''}"><td style="white-space:nowrap">${posTags(p)}</td><td>${esc(p.name)}</td><td>${t?`<div class="row" style="gap:6px;flex-wrap:nowrap">${crest(t,18)}${esc(t.short)}</div>`:'<span class="muted">Serbest</span>'}</td><td class="num">${p.age}</td><td class="num"><b>${p.ovr}</b></td><td class="num muted">${p.pot}</td><td class="num">${money(p.value)}</td><td><button class="small" data-act="editPlayer" data-id="${p.id}">✏️ Düzenle</button></td></tr>`;}).join('')}</table></div></div>`;
 }
 function renderModal(){
-  const m=UI.modal||(isFut()&&S.me.ev?{type:'mev'}:null);if(!m)return'';
+  const m=UI.modal||(S.cer&&!S.gameOver?{type:'cer'}:isFut()&&S.me.ev?{type:'mev'}:null);if(!m)return'';
+  if(m.type==='cer')return cerHtml();
   if(isFut()&&['mev','retire','season'].includes(m.type))return meModal(m);
   let body='';
   if(m.type==='report'){
@@ -2314,6 +2334,7 @@ function renderModal(){
      <p>Takımın <b>${ls.upos}.</b> oldu (yönetim beklentisi: ${ls.exp}.). Ödül: <b>${money(ls.prize)}</b>.${ls.cupTxt?` Avrupa: <b>${esc(ls.cupTxt)}</b>.`:''}</p>
      ${(ls.ud||[]).map(x=>`<p style="font-size:13px">${x.me==='dn'?'<b class="bad">😞 Takımın küme düştü.</b> ':x.me==='up'?'<b class="good">🎉 Takımın üst lige yükseldi!</b> ':''}⬇️ ${esc(x.up)}'den düşenler: <b>${x.dn.map(esc).join(', ')}</b> · ⬆️ ${esc(x.down)}'den çıkanlar: <b>${x.upT.map(esc).join(', ')}</b></p>`).join('')}
      ${ls.champs&&ls.champs.length>1?`<div class="muted" style="font-size:13px">${ls.champs.map(c=>`🏆 ${esc(c.lg)}: <b>${esc(c.name)}</b>`).join('<br>')}${(ls.cupW||[]).map(c=>`<br>🌍 ${esc(c.n)}: <b>${esc(c.w)}</b>`).join('')}</div>`:''}
+     ${S.cer?'<p class="gold">🏆 Bu akşam Ballon d\'Or gecesi var. Bu pencereyi kapatınca tören başlar.</p>':''}
      <h3>Olağan Genel Kurul</h3>
      <p>Üye desteği: <b class="${ls.reelected?'good':'bad'}">${pct(ls.support)}</b> (taraftar ${pct(ls.parts.fan)}, lig ${pct(ls.parts.pos)}, mali ${pct(ls.parts.fin)})</p>
      ${ls.reelected?`<p class="good"><b>Güvenoyu aldın! Başkanlığın devam ediyor.</b></p>
@@ -2589,14 +2610,10 @@ function meSeasonEnd(upos,champ){
   if(S.cups&&ap>=5)for(const ck in S.cups)if(S.cups[ck].winner===u.id)tro.push(CUPS[ck].n+' kupası');
   const lgIds=new Set(lgTeams(u.lg).map(t=>t.id)),sc=S.players.filter(q=>lgIds.has(q.teamId)&&q.goals>0).sort((a,b)=>b.goals-a.goals||(b.asts||0)-(a.asts||0));
   if(sc[0]&&sc[0].id===p.id)tro.push(`${lgShort(u.lg)} gol krallığı (${p.goals} gol)`);
-  const lead=new Set();for(const k in S.lgs){const t=standings(k)[0];if(t&&t.st.p>0)lead.add(t.id);}const cupW=new Set(S.cups?Object.values(S.cups).map(c=>c.winner):[]);
-  const sco=q=>{const t=T(q.teamId);return q.rs/q.rn*8+q.goals*.45+(q.asts||0)*.3+t.rep*.12+({KL:4,DEF:4,OS:2,FV:0})[q.pos]+(lead.has(t.id)?1.5:0)+(cupW.has(t.id)?2.5:0);};
-  const rank=S.players.filter(q=>q.teamId!=null&&(q.rn||0)>=20).map(q=>({q,s:sco(q)})).sort((a,b)=>b.s-a.s);
-  const my=rank.findIndex(x=>x.q.id===p.id)+1,yng=rank.find(x=>x.q.age<=21);
-  if(my===1)tro.push('🏅 Yılın Futbolcusu ödülü');if(yng&&yng.q.id===p.id)tro.push('Yılın Genç Oyuncusu ödülü');
-  const row={s:S.season,c:u.short,cn:u.name,lg:lgShort(u.lg),ap,g:p.goals,a:p.asts||0,avg:avg?+avg.toFixed(2):null,o:p.ovr,pos:upos,tro:tro.length};
-  me.hist.push(row);tro.forEach(t=>me.tro.push({s:S.season,t}));me.pop=clamp(me.pop+tro.length*5,0,100);
-  return {row,tro,my,top:rank.slice(0,10).map((x,i)=>({i:i+1,n:x.q.name,t:T(x.q.teamId).short,g:x.q.goals,a:x.q.asts||0,r:+(x.q.rs/x.q.rn).toFixed(2),me:x.q.id===p.id}))};
+  S.cer=champ.id!=null?ballonNight():null;const aw=myAwards(S.cer);
+  const row={s:S.season,c:u.short,cn:u.name,lg:lgShort(u.lg),ap,g:p.goals,a:p.asts||0,avg:avg?+avg.toFixed(2):null,o:p.ovr,pos:upos,tro:tro.length+aw.length};
+  me.hist.push(row);[...tro,...aw].forEach(t=>me.tro.push({s:S.season,t}));me.pop=clamp(me.pop+(tro.length+aw.length)*5+(S.cer&&S.cer.top[0].me?10:0),0,100);
+  return {row,tro};
 }
 function meNewSeason(ls){
   const p=meP(),me=S.me;meSync();me.sn={rn:0,g:0,a:0};me.last=null;me.plan=null;p.wage=me.wage;ls.me.now={o:p.ovr,pot:p.pot,age:p.age};
@@ -2605,7 +2622,7 @@ function meNewSeason(ls){
 }
 function meRetire(auto){
   const p=meP(),me=S.me;if((p.rn||0)>0&&!auto){const tb=standings(userTeam().lg);meSeasonEnd(tb.findIndex(t=>t.id===S.userTeamId)+1,{});}
-  me.done=1;me.end={age:p.age,ovr:p.ovr};S.gameOver=true;UI.modal=null;save();render();window.scrollTo(0,0);
+  S.cer=null;me.done=1;me.end={age:p.age,ovr:p.ovr};S.gameOver=true;UI.modal=null;save();render();window.scrollTo(0,0);
 }
 // Kariyer bitince aynı dünyada, son kulübün başkanı olarak devam
 function mePresident(){
@@ -2774,7 +2791,7 @@ function careerTable(me){
    ${H.length?`<div class="tbl-wrap"><table><tr><th>Sezon</th><th>Kulüp</th><th>Lig</th><th class="num">Sıra</th><th class="num">Güç</th><th class="num">Maç</th><th class="num">Gol</th><th class="num">Asist</th><th class="num">Ort.</th></tr>${H.map(h=>`<tr><td>${h.s}</td><td>${esc(h.cn)}</td><td class="muted">${esc(h.lg)}</td><td class="num">${h.pos}.</td><td class="num">${h.o}</td><td class="num">${h.ap}</td><td class="num">${h.g}</td><td class="num">${h.a}</td><td class="num">${rBadge(h.avg)}</td></tr>`).join('')}</table></div>`:'<p class="muted">İlk sezonun bitince kariyer tablon burada oluşur.</p>'}
    <h3 style="margin-top:16px">Kupalar ve Ödüller</h3>${me.tro.length?`<ul class="news">${me.tro.slice().reverse().map(t=>`<li>🏆 ${esc(t.t)} <span class="muted">(${t.s}. sezon)</span></li>`).join('')}</ul>`:'<p class="muted">Henüz yok.</p>'}`;
 }
-const vCareer=()=>`<div class="card"><h3>Kariyerin</h3>${careerTable(S.me)}</div><div class="card"><div class="row between"><span class="muted">Futbolu 40 yaşına kadar oynayabilirsin. Bıraktığında son kulübünün başkanı olarak devam edebilirsin.</span><button class="danger" data-act="meRetireAsk">Futbolu bırak</button></div></div>`;
+const vCareer=()=>`<div class="card"><h3>Kariyerin</h3>${careerTable(S.me)}</div>${ballonHist()}<div class="card"><div class="row between"><span class="muted">Futbolu 40 yaşına kadar oynayabilirsin. Bıraktığında son kulübünün başkanı olarak devam edebilirsin.</span><button class="danger" data-act="meRetireAsk">Futbolu bırak</button></div></div>`;
 function meReportTop(){ // maç raporunun üstüne karne
   const L=S.me.last;if(!L)return '';
   return `<div class="stat" style="margin-bottom:14px;border-color:var(--gold)"><div class="row between"><b class="gold">Senin karnen</b>${L.rt?`<span style="font-size:22px">${rBadge(L.rt)}</span>`:''}</div><div style="margin-top:4px">${L.rt?`${L.mn} dakika${L.g?` · ⚽ ${L.g} gol`:''}${L.a?` · 🅰 ${L.a} asist`:''}`:`Forma giymedin: ${esc(L.why)}`} · Hoca güveni <b class="${L.dt>=0?'good':'bad'}">${L.dt>=0?'+':''}${L.dt.toFixed(1)}</b></div></div>`;
@@ -2789,9 +2806,9 @@ function meModal(m){
    <p>${esc(r.cn)} ligi <b>${r.pos}.</b> bitirdi.${x.now?` Yeni sezonda ${x.now.age} yaşındasın, gücün <b>${r.o} → ${x.now.o}</b> (potansiyel ${x.now.pot}).`:''}</p>
    ${x.tro.length?`<p class="gold" style="font-size:16px">${x.tro.map(t=>'🏆 '+esc(t)).join('<br>')}</p>`:''}
    ${(ls.ud||[]).filter(u=>u.me).map(u=>`<p class="${u.me==='up'?'good':'bad'}"><b>${u.me==='up'?`🎉 Takımın ${esc(u.up)}'e yükseldi!`:`😞 Takımın ${esc(u.down)}'e düştü.`}</b></p>`).join('')}
-   <h3>Yılın Futbolcusu Oylaması</h3><table>${x.top.map(t=>`<tr class="${t.me?'me':''}"><td>${t.i}.</td><td><b>${esc(t.n)}</b> <span class="muted">${esc(t.t)}</span></td><td class="num">${t.g} gol</td><td class="num">${t.a} asist</td><td class="num">${rBadge(t.r)}</td></tr>`).join('')}</table>${x.my>10?`<p class="muted" style="font-size:13px">${x.my>100?'İlk 100 dışında kaldın.':`Sen ${x.my}. sıradasın.`}</p>`:!x.my?'<p class="muted" style="font-size:13px">Oylamaya girmek için en az 20 maç oynaman gerekiyor.</p>':''}
+   ${S.cer?'<p class="gold">🏆 Bu akşam Ballon d\'Or gecesi var. Bu pencereyi kapatınca tören başlar.</p>':''}
    ${ls.champs?`<p class="muted" style="font-size:13px;margin-top:12px">${ls.champs.map(c=>`🏆 ${esc(c.lg)}: <b>${esc(c.name)}</b>`).join('<br>')}${(ls.cupW||[]).map(c=>`<br>🌍 ${esc(c.n)}: <b>${esc(c.w)}</b>`).join('')}</p>`:''}
-   <div class="row" style="justify-content:flex-end;margin-top:14px">${me.offers.length?`<button class="primary" data-act="meGoOffers">Tekliflere bak (${me.offers.length}) ▶</button>`:'<button class="primary" data-act="closeModal">Yeni sezona başla</button>'}</div></div></div>`;
+   <div class="row" style="justify-content:flex-end;margin-top:14px">${me.offers.length?`<button class="primary" data-act="meGoOffers">Tekliflere bak (${me.offers.length}) ▶</button>`:`<button class="primary" data-act="closeModal">${S.cer?'Ödül gecesine git 🏆':'Yeni sezona başla'}</button>`}</div></div></div>`;
 }
 function careerOver(){
   const me=S.me,p=meP(),u=userTeam();
@@ -2931,11 +2948,77 @@ Object.assign(ACTIONS,{team:d=>openTeam(+d.id),teamBack:()=>closeTeam(),tmLg:d=>
 document.addEventListener('change',e=>{if(e.target.dataset.tmsel){UI.tm=+e.target.value;render();window.scrollTo(0,0);}});
 document.addEventListener('input',e=>{if(!e.target.dataset.tmq)return;UI.tmQ=e.target.value;const c=e.target.selectionStart;render();const i=document.querySelector('[data-tmq]');if(i){i.focus();try{i.setSelectionRange(c,c);}catch(_){}}});
 
+/* ======================= BALLON D'OR ======================= */
+// Mevkinin olağan ortalamasına göre ölçülür: olağanüstü bir kaleci ya da defans da kazanabilir
+// Oylama puanı: maç puanı ortalaması, gol/asist, ligin ve kulübün seviyesi, kazanılan kupalar
+function ballonRank(min){
+  const lead=new Set(),ls={};for(const k in S.lgs){const ts=lgTeams(k);if(!ts.length)continue;ls[k]=ts.reduce((s,t)=>s+t.mean,0)/ts.length;const t=standings(k)[0];if(t&&t.st.p>0)lead.add(t.id);}
+  const cw={};if(S.cups)for(const ck in S.cups){const w=S.cups[ck].winner;if(w!=null)cw[w]=(cw[w]||0)+({ucl:4,uel:1.8,uecl:.8})[ck];}
+  return S.players.filter(q=>q.teamId!=null&&(q.rn||0)>=min).map(q=>{const t=T(q.teamId),avg=q.rs/q.rn;
+    return {q,t,avg,s:(avg-RBASE[q.pos])*({KL:22,DEF:21,OS:13,FV:8})[q.pos]+q.goals*.42+(q.asts||0)*.35+t.rep*.1+((ls[t.lg]||65)-65)*.5+(lead.has(t.id)?1.6:0)+(cw[t.id]||0)};}).sort((a,b)=>b.s-a.s);
+}
+const bSnap=(x,i,s0)=>({i:i+1,id:x.q.id,n:x.q.name,pos:x.q.pos,age:x.q.age,o:x.q.ovr,g:x.q.goals||0,a:x.q.asts||0,r:+x.avg.toFixed(2),tn:x.t.name,ts:x.t.short,c1:x.t.c1,c2:x.t.c2,me:isMe(x.q)?1:0,my:x.t.id===S.userTeamId?1:0,p:Math.max(1,Math.round(1240*Math.exp(-(s0-x.s)/5)))});
+function ballonNight(){
+  let R=ballonRank(20);if(R.length<11)R=ballonRank(5);if(R.length<11)return null;
+  const s0=R[0].s,sn=(x,i=0)=>x?bSnap(x,i,s0):null,top=R.slice(0,10).map((x,i)=>sn(x,i)),xi={};
+  for(const [p,n] of [['KL',1],['DEF',4],['OS',3],['FV',3]])xi[p]=R.filter(x=>x.q.pos===p).slice(0,n).map(x=>sn(x));
+  const C={s:S.season,st:0,top,xi,yng:sn(R.find(x=>x.q.age<=21)),gk:xi.KL[0]||null,sco:sn(R.slice().sort((a,b)=>b.q.goals-a.q.goals||b.s-a.s)[0]),rank:isFut()?R.findIndex(x=>isMe(x.q))+1:0};
+  (S.bdo=S.bdo||[]).unshift({s:S.season,t:top.slice(0,3).map(x=>({n:x.n,ts:x.ts,g:x.g,a:x.a}))});if(S.bdo.length>30)S.bdo.length=30;
+  return C;
+}
+// Futbolcunun kazandığı ödüller (kariyer tablosu için)
+function myAwards(C){
+  if(!C)return [];const L=[];if(C.top[0].me)L.push("Ballon d'Or");else if(C.rank===2||C.rank===3)L.push(`Ballon d'Or ${C.rank}.liği`.replace('2.liği','ikinciliği').replace('3.liği','üçüncülüğü'));
+  if(C.yng&&C.yng.me)L.push('Yılın Genç Oyuncusu');if(C.gk&&C.gk.me)L.push('Yılın Kalecisi');if(C.sco&&C.sco.me)L.push(`Yılın Golcüsü (${C.sco.g} gol)`);
+  if(Object.values(C.xi).flat().some(x=>x.me))L.push("Yılın 11'i");return L;
+}
+const goldBall=(s=170)=>`<svg class="gball" width="${s}" height="${s*1.18}" viewBox="0 0 200 236" role="img" aria-label="Altın top"><defs><radialGradient id="gb" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".32" stop-color="#ffd95a"/><stop offset=".68" stop-color="#d99a16"/><stop offset="1" stop-color="#7a4d05"/></radialGradient><linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a08"/><stop offset=".45" stop-color="#ffe183"/><stop offset="1" stop-color="#8a5a08"/></linearGradient><clipPath id="gc"><circle cx="100" cy="96" r="86"/></clipPath></defs>
+  <path d="M62 170 Q100 196 138 170 L150 214 Q100 232 50 214 Z" fill="url(#gs)"/><rect x="42" y="210" width="116" height="20" rx="6" fill="#2a1c05" stroke="#d99a16" stroke-width="2"/>
+  <circle cx="100" cy="96" r="86" fill="url(#gb)"/><g clip-path="url(#gc)" fill="rgba(120,74,4,.38)" stroke="rgba(94,57,2,.6)" stroke-width="3" stroke-linejoin="round"><path d="M100 62 L132 85 L120 123 L80 123 L68 85 Z"/><path d="M100 62 V16 M132 85 L176 70 M120 123 L148 160 M80 123 L52 160 M68 85 L24 70" fill="none"/><path d="M76 10 L124 10 L112 24 L88 24 Z M172 56 L190 92 L184 104 L170 82 Z M28 56 L10 92 L16 104 L30 82 Z M140 154 L160 150 L146 176 L128 182 Z M60 154 L40 150 L54 176 L72 182 Z"/></g><ellipse cx="68" cy="54" rx="26" ry="15" fill="rgba(255,255,255,.55)" transform="rotate(-32 68 54)"/></svg>`;
+const confetti=()=>`<div class="conf" aria-hidden="true">${Array.from({length:44},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#f5c542','#fff2b8','#3ddc84','#6cb8ff','#ff8a5c'][i%5]};animation-delay:${((i*53)%30)/10}s;animation-duration:${2.8+((i*29)%20)/10}s"></i>`).join('')}</div>`;
+const cerCrest=(x,s)=>crest({c1:x.c1,c2:x.c2,short:x.ts},s);
+const cerWho=x=>`${x.me?'<span class="gold">★ Sen</span>':x.my&&!isFut()?'<span class="good">● Senin oyuncun</span>':''}`;
+const cerLine=x=>`${x.g} gol · ${x.a} asist · ort. ${x.r.toFixed(2)}`;
+const LOOKS=[['🤵 Klasik smokin',{pop:2,tr:1},'Kırmızı halıda ağırbaşlı ve şıktın.'],['✨ Altın işlemeli ceket',{pop:5,tr:-1},'Fotoğrafın bütün gazetelerin kapağında.'],['👟 Takım eşofmanı',{pop:1,mor:4},'Rahattın, herkes seni konuştu.']];
+const SPEECH=[['Aileme ve ilk hocama teşekkür ederim',{mor:10,pop:4},'Salonda gözyaşlarını tutamayanlar vardı.'],['Bu ödül bütün takımın',{tr:12,pop:3},'Takım arkadaşların ekran başında ayağa kalktı.'],['Daha yeni başlıyorum!',{pop:9,tr:-2},'Bu cümle dünyanın her yerinde manşet oldu.']];
+function cerHtml(){
+  const C=S.cer,t=C.top,w=t[0],fut=isFut(),nom=fut&&t.some(x=>x.me),st=C.st;let b='',btn='';
+  const next=(l='Devam ▶')=>`<button class="primary" data-act="cerNext">${l}</button>`;
+  if(st===0){b=`${goldBall(150)}<h1>BALLON D'OR</h1><p class="cer-sub">${C.s}. sezonun ödül gecesi</p>${nom?`<p><b class="gold">Son 10 aday arasındasın!</b> Kırmızı halıya ne giyerek çıkıyorsun?</p>${C.lk!=null?`<p><b>${LOOKS[C.lk][2]}</b> <span class="muted">${esc(C.lf||'')}</span></p>`:`<div class="mom-o" style="max-width:620px;margin:0 auto">${LOOKS.map((l,i)=>`<button data-act="cerLook" data-i="${i}"><b>${l[0]}</b></button>`).join('')}</div>`}`:fut?`<p class="muted">${C.rank?`Bu yıl oylamada ${C.rank>100?'ilk 100 dışında kaldın':C.rank+'. sıradasın'}`:'Oylamaya girmek için en az 20 maç oynaman gerekiyordu'}. Töreni televizyondan izliyorsun.</p>`:t.some(x=>x.my)?`<p><b class="good">${t.filter(x=>x.my).map(x=>esc(x.n)).join(', ')}</b> aday! Başkan olarak ön sıradasın.</p>`:'<p class="muted">Dünyanın en iyi futbolcuları bu salonda.</p>'}`;btn=nom&&C.lk==null?'':next('Tören başlasın ▶');}
+  else if(st===1){const card=(ti,ic,x,v)=>x?`<div class="stat cer-in"><div class="gold" style="font-weight:800">${ic} ${ti}</div><div class="row" style="gap:10px;margin-top:10px;flex-wrap:nowrap">${cerCrest(x,44)}<div style="text-align:left"><b style="font-size:17px">${esc(x.n)}</b><div class="muted" style="font-size:13px">${esc(x.tn)} · ${x.age} yaş</div><div style="font-size:13px">${v} ${cerWho(x)}</div></div></div></div>`:'';
+    b=`<h2>Gecenin İlk Ödülleri</h2><div class="grid g3" style="gap:12px">${card('Yılın Genç Oyuncusu','🌱',C.yng,C.yng?cerLine(C.yng):'')}${card('Yılın Kalecisi','🧤',C.gk,C.gk?'ort. '+C.gk.r.toFixed(2):'')}${card('Yılın Golcüsü','⚽',C.sco,C.sco?C.sco.g+' gol':'')}</div>`;btn=next();}
+  else if(st===2){b=`<h2>Yılın 11'i</h2><div class="cer-pitch">${['FV','OS','DEF','KL'].map(p=>`<div class="cer-row">${C.xi[p].map(x=>`<div class="cer-pl cer-in">${cerCrest(x,40)}<b class="${x.me?'gold':x.my&&!fut?'good':''}">${esc(surname(x.n))}</b><span>${esc(x.ts)} · ${x.r.toFixed(1)}</span></div>`).join('')}</div>`).join('')}</div>`;btn=next('Adayları göster ▶');}
+  else if(st===3){b=`<h2>Ballon d'Or Oylaması · 10'dan 4'e</h2><div style="max-width:560px;margin:0 auto">${t.slice(3).reverse().map((x,i)=>`<div class="cer-li ${x.me||(x.my&&!fut)?'mine':''}" style="animation-delay:${i*.35}s"><b class="cer-no">${x.i}</b>${cerCrest(x,32)}<div style="flex:1;text-align:left;min-width:0"><b>${esc(x.n)}</b> ${cerWho(x)}<div class="muted" style="font-size:12px">${esc(x.tn)} · ${cerLine(x)}</div></div><span class="gold">${x.p} puan</span></div>`).join('')}</div>`;btn=next('İlk 3 kim? ▶');}
+  else if(st===4){const pod=(x,m)=>`<div class="stat cer-in" style="border-color:${m==='🥈'?'#c9d1cd':'#c98b4b'}"><div style="font-size:40px">${m}</div>${cerCrest(x,56)}<div style="font-size:20px;font-weight:800;margin-top:6px">${esc(x.n)}</div><div class="muted">${esc(x.tn)}</div><div style="font-size:13px;margin-top:4px">${cerLine(x)}</div><div class="gold" style="margin-top:4px">${x.p} puan</div>${cerWho(x)}</div>`;
+    b=`<h2>İkinci ve Üçüncü</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:560px;margin:0 auto;gap:14px">${pod(t[1],'🥈')}${pod(t[2],'🥉')}</div>`;btn=next('Zarfı getirin ▶');}
+  else if(st===5){b=`<div class="cer-env">✉️</div><h2 style="font-size:26px">Ve Ballon d'Or'un sahibi...</h2><p class="muted">Salonda çıt çıkmıyor.${nom&&!t.slice(1,3).some(x=>x.me)&&!t.slice(3).some(x=>x.me)?' <b class="gold">Kalbin yerinden çıkacak gibi atıyor.</b>':''}</p>`;btn=next('Zarfı aç ✉️');}
+  else{b=`${confetti()}${goldBall(180)}<p class="cer-sub" style="margin-bottom:4px">${C.s}. sezonun en iyi futbolcusu</p><h1 class="cer-win">${esc(w.n)}</h1><div class="row" style="justify-content:center;gap:10px">${cerCrest(w,40)}<b>${esc(w.tn)}</b></div><p>${cerLine(w)} · <b class="gold">${w.p} puan</b></p>${w.me?(C.sp==null?`<p style="font-size:18px"><b class="gold">🏆 BALLON D'OR SENİN! Kürsüde ne söylüyorsun?</b></p><div class="mom-o" style="max-width:640px;margin:0 auto">${SPEECH.map((x,i)=>`<button data-act="cerSpeech" data-i="${i}"><b>"${x[0]}"</b></button>`).join('')}</div>`:`<p><b>${SPEECH[C.sp][2]}</b><br><span class="muted">${esc(C.sf||'')}</span></p>`):w.my&&!fut?'<p class="good"><b>Kulübünün oyuncusu dünyanın en iyisi! Taraftar sokaklara döküldü, sponsorlar sıraya girdi (+€2.0M).</b></p>':C.rank&&C.rank<=10?`<p>Sen oylamayı <b class="gold">${C.rank}.</b> bitirdin. Seneye neden olmasın?</p>`:''}`;
+    btn=w.me&&C.sp==null?'':`<button class="primary" data-act="cerEnd">Törenden ayrıl</button>`;}
+  return `<div class="cer-bg"><div class="cer${st===0&&C.lk!=null||st===6&&C.sp!=null?' still':''}"><div class="cer-spot" aria-hidden="true"></div><div class="cer-body">${b}</div><div class="row" style="justify-content:center;margin-top:20px">${btn}${st<6&&st!==5?'<button class="small" data-act="cerSkip">Sonuca geç ⏭</button>':''}</div></div></div>`;
+}
+function cerEnd(){
+  const C=S.cer;if(!C)return;const w=C.top[0];S.cer=null;
+  addNews(`🏆 ${C.s}. sezonun Ballon d'Or'u ${w.me?'SENİN':w.n+' ('+w.ts+')'}! 2. ${C.top[1].n}, 3. ${C.top[2].n}.`);
+  if(w.my&&!isFut()){const u=userTeam();u.fanSat=clamp(u.fanSat+8,0,100);u.budget=+(u.budget+2).toFixed(3);S.fin.prize+=2;}
+  save();render();window.scrollTo(0,0);
+}
+Object.assign(ACTIONS,{cerNext:()=>{S.cer.st++;save();render();},cerSkip:()=>{S.cer.st=6;save();render();},cerEnd:()=>cerEnd(),
+  cerLook:d=>{const C=S.cer,i=+d.i;if(!C||C.lk!=null)return;C.lk=i;C.lf=lifeFx(LOOKS[i][1]);save();render();},
+  cerSpeech:d=>{const C=S.cer,i=+d.i;if(!C||C.sp!=null)return;C.sp=i;C.sf=lifeFx({...SPEECH[i][1],ck:250});save();render();}});
+// Sezon içi yarış ve geçmiş kazananlar
+function ballonRace(){
+  const mx=S.players.reduce((m,p)=>p.rn>m?p.rn:m,0);if(mx<6)return '';
+  const R=ballonRank(Math.max(5,Math.floor(mx*.5))).slice(0,300),L=R.slice(0,10),i=isFut()?R.findIndex(x=>isMe(x.q)):-1;if(L.length<10)return '';
+  const row=(x,n)=>`<tr class="${isMe(x.q)||(!isFut()&&x.t.id===S.userTeamId)?'me':''}"><td>${n}</td><td><b>${esc(x.q.name)}</b></td><td><div class="row lnk" ${lnk(x.t)} style="gap:6px;flex-wrap:nowrap">${crest(x.t,18)}${esc(x.t.short)}</div></td><td class="num">${x.q.goals||0}</td><td class="num">${x.q.asts||0}</td><td class="num">${rBadge(x.avg)}</td></tr>`;
+  return `<div class="card"><h3>🏆 Ballon d'Or Yarışı</h3><p class="muted" style="font-size:12px;margin:0 0 6px">Bütün liglerden şu anki tahmini sıralama. Gol, asist, maç puanı, ligin seviyesi ve kupalar etkiler. Tören sezon sonunda.</p><div class="tbl-wrap"><table><tr><th>#</th><th>Oyuncu</th><th>Kulüp</th><th class="num">Gol</th><th class="num">Asist</th><th class="num">Ort.</th></tr>${L.map((x,n)=>row(x,n+1)).join('')}${i>=10?row(R[i],i+1):''}</table></div></div>`;
+}
+const ballonHist=()=>(S.bdo||[]).length?`<div class="card"><h3>🏆 Ballon d'Or Kazananları</h3><div class="tbl-wrap"><table><tr><th>Sezon</th><th>🥇 Kazanan</th><th>🥈 İkinci</th><th>🥉 Üçüncü</th></tr>${S.bdo.map(b=>`<tr><td>${b.s}</td>${b.t.map((x,i)=>`<td>${i?'':'<b class="gold">'}${esc(x.n)}${i?'':'</b>'} <span class="muted" style="font-size:12px">${esc(x.ts)} · ${x.g}g ${x.a}a</span></td>`).join('')}</tr>`).join('')}</table></div></div>`:'';
+
 /* ======================= BAŞLAT ======================= */
 UI.saved=load();
 UI.league=leagueList()[0].key;
 render();
-window.Game={momPick,meAccept,meRetire,mePresident,acadPromote,meWindow,get me(){return S&&S.me;},fixInflation,load:s=>{S=s;},get S(){return S;},bookPlayer,startLive,closeLive,endSeason,DIFFS,ensureLineup,get UI(){return UI;},render:()=>render(),canPlay,get LM(){return LM;},simMatch,teamStrength,playWeek,finishWeek,standings,newWorld,simTo,moveTeam,slotMatches,curSlot,setupSeason,startGame,autoLineup,T,P,teamPlayers,liveStep,skipLive,finishLive,leagueList,DATA};
+window.Game={ballonRank,momPick,meAccept,meRetire,mePresident,acadPromote,meWindow,get me(){return S&&S.me;},fixInflation,load:s=>{S=s;},get S(){return S;},bookPlayer,startLive,closeLive,endSeason,DIFFS,ensureLineup,get UI(){return UI;},render:()=>render(),canPlay,get LM(){return LM;},simMatch,teamStrength,playWeek,finishWeek,standings,newWorld,simTo,moveTeam,slotMatches,curSlot,setupSeason,startGame,autoLineup,T,P,teamPlayers,liveStep,skipLive,finishLive,leagueList,DATA};
 </script>
 </body>
 </html>
